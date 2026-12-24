@@ -37,7 +37,10 @@ laneige-lip-sleeping-mask
 """.split())
 
 MUST = {"id", "section", "maker", "name", "note", "price", "shop", "checkedAt", "madeIn", "url"}
-MAY = {"from", "unscented", "low", "added", "priced", "checked"}
+MAY = {"from", "unscented", "low", "added", "priced", "checked", "send", "soldOut"}
+
+# 총액을 보여 주는 나라. 상품값이 나오는 곳에 배송비와 세금을 더한 값도 함께 보여야 해서, 세 나라가 모두 있어야 한다.
+COUNTRIES = {"uk", "canada", "australia"}
 
 bad = []
 
@@ -52,6 +55,53 @@ def day(text, where):
         return
     if d > today:
         bad.append(f"{where}: 아직 오지 않은 날입니다: {text}")
+
+
+def number(x, low, high):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and low <= x <= high
+
+
+def door(d):
+    """집까지의 총액을 셈하는 자료(앱의 door.dart). 하나라도 어긋나면 앱은 총액을 아예 보여 주지 않는다."""
+    if set(d) != {"seen", "rates", "taxes", "shops"}:
+        bad.append(f"door의 칸이 다릅니다: {sorted(d)}")
+        return
+    day(d["seen"], "door seen")
+    rates = d["rates"]
+    if set(rates) != {"day", "from"} | COUNTRIES or not all(number(rates[c], 0.3, 3) for c in COUNTRIES):
+        bad.append(f"환율이 이상합니다. 1달러가 그 나라 돈으로 얼마인지 적습니다: {rates}")
+    else:
+        day(rates["day"], "환율의 날")
+    if set(d["taxes"]) != COUNTRIES:
+        bad.append(f"세금에 적힌 나라가 다릅니다: {sorted(d['taxes'])}")
+        return
+    for c, tax in d["taxes"].items():
+        p = tax.get("percent")
+        if not (isinstance(p, list) and len(p) == 2 and all(number(x, 0, 40) for x in p) and p[0] <= p[1]):
+            bad.append(f"{c}: 세금은 [가장 낮은 %, 가장 높은 %]로 적습니다: {p}")
+        if not tax.get("name") or not isinstance(tax.get("withDelivery"), bool):
+            bad.append(f"{c}: 세금의 이름(name)과 배송비에도 붙는지(withDelivery)를 적습니다")
+        for name in ("free", "duty"):
+            if name in tax and not number(tax[name], 1, 10_000):
+                bad.append(f"{c}: {name}이(가) 이상합니다: {tax[name]}")
+    if set(d["shops"]) != set(SHOPS):
+        bad.append(f"배송을 적은 판매처가 다릅니다: {sorted(d['shops'])}")
+        return
+    for shop, s in d["shops"].items():
+        steps = s.get("steps", [[0, 0]])
+        if not s.get("by"):
+            bad.append(f"{shop}: 무엇으로 보내는지(by)를 적습니다")
+        if (not steps or steps[0][0] != 0 or [x[0] for x in steps] != sorted({x[0] for x in steps})
+                or not all(number(x[1], 0, 100) for x in steps)):
+            bad.append(f"{shop}: steps는 [상품값, 배송비]를 0부터 차례로 적습니다: {steps}")
+        if set(s.get("adds", [])) - COUNTRIES:
+            bad.append(f"{shop}: adds에 모르는 나라가 있습니다: {s['adds']}")
+
+
+def delivery(d, shop, total):
+    """[total]어치를 살 때의 배송비. 무게로 정하는 판매처면 None"""
+    steps = d["door"]["shops"][shop].get("steps")
+    return steps and [cost for start, cost in steps if start <= total][-1]
 
 
 def before(now):
@@ -81,9 +131,17 @@ def picture(path, where):
 def main():
     now = LIST.read_text(encoding="utf-8")
     d = json.loads(now)
-    if set(d) != {"rev", "checked", "delivery", "bundle", "items"}:
+    if set(d) - {"sellers"} != {"rev", "checked", "delivery", "door", "bundle", "items"}:
         bad.append(f"맨 바깥 칸이 다릅니다: {sorted(d)}")
+    if "sellers" in d:
+        # 앱에 든 공식 판매처 목록을 통째로 대신한다. 처음 쓸 때 앱의 check_test.dart로도 맞춰 본다.
+        if set(d["sellers"]) != {"official", "brands"}:
+            bad.append("sellers에는 official과 brands를 모두 적습니다")
     day(d["checked"], "checked")
+    if "door" in d:
+        door(d["door"])
+    if bad:
+        return finish(d)
 
     old = before(now)
     if not isinstance(d["rev"], int) or d["rev"] < 1 or (old and d["rev"] <= old["rev"]):
@@ -121,6 +179,12 @@ def main():
             bad.append(f"{where}: 주소에 꼬리표가 붙어 있습니다. 이 앱 버전은 수수료 링크를 받지 않습니다")
         if p["shop"] not in d["delivery"]:
             bad.append(f"{where}: {p['shop']}의 배송비 안내가 없습니다")
+        elif "steps" not in d["door"]["shops"][p["shop"]]:
+            send = p.get("send") or {}
+            if set(send) != COUNTRIES or not all(number(x, 5, 150) for x in send.values()):
+                bad.append(f"{where}: {p['shop']}의 상품에는 세 나라까지의 배송비(send)를 적습니다: {send}")
+        if "soldOut" in p and p["soldOut"] is not True:
+            bad.append(f"{where}: 품절이 아니면 soldOut을 지웁니다")
         if re.search(r"\bsun\b|sunscreen|\bspf\b|\bpa\+", f"{p['name']} {p['note']}".lower()):
             bad.append(f"{where}: 선크림은 나라마다 의약품일 수 있어 넣지 않습니다")
         if p["id"] not in FIRST:
@@ -132,14 +196,17 @@ def main():
     pair = [p for p in d["items"] if p["id"] in b["items"]]
     if len(b["items"]) != 2 or len(pair) != 2 or len({p["shop"] for p in pair}) != 1:
         bad.append("묶음은 목록에 있는, 판매처가 같은 상품 두 개여야 합니다")
-    elif sum(p["price"] for p in pair) < 50:
-        bad.append("묶음 값이 US$50보다 적어 배송비가 줄지 않습니다")
+    elif delivery(d, pair[0]["shop"], sum(p["price"] for p in pair)) != 0:
+        bad.append("이 두 개를 함께 사도 배송비가 없어지지 않습니다")
+    finish(d)
 
+
+def finish(d):
     for text in bad:
         print(f"::error::{text}" if "GITHUB_ACTIONS" in os.environ else f"어긋남: {text}")
     if bad:
         sys.exit(1)
-    print(f"맞습니다. rev {d['rev']}, 상품 {len(ids)}개")
+    print(f"맞습니다. rev {d['rev']}, 상품 {len(d['items'])}개")
 
 
 if __name__ == "__main__":
