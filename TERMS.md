@@ -1,0 +1,80 @@
+# All K in One: terms of use
+
+Last updated: 25 December 2026. [Earlier versions](https://github.com/knk6212-win/all-k-in-one-data/commits/main/TERMS.md)
+
+All K in One is a free Android app made by nk_kim, an individual developer in South Korea ("we"). This page says what the app does, what it does not do and what you can expect from us. Questions: anipage6212@gmail.com
+
+## In short
+
+- We help you find goods. We do not sell them.
+- We show what we checked, where and when. We have not seen or tested the goods.
+- Nobody pays us to list an item or to move it up.
+- Nothing here takes away the rights that the law of your country gives you.
+
+## We are not the seller
+
+When you tap a shop button, the shop opens in your browser. Your order is between you and that shop, and its terms apply. The shop handles payment, delivery, returns and refunds. We do not see your order, so please ask the shop about it first.
+
+## How we choose and order items
+
+- We list items from a few shops that sell official goods. Each item names its shop.
+- We look up where each item is made, on an official shop or a large Korean shop, and write down that shop and the date.
+- The list is short. It does not cover every shop or every item, so a lower price may exist somewhere else.
+- Items are grouped by type and keep the order of our list. The price does not decide the order, and nobody can pay to change it.
+
+## How we earn money
+
+The app earns nothing today. It has no ads, and no shop, brand or agency pays us. The shops that sell the items on our list have affiliate programmes, which pay when a visitor buys something. We may join them later. If we do, we will mark each paid link "Ad" and say so next to it, before you tap.
+
+## What "official" means on Check
+
+Check calls a K-pop shop official when the artists' agency runs it and its own website leads to it. For a beauty shop, Check says which brand names that shop on its own website. We show that page and the day we read it. This does not promise that every item in the shop is genuine. If a shop is not on our lists, it only means that we cannot confirm it. It does not mean that the shop is bad.
+
+## Prices, delivery and tax
+
+A price is the one that we saw on the day shown. The total to your door is our estimate for one item on its own. The shop, the courier or customs can charge a different amount. Look at the shop's final price before you pay.
+
+## If something is wrong
+
+Tell us if an item, a price or a shop is wrong: tap "Something wrong? Email us" in the app, or write to anipage6212@gmail.com. We look into it and correct or remove what is wrong.
+
+If you own a brand, a name or other rights and want something changed or removed, write to the same address. Say who you are, what it is and where you saw it.
+
+## Names and pictures
+
+The names of groups, agencies, brands and shops belong to their owners. We use them only to say which item or shop is meant. We are not connected with their owners. The pictures in the app are our own drawings, not photos of the items.
+
+## Not advice
+
+The app does not give medical, skin, tax or legal advice. Read the label before you use a product, and ask a doctor or a pharmacist if you are not sure.
+
+## What we are responsible for
+
+The app is free. We take care, but we cannot promise that it always works or has no mistakes. As far as the law allows, we are not responsible for what a shop does, or for a price, a delivery cost or a tax that changed after the day shown.
+
+We stay responsible wherever the law says so, for example for death or injury caused by our negligence, and for fraud.
+
+## Your country
+
+- **United Kingdom:** you keep your rights under UK consumer law, such as the Consumer Rights Act 2015.
+- **Canada:** you keep your rights under the consumer protection law of your province or territory. The app is in English only for now.
+- **Australia:** nothing here excludes or limits a right that the Australian Consumer Law gives you.
+- **Other countries:** you keep the consumer rights that the law of your country gives you.
+
+## Law and disputes
+
+Please write to us first, so that we can try to put it right. These terms follow the law of South Korea. If you are a consumer, you also keep the protection of the law where you live that no contract can take away, and you can go to the courts there.
+
+## Age
+
+The app is for people aged 18 and over.
+
+## Changes
+
+If these terms change, we will update this page and the date above. Earlier versions stay on the page linked at the top.
+
+---
+
+## 한국어 요약
+
+All K in One은 한국 상품을 찾는 일을 돕는 무료 앱이고, 물건을 팔지 않습니다. 주문, 결제, 배송, 환불은 판매처가 맡습니다. 상품마다 무엇을 어디서 언제 확인했는지 보여 주며, 물건을 직접 검사하지는 않습니다. 돈을 받고 상품을 넣거나 순서를 올리지 않습니다. 지금은 수입이 없고, 나중에 수수료를 받는 링크를 넣으면 누르기 전에 "Ad"라고 표시합니다. 값과 총액은 확인한 날의 어림값입니다. 틀린 곳이나 권리에 관한 요청은 anipage6212@gmail.com으로 받습니다. 이 글은 이용자가 사는 나라의 법이 주는 권리를 빼앗지 않습니다. 만 18세 이상을 위한 앱입니다.
