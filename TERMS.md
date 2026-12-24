@@ -38,6 +38,8 @@ A price is the one that we saw on the day shown. The total to your door is our e
 
 Tell us if an item, a price or a shop is wrong: tap "Something wrong? Email us" in the app, or write to anipage6212@gmail.com. We look into it and correct or remove what is wrong.
 
+You can also ask us to add an item. We look for an official shop and where the item is made, but we cannot promise to add everything.
+
 If you own a brand, a name or other rights and want something changed or removed, write to the same address. Say who you are, what it is and where you saw it.
 
 ## Names and pictures
@@ -77,4 +79,4 @@ If these terms change, we will update this page and the date above. Earlier vers
 
 ## 한국어 요약
 
-All K in One은 한국 상품을 찾는 일을 돕는 무료 앱이고, 물건을 팔지 않습니다. 주문, 결제, 배송, 환불은 판매처가 맡습니다. 상품마다 무엇을 어디서 언제 확인했는지 보여 주며, 물건을 직접 검사하지는 않습니다. 돈을 받고 상품을 넣거나 순서를 올리지 않습니다. 지금은 수입이 없고, 나중에 수수료를 받는 링크를 넣으면 누르기 전에 "Ad"라고 표시합니다. 값과 총액은 확인한 날의 어림값입니다. 틀린 곳이나 권리에 관한 요청은 anipage6212@gmail.com으로 받습니다. 이 글은 이용자가 사는 나라의 법이 주는 권리를 빼앗지 않습니다. 만 18세 이상을 위한 앱입니다.
+All K in One은 한국 상품을 찾는 일을 돕는 무료 앱이고, 물건을 팔지 않습니다. 주문, 결제, 배송, 환불은 판매처가 맡습니다. 상품마다 무엇을 어디서 언제 확인했는지 보여 주며, 물건을 직접 검사하지는 않습니다. 돈을 받고 상품을 넣거나 순서를 올리지 않습니다. 지금은 수입이 없고, 나중에 수수료를 받는 링크를 넣으면 누르기 전에 "Ad"라고 표시합니다. 값과 총액은 확인한 날의 어림값입니다. 틀린 곳, 넣어 달라는 상품, 권리에 관한 요청은 anipage6212@gmail.com으로 받습니다. 부탁하신 상품을 모두 넣는다고 약속하지는 않습니다. 이 글은 이용자가 사는 나라의 법이 주는 권리를 빼앗지 않습니다. 만 18세 이상을 위한 앱입니다.

@@ -17,7 +17,7 @@ The app does not collect personal data. It has no account, no ads and no trackin
 
 - **The item list.** The app downloads its list of items, and pictures of new items, from GitHub (GitHub, Inc., United States). As with any website, GitHub sees your IP address and basic details of the request, such as the name of the app. We do not receive them. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). If you turn alerts on, your phone downloads the list a few times a day and compares it with your picks on the phone itself.
 - **Shop pages and other links.** When you tap a shop or a link, it opens in your browser. We add nothing about you to the address. That website's own privacy policy applies.
-- **Email.** If you write to us, we receive your email address and what you write, through Gmail (Google). We use them only to answer you. We keep them only as long as we need to answer you, and delete them sooner if you ask.
+- **Email.** If you write to us, we receive your email address and what you write, through Gmail (Google). We use them only to answer you and to look into what you ask for, such as an item to add. We keep them only as long as we need to answer you, and delete them sooner if you ask.
 
 If you install the app from Google Play, Google handles the installation under its own privacy policy. Google can show us totals, such as the number of installs, and crash reports from people who agreed to share them. These do not tell us who you are.
 
@@ -71,4 +71,4 @@ If this policy changes, we will update this page, the date above and the text in
 
 ## 한국어 요약
 
-All K in One은 개인정보를 모으지 않습니다. 계정, 광고, 추적이 없습니다. 고른 그룹, 담은 상품, 찾은 말, 물은 말, 확인한 가게 주소는 휴대폰 안에만 있고, 앱을 지우면 함께 지워집니다. 상품 목록은 GitHub에서 받으며, 이때 GitHub가 IP 주소를 볼 수 있지만 개발자는 받지 않습니다. 메일로 문의하시면 답장하는 데만 쓰고, 답장에 필요한 동안만 둡니다. 지워 달라고 하시면 바로 지웁니다. 개인정보에 관한 불만은 30일 안에 받았다고 알리고, 살펴본 결과를 알려 드립니다. 만 18세 이상을 위한 앱입니다. 문의: anipage6212@gmail.com
+All K in One은 개인정보를 모으지 않습니다. 계정, 광고, 추적이 없습니다. 고른 그룹, 담은 상품, 찾은 말, 물은 말, 확인한 가게 주소는 휴대폰 안에만 있고, 앱을 지우면 함께 지워집니다. 상품 목록은 GitHub에서 받으며, 이때 GitHub가 IP 주소를 볼 수 있지만 개발자는 받지 않습니다. 메일로 문의하시면 답장하고 부탁하신 것을 살펴보는 데만 쓰고, 답장에 필요한 동안만 둡니다. 지워 달라고 하시면 바로 지웁니다. 개인정보에 관한 불만은 30일 안에 받았다고 알리고, 살펴본 결과를 알려 드립니다. 만 18세 이상을 위한 앱입니다. 문의: anipage6212@gmail.com
