@@ -2,7 +2,7 @@
 
 Last updated: 25 December 2026. [Earlier versions](https://github.com/knk6212-win/all-k-in-one-data/commits/main/TERMS.md)
 
-All K in One is a free Android app made by nk_kim, an individual developer in South Korea ("we"). This page says what the app does, what it does not do and what you can expect from us. Questions: anipage6212@gmail.com
+All K in One is a free Android app made by nk_kim, an individual developer in South Korea ("we"). This page says what the app does, what it does not do and what you can expect from us. If you use the app, these terms apply. Questions: anipage6212@gmail.com
 
 ## In short
 
@@ -14,6 +14,10 @@ All K in One is a free Android app made by nk_kim, an individual developer in So
 ## We are not the seller
 
 When you tap a shop button, the shop opens in your browser. Your order is between you and that shop, and its terms apply. The shop handles payment, delivery, returns and refunds. We do not see your order, so please ask the shop about it first.
+
+## Using the app
+
+The app is for your own use. Please do not use it to break the law, do not try to harm it, and do not copy our list for another service without asking us. You can stop using the app at any time.
 
 ## How we choose and order items
 
@@ -38,7 +42,7 @@ A price is the one that we saw on the day shown. The total to your door is our e
 
 Tell us if an item, a price or a shop is wrong: tap "Something wrong? Email us" in the app, or write to anipage6212@gmail.com. We look into it and correct or remove what is wrong.
 
-You can also ask us to add an item. We look for an official shop and where the item is made, but we cannot promise to add everything.
+You can also ask us to add an item. We look for an official shop and where the item is made, but we cannot promise to add everything. If you send us an idea, we can use it without paying you.
 
 If you own a brand, a name or other rights and want something changed or removed, write to the same address. Say who you are, what it is and where you saw it.
 
@@ -54,6 +58,8 @@ The app does not give medical, skin, tax or legal advice. Read the label before 
 
 The app is free. We take care, but we cannot promise that it always works or has no mistakes. As far as the law allows, we are not responsible for what a shop does, or for a price, a delivery cost or a tax that changed after the day shown.
 
+We are also not responsible for a loss that neither you nor we could have expected when you used the app.
+
 We stay responsible wherever the law says so, for example for death or injury caused by our negligence, and for fraud.
 
 ## Your country
@@ -67,13 +73,15 @@ We stay responsible wherever the law says so, for example for death or injury ca
 
 Please write to us first, so that we can try to put it right. These terms follow the law of South Korea. If you are a consumer, you also keep the protection of the law where you live that no contract can take away, and you can go to the courts there.
 
+If a part of these terms is not valid where you live, the rest still applies. If the Korean summary and the English text differ, the English text applies.
+
 ## Age
 
 The app is for people aged 18 and over.
 
 ## Changes
 
-If these terms change, we will update this page and the date above. Earlier versions stay on the page linked at the top.
+We can change the app or its list, or stop offering the app. If these terms change, we will update this page and the date above. A change applies only from that date. Earlier versions stay on the page linked at the top.
 
 ---
 
