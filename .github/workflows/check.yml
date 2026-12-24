@@ -1,0 +1,18 @@
+name: 목록 검사
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # 앞에 올라가 있던 목록과 견준다
+      - run: python3 tool/check.py
