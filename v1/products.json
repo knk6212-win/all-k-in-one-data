@@ -1,5 +1,5 @@
 {
- "rev": 1,
+ "rev": 2,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "Cost shows at checkout",
@@ -87,6 +87,21 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/3rd-pre-order-le-sserafim-official-light-stick"
+  },
+  {
+   "id": "enhypen-light-stick-2",
+   "section": "sticks",
+   "maker": "ENHYPEN",
+   "name": "Official Light Stick Ver.2",
+   "note": "Renewal Edition, pre-order. 3 AAA batteries not included",
+   "price": 48.3,
+   "shop": "COKODIVE",
+   "checkedAt": "Weverse Shop",
+   "madeIn": "Korea",
+   "url": "https://cokodive.com/products/enhypen-official-light-stick-ver-2-renewal-edition",
+   "priced": "2026-12-24",
+   "checked": "2026-12-24",
+   "added": "2026-12-24"
   },
   {
    "id": "bts-light-stick-4-cradle",
