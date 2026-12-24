@@ -19,7 +19,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 | `maker`, `name`, `note` | 그룹 또는 브랜드, 상품 이름, 덧붙이는 말 |
 | `price`, `from` | 미국 달러 값. 고르는 것에 따라 달라지면 `from: true` |
 | `shop`, `url` | 공식 판매처와 그 주소. 앱이 정해 둔 세 곳만 되고, 수수료 꼬리표는 받지 않습니다. |
-| `madeIn`, `checkedAt` | 제조국(한국산만)과 그것을 확인한 곳 |
+| `madeIn`, `checkedAt` | 제조국과 그것을 확인한 곳. 화장품은 한국산(`Korea`)만 넣고, K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적습니다. |
 | `priced`, `checked` | 값을 본 날, 제조국을 확인한 날. 없으면 맨 위의 `checked` 날짜로 봅니다. |
 | `added` | 올린 날. 앱에서 2주 동안 New로 보입니다. |
 | `unscented`, `low` | 무향으로 파는 상품, 그림을 조금 내려 그릴 상품 |

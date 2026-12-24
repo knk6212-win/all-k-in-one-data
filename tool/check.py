@@ -104,11 +104,11 @@ def main():
             bad.append(f"{where}: id는 영어 소문자, 숫자, 붙임표만 씁니다")
         if p["section"] not in SECTIONS:
             bad.append(f"{where}: 모르는 분류 {p['section']}")
-        if p["madeIn"] != "Korea":
-            bad.append(f"{where}: 한국산만 넣습니다({p['madeIn']})")
+        if p["section"] == "beauty" and p["madeIn"] != "Korea":
+            bad.append(f"{where}: 화장품은 한국산만 넣습니다({p['madeIn']})")
         if not (isinstance(p["price"], (int, float)) and p["price"] > 0 and round(p["price"], 2) == p["price"]):
             bad.append(f"{where}: 값이 이상합니다: {p['price']}")
-        for name in ("maker", "name", "note", "shop", "checkedAt"):
+        for name in ("maker", "name", "note", "shop", "checkedAt", "madeIn"):
             if not isinstance(p[name], str) or not p[name].strip():
                 bad.append(f"{where}: {name}이(가) 비어 있습니다")
         for name in ("added", "priced", "checked"):
