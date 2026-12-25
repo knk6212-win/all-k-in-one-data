@@ -2,7 +2,9 @@
 
 글을 고칠 때: 우리가 확인한 것만 적고, 확인한 곳과 날짜를 함께 적는다. '정품 보증', '가장 싼' 같은 말은 쓰지 않는다.
 """
-from build import APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, when
+import re
+
+from build import APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, when
 from door import AUSTRALIA, CANADA, COUNTRIES, door, usd
 
 CBSA = "https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html"
@@ -20,18 +22,34 @@ FLARE_U = "https://www.kpopalbums.com/products/flare-u-official-light-stick"
 TGA = "https://www.tga.gov.au/products/medicines/sunscreens/sunscreen-regulation-australia"
 HEALTH_CANADA = "https://www.canada.ca/en/health-canada/services/sun-safety/sunscreens.html"
 CLOUDFLARE = "https://www.cloudflare.com/privacypolicy/"
+ACCC = "https://www.accc.gov.au/consumers/buying-products-and-services/buying-online-including-apps-and-ai-tools"
+COKO_REFUND = "https://cokodive.com/policies/refund-policy"
+HARU_REFUND = "https://haruharuwonder.com/policies/refund-policy"
+OLIVE_REFUND = "https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=12"
+ALLERGENS = "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%ED%99%94%EC%9E%A5%ED%92%88%EC%82%AC%EC%9A%A9%ED%95%A0%EB%95%8C%EC%9D%98%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD%EB%B0%8F%EC%95%8C%EB%A0%88%EB%A5%B4%EA%B8%B0%EC%9C%A0%EB%B0%9C%EC%84%B1%EB%B6%84%ED%91%9C%EC%8B%9C%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%A0%95"
+WEVERSE = "https://shop.weverse.io/en/shop/USD/artists/"
+SMTOWN = "https://en.smtownandstore.com/product/detail.html?product_no="
+COKO_SET = "https://cokodive.com/products/nct-127-blingy-7th-album-photobook-ver-set"
 
 READ = "2026-12-25"  # 아래의 정부 안내와 누리집을 읽은 날
 
 GUIDES = [
     ("cost-to-your-door", "What a parcel from Korea costs in Canada and Australia",
-     "Delivery, tax and fees, with real prices.", "stick"),
+     "Delivery, tax and fees, with real prices.", "parcel"),
+    ("kpop-album-versions", "K-pop album versions: what is in the box",
+     "Photobook, compact, app or vinyl, and what \u201crandom\u201d means.", "album"),
+    ("light-stick-checklist", "Before you buy an official light stick",
+     "The version, the country, the batteries and the delivery cost.", "stick"),
     ("official-kpop-shops", "How to tell whether a K-pop shop is official",
      "Start from the agency's own website, then check the item.", "disc"),
     ("made-in-korea", "How to find out where an item was made",
      "The Korean words to look for on a shop page and on the pack.", "house"),
+    ("korean-skincare-label", "How to read the label of Korean skincare",
+     "The dates, the ingredients and the two company names.", "bottle"),
     ("korean-skincare-sellers", "How to check a seller of Korean skincare",
      "Use the list that the brand itself publishes.", "bride"),
+    ("problem-with-an-order", "When a parcel is late, damaged or wrong",
+     "What three Korean shops ask for, and how long you have.", "hurt"),
 ]
 
 
@@ -44,9 +62,13 @@ def write_all(s):
     shops(s)
     guides(s)
     cost(s)
+    versions(s)
+    sticks(s)
     kpop(s)
     made(s)
+    label(s)
     skincare(s)
+    trouble(s)
     how(s)
     about(s)
     privacy(s)
@@ -163,7 +185,7 @@ def items(s):
 <p class="measure">Send us a link to the item: {s.mail()}. We look for an official seller and for the country it was made in. We cannot promise to add everything. Sunscreen is not on the list, because Canada and Australia have {s.a("/guides/korean-skincare-sellers/#sunscreen", "stricter rules for it")}.</p></section>
 </div>"""
     s.write("/items/", f"{n} items made in Korea",
-            f"K-pop albums, light sticks, cradles, skincare and hair care: {n} items made in Korea, with the total to your door in Canada and Australia.",
+            f"K-pop albums, light sticks, skincare and hair care: {n} items made in Korea, with the total to your door in Canada and Australia.",
             body, head=head, sky="home", art=s.img("bundle", 168, 156, "art sit", lazy=False))
 
 
@@ -235,7 +257,7 @@ def guides(s):
     s.at = "/guides/"
     body = f'<div class="wrap"><section>{guide_list(s, 2)}</section></div>'
     s.write("/guides/", "Guides to buying from Korea",
-            "Short guides: what a parcel from Korea costs, how to tell an official K-pop shop, and how to find out where an item was made.",
+            "Short guides: what a parcel from Korea costs, which album version to pick, how to read a skincare label, and what to do when something goes wrong.",
             body, head=s.head("Guides to buying from Korea", "Short answers to the questions that come up before you order. Each guide names its sources and the day we read them."),
             sky="ask", art=s.img("lanterns", 191, 264, "art hang", "Two paper lanterns", lazy=False))
 
@@ -346,7 +368,7 @@ def kpop(s):
 <p>The list is about album sales. It does not vouch for light sticks, photocards or clothes in the same store. For those, check the item itself.</p>
 <h2 id="item">Check the item, not only the shop</h2>
 <p>Find the same item in the agency's own shop and compare. {s.ext(f["proof"], "Weverse Shop's page for the BTS light stick")}, for example, says that the box holds a {E(listing((f["facts"][0][1][0].lower() + f["facts"][0][1][1:]).split(", ")))}. It also says that the light stick was made in {E(stick["madeIn"])}. A real one from another shop should match all of that.</p>
-<p>Compare the price as well. A shop that buys official goods and sells them on often asks more than the agency does. If the price is far lower, find out why before you pay.</p>
+<p>Compare the price as well. The agency's shop and the others often ask different amounts, and it is not always the same one that is cheaper. If one price is far below all the others, find out why before you pay.</p>
 <h2 id="address">Read the address from the right</h2>
 <p>In <span class="address">shop.weverse.io</span> the part that counts is <span class="address">weverse.io</span>. Anyone can register an address such as <span class="address">weverse-shop</span> with another ending, or put a famous name in front of their own. Our {s.a("/shops/", "shop check")} compares an address with the ones we know and tells you when it only looks similar.</p>
 <h2 id="words">Words you will see</h2>
@@ -383,9 +405,10 @@ def made(s):
 <table class="rates words-table"><thead><tr><th scope="col">Korean</th><th scope="col">English</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Would you like to try it? {s.ext(f["haruharu-hyaluronic-toner"]["proof"], "This page of the Korean shop Musinsa", lang="ko")} is about a toner on our list. The table gives {ko("한국")} next to {ko("제조국")}.</p>
 <h2 id="pack">On the pack</h2>
-<p>A Korean cosmetic names two companies: the one that made it and the one that is responsible for selling it. Often they are not the same, because many brands have their products made by a manufacturer. The ingredients start with the one that is used most. The use-by date is written as year, month, day. A drawing of an open jar with \u201c12M\u201d means 12 months after opening.</p>
+<p>A Korean cosmetic names two companies: the one that made it and the one that is responsible for selling it. Often they are not the same, because many brands have their products made by a manufacturer. The ingredients start with the one that is used most. The use-by date is written as year, month, day. A drawing of an open jar with \u201c12M\u201d means 12 months after opening. {s.a("/guides/korean-skincare-label/", "How to read the label")}</p>
 <h2 id="differs">Official goods can come from another country</h2>
 <p>Official light sticks show why it is worth a look. For the BTS light stick Ver.4, {s.ext(f["bts-light-stick-4"]["proof"], "Weverse Shop")} gives Korea. For the official light stick of FLARE U, {s.ext(FLARE_U, "kpopalbums.com")} gives China. Both are official goods.</p>
+<p>It can even change from one version to the next. For the first official light stick of aespa, {s.ext(WEVERSE + "133/sales/36224", "Weverse Shop")} gives Korea. For {s.ext(WEVERSE + "133/sales/44759", "Ver.2")} it gives China. So look at the page of the version that you want to buy.</p>
 <p>So \u201cofficial\u201d and \u201cmade in Korea\u201d are two separate facts, and we write down both.</p>
 <h2 id="matters">What it changes for you</h2>
 <ul class="ticks">
@@ -402,7 +425,8 @@ def made(s):
              s.ext(CBSA_ORIGIN, "Canada Border Services Agency: origin rules for goods for personal use"),
              s.ext(CBSA_KOREA, "Canada Border Services Agency: the Canada\u2013Korea Free Trade Agreement"),
              s.ext(f["bts-light-stick-4"]["proof"], "Weverse Shop: BTS Official Light Stick Ver.4"),
-             s.ext(FLARE_U, "kpopalbums.com: FLARE U Official Light Stick")])
+             s.ext(FLARE_U, "kpopalbums.com: FLARE U Official Light Stick"),
+             s.ext(WEVERSE + "133/sales/36224", "Weverse Shop: aespa Official Fanlight") + " and " + s.ext(WEVERSE + "133/sales/44759", "Ver.2")])
 
 
 def skincare(s):
@@ -441,6 +465,218 @@ def skincare(s):
             + [s.ext(HEALTH_CANADA, "Health Canada: sunscreens"), s.ext(TGA, "Therapeutic Goods Administration, Australia: sunscreen regulation")])
 
 
+def versions(s):
+    s.at = "/guides/kpop-album-versions/"
+    i, f = s.items, s.facts["items"]
+    link = lambda id: s.a(f"/items/{id}/", E(s.full(i[id])))  # noqa: E731
+    price = lambda id: usd(i[id]["price"])  # noqa: E731
+    rows = [("Standard Ver., Photobook Ver.", "A CD with a photo book and cards", f"{link('nct-dream-dreamscape')}: a book of 88 pages, {price('nct-dream-dreamscape')}"),
+            ("Deluxe Ver.", "A CD with a thicker book or a bigger box", f"{link('nct-wish-i-spy')}: a book of 184 pages, {price('nct-wish-i-spy')}"),
+            ("Compact Ver.", "A CD in a smaller pack", f"{link('le-sserafim-made-my-night')}: {price('le-sserafim-made-my-night')}"),
+            ("Weverse Albums Ver., SMART ALBUM", "A card with a code. You play the songs on your phone", f"{link('cortis-greengreen')}: {price('cortis-greengreen')}"),
+            ("LP, Vinyl", "A record. You need a record player", s.ext(SMTOWN + "29299", "Red Velvet Velvet Summer, LP Ver.")),
+            ("Set", "One of each cover", s.ext(COKO_SET, "NCT 127 BLINGY, both covers") + ": US$27.60")]
+    table = "".join(f'<tr><th scope="row">{a}</th><td data-t="What you usually get">{b}</td><td data-t="For example">{c}</td></tr>' for a, b, c in rows)
+    show = ("cortis-greengreen", "le-sserafim-made-my-night", "nct-127-blingy", "bts-arirang-living-legend")
+    sums = ""
+    for k in show:
+        c, a = door(s.data, [i[k]], CANADA), door(s.data, [i[k]], AUSTRALIA)
+        sums += (f'<tr><th scope="row">{link(k)}</th><td data-t="Price">{price(k)}</td><td data-t="Counts as">{f[k]["parcel"]}</td>'
+                 f'<td data-t="To Canada"><b>{c.total}</b></td><td data-t="To Australia"><b>{a.total}</b></td></tr>')
+    one = lambda id: usd(i[id]["send"]["canada"])  # noqa: E731
+    ways = {k: door(s.data, [i[k]], CANADA) for k in show}
+    under, near = [k for k in show if ways[k].tax_high == 0], [k for k in show if near_free(ways[k])]
+    line = ""
+    if under:
+        line = f"<p>Canada charges no tax on an order of up to CA$20, so there is none on {listing(E(s.full(i[k])) for k in under)}."
+        line += f" {E(s.full(i[near[0]]))} is only just under that line." if len(near) == 1 else ""
+        line += f' {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</p>'
+    wish = s.a("/items/nct-wish-i-spy/", "NCT WISH I SPY")
+    al = s.facts["together"]["albums"]
+    apart = sum(i[k]["send"]["canada"] for k in al["items"])
+    body = f"""<h2 id="names">What the names mean</h2>
+<p>The version comes after the title. These are the names you will meet most often:</p>
+<table class="stack"><thead><tr><th scope="col">Name</th><th scope="col">What you usually get</th><th scope="col">For example</th></tr></thead><tbody>{table}</tbody></table>
+<p>Some versions have a name of their own, such as DAREDEVIL or ACID. Then only the shop's page tells you what is inside.</p>
+<h2 id="cd">Look for the word CD</h2>
+<p>A version for an app has no CD. {link("cortis-greengreen")} holds a card with a code. SM calls its own kind SMART ALBUM. For {s.ext(SMTOWN + "26351", "one by RIIZE")}, SMTOWN &amp;STORE writes \u201cQR\u201d where it writes \u201cCD\u201d for other versions. If you want something for a CD player, look for that word.</p>
+<h2 id="random">Random, or a set</h2>
+<p>\u201cRandom\u201d means that the shop picks the cover. A set has one of each. The photobook version of {link("nct-127-blingy")} has two covers. On {when(READ)} COKODIVE asked {price("nct-127-blingy")} for a random one and US$27.60 for the set. That is just what two random ones cost, but with the set you know that you get both. It was the same with the four covers of {link("aespa-lemonade")}: {price("aespa-lemonade")} for one, US$60.00 for the set.</p>
+<p>So if you want every cover, buy the set. If any cover will do, one random album is enough.</p>
+<h2 id="cards">The photocard is a draw</h2>
+<p>Most versions hold a photocard, and which one you get is random too. SMTOWN &amp;STORE writes how many there are: one of 4 for {link("aespa-lemonade")}, one of 5 for {link("nct-127-blingy")} and one of 6 for {wish}. It adds that each has the same chance. A shop cannot pick one for you.</p>
+<p>The first batch of an album can hold something more. For {wish} it is an extra photocard, one of 12. If a page says \u201cfirst press only\u201d, ask the shop whether it still has that batch.</p>
+<h2 id="delivery">Delivery often costs more than the album</h2>
+<p>Here are four albums from COKODIVE, in order of weight. The totals are for one album on its own, with delivery and any tax:</p>
+<table class="stack sums-table"><thead><tr><th scope="col">Album</th><th scope="col">Price</th><th scope="col">Counts as</th><th scope="col">To Canada</th><th scope="col">To Australia</th></tr></thead><tbody>{sums}</tbody></table>
+{line}
+<p>Delivery to Canada was {one("cortis-greengreen")} for the lightest and {one("bts-arirang-living-legend")} for the heaviest. That is why two albums in one parcel are a better deal than two parcels. For {E(s.full(i[al["items"][0]]))} and {E(s.full(i[al["items"][1]]))} together it saved {usd(apart - al["canada"])}. {s.a("/guides/cost-to-your-door/#one-parcel", "See the difference")}</p>
+<h2 id="country">Two versions can come from two countries</h2>
+<p>For the CD of {link("le-sserafim-made-my-night")}, {s.ext(f["le-sserafim-made-my-night"]["proof"], "Weverse Shop")} gives Korea. For the {s.ext(WEVERSE + "50/sales/68333", "vinyl of the same title")} it gives the Czech Republic. If the country matters to you, look it up for the version that you want. {s.a("/guides/made-in-korea/", "How to find it")}</p>
+<h2 id="choose">Which one to pick</h2>
+<ul class="ticks">
+<li><b>To listen on a CD player:</b> any version that says CD.</li>
+<li><b>For the photos:</b> a photobook or deluxe version. The page often gives the number of pages.</li>
+<li><b>For every cover:</b> the set.</li>
+<li><b>To spend as little as you can:</b> a compact or an app version, in one parcel with something else.</li>
+</ul>
+<p>Before you pay, compare the name of the version with the one in the agency's own shop. {s.a("/guides/official-kpop-shops/", "How to tell whether a shop is official")}</p>"""
+    article(s, "kpop-album-versions",
+            "One album can come in many versions. The songs are usually the same. The book, the cards, the price and sometimes even the CD are not.", body,
+            [s.ext(f[k]["proof"], f"{i[k]['checkedAt'].replace('&', '&amp;')}: {E(s.full(i[k]))}") for k in
+             ("nct-dream-dreamscape", "nct-wish-i-spy", "nct-127-blingy", "aespa-lemonade", "le-sserafim-made-my-night", "cortis-greengreen")]
+            + [s.ext(SMTOWN + "26351", "SMTOWN &amp;STORE: RIIZE ODYSSEY, SMART ALBUM"), s.ext(SMTOWN + "29299", "SMTOWN &amp;STORE: Red Velvet Velvet Summer, LP Ver."),
+               s.ext(WEVERSE + "50/sales/68333", "Weverse Shop: LE SSERAFIM Made My Night, vinyl"), s.ext(COKO_SET, "COKODIVE: NCT 127 BLINGY, set of both covers"),
+               "The carts and product pages of " + s.ext(s.facts["shops"]["COKODIVE"]["home"], "COKODIVE")], sky="check")
+
+
+def sticks(s):
+    s.at = "/guides/light-stick-checklist/"
+    i, f = s.items, s.facts["items"]
+    link = lambda id: s.a(f"/items/{id}/", E(s.full(i[id])))  # noqa: E731
+    mine = [x for x in s.data["items"] if f[x["id"]]["kind"] == "Official light stick"]
+
+    def lasts(x):
+        """'2.5 hours in normal mode, up to 4 hours in others'를 표에 들어갈 만큼 줄인다."""
+        text = dict(map(tuple, f[x["id"]]["facts"])).get("Runs for") or "Not given"
+        hours = re.findall(r"\d+(?:\.\d+)?", text)
+        return f"{hours[0]}\u2013{hours[-1]} hours" if len(hours) > 1 else text
+    rows = "".join(
+        f'<tr><th scope="row">{link(x["id"])}</th><td data-t="Price">{usd(x["price"])}</td><td data-t="Runs for">{E(lasts(x))}</td>'
+        f'<td data-t="To Canada"><b>{door(s.data, [x], CANADA).total}</b></td><td data-t="To Australia"><b>{door(s.data, [x], AUSTRALIA).total}</b></td></tr>' for x in mine)
+    send = [x["send"]["canada"] for x in mine]
+    lands = [("aespa, first version", WEVERSE + "133/sales/36224", "Korea"), ("aespa, Ver.2", WEVERSE + "133/sales/44759", "China"),
+             ("Red Velvet, first version", WEVERSE + "129/sales/36218", "Korea"),
+             ("Red Velvet, Ver.2", WEVERSE + "129/sales/64446", "China"), ("RIIZE", WEVERSE + "151/sales/36225", "China")]
+    where = "".join(f'<tr><th scope="row">{g}</th><td>{s.ext(u, land)}</td></tr>' for g, u, land in lands)
+    stick = s.facts["together"]["stick"]
+    apart = sum(i[k]["send"]["canada"] for k in stick["items"])
+    body = f"""<h2 id="version">1. The version</h2>
+<p>The number is part of the name: Ver.2, Ver.3, Ver.4. What you buy for one version may not fit another. The {s.a("/items/bts-light-stick-4-cradle/", "charging cradle for the BTS Ver.4")}, for example, works with Ver.4 only.</p>
+<p>A renewal or an anniversary edition is a separate item again, with its own price. These are the light sticks on our list. The totals are for one on its own, with delivery and tax:</p>
+<table class="stack sums-table"><thead><tr><th scope="col">Light stick</th><th scope="col">Price</th><th scope="col">Runs for</th><th scope="col">To Canada</th><th scope="col">To Australia</th></tr></thead><tbody>{rows}</tbody></table>
+<h2 id="country">2. The country</h2>
+<p>All of these were made in Korea. Many others were not, and they are just as official. It can change from one version to the next. This is what Weverse Shop gives for three groups of SM, which calls its light sticks fanlights:</p>
+<table class="rates"><thead><tr><th scope="col">Official fanlight</th><th scope="col">Made in</th></tr></thead><tbody>{where}</tbody></table>
+<p>Small parts can come from somewhere else as well. The {s.a("/items/bts-light-stick-4-keyring/", "BTS")} and {s.a("/items/illit-light-stick-keyring/", "ILLIT")} keyrings on our list were made in Korea, and their batteries in China.</p>
+<h2 id="batteries">3. The batteries</h2>
+<p>Most light sticks take three AAA batteries, and those are not in the box. The shops ask you to use new alkaline ones, not manganese ones. They also ask you to take them out when you put the light stick away, because old batteries can leak.</p>
+<p>With new batteries they run for about 1.5 to 4 hours, depending on the light stick and the mode. When the batteries get weak, some colours stop working. The shops say that this is not a defect.</p>
+<p>Keyrings use button batteries. Keep those away from small children. They are dangerous when swallowed, so if that may have happened, get medical help at once.</p>
+<h2 id="concert">4. The concert</h2>
+<p>In a concert hall the light sticks can be controlled by radio, so that they all change colour together. COKODIVE's pages say that this uses up the batteries fast, and advise new ones for each concert.</p>
+<p>Before you buy a light stick for one concert, read the notice for that concert. Look for the versions that you can connect, and for how to do it.</p>
+<h2 id="price">5. The price and the delivery</h2>
+<p>The box is big, so delivery is not cheap. For the light sticks on our list, COKODIVE asked {usd(min(send))} to {usd(max(send))} to Canada. If you want the cradle too, put both in one parcel: for the BTS Ver.4 that saved {usd(apart - stick["canada"])}. {s.a("/guides/cost-to-your-door/#one-parcel", "See the difference")}</p>
+<p>Look at the agency's own shop as well. It can be cheaper or more expensive. These are prices from {when(READ)}, before delivery and tax:</p>
+<table class="stack"><thead><tr><th scope="col">Item</th><th scope="col">Weverse Shop</th><th scope="col">COKODIVE</th></tr></thead><tbody>
+<tr><th scope="row">{link("tws-light-stick")}</th><td data-t="Weverse Shop">{s.ext(f["tws-light-stick"]["proof"], "US$35.05")}, sold from Korea</td><td data-t="COKODIVE">{usd(i["tws-light-stick"]["price"])}</td></tr>
+<tr><th scope="row">{link("illit-light-stick-keyring")}</th><td data-t="Weverse Shop">{s.ext(f["illit-light-stick-keyring"]["proof"], "US$36.00")}, sold from the US</td><td data-t="COKODIVE">{usd(i["illit-light-stick-keyring"]["price"])}</td></tr>
+</tbody></table>
+<p>Weverse Shop shows only after you log in whether it sends an item to your address. So we could not compare the totals.</p>
+<h2 id="preorder">Pre-orders</h2>
+<p>Some light sticks are sold in rounds. \u201c4th pre-order\u201d means the fourth round. You pay now and the shop sends it later, so look for the date on the page. For the {link("katseye-light-stick")} the shop says that it sends them from 24 December 2026. For some goods it also says that you may not be able to cancel.</p>
+<h2 id="real">Is it the real one?</h2>
+<p>Compare it with the agency's page: what is in the box, the size and the name of the maker. Some pages also give the numbers under which the radio part is approved. For the {s.ext(f["tws-light-stick"]["proof"], "TWS light stick")}, Weverse Shop gives one each for Korea, Japan and the US. If the label on yours shows another number, ask the shop.</p>"""
+    article(s, "light-stick-checklist",
+            "A light stick costs about as much as three albums, and every group has its own. Look at these five things before you order.", body,
+            [s.ext(f[x["id"]]["proof"], f"Weverse Shop: {E(s.full(x))}") for x in mine]
+            + [s.ext(u, f"Weverse Shop: Official Fanlight, {g}") for g, u, _ in lands]
+            + [s.ext(f["illit-light-stick-keyring"]["proof"], "Weverse Shop: ILLIT Official Light Stick Keyring"),
+               "The carts and product pages of " + s.ext(s.facts["shops"]["COKODIVE"]["home"], "COKODIVE")])
+
+
+def label(s):
+    s.at = "/guides/korean-skincare-label/"
+    ko = lambda t: f'<span lang="ko">{t}</span>'  # noqa: E731
+    f = s.facts["items"]
+    dates = [("사용기한 2028.03.15", "Use by 15 March 2028"), ("2028.03.15 까지", "Until 15 March 2028"), ("2026.03.16 제조", "Made on 16 March 2026"),
+             ("개봉 후 12개월", "12 months after you open it. The drawing of an open jar with \u201c12M\u201d means the same")]
+    names = [("향료", "Fragrance"), ("라벤더오일", "Lavender oil"), ("리날룰", "Linalool"), ("리모넨", "Limonene"), ("시트로넬올", "Citronellol"), ("제라니올", "Geraniol"), ("시트랄", "Citral")]
+    table = lambda rows, a, b: (f'<table class="rates words-table"><thead><tr><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead><tbody>'  # noqa: E731
+                                + "".join(f'<tr><th scope="row">{ko(k)}</th><td>{e}</td></tr>' for k, e in rows) + "</tbody></table>")
+    body = f"""<h2 id="dates">The dates</h2>
+<p>A Korean pack gives the date in one of two ways: the last day to use it, or the day it was made and how long it keeps once open. The order is year, month, day.</p>
+{table(dates, "On the pack", "In English")}
+<p>Many people read the wrong date. {ko("제조")} is the day it was made, not the last day to use it. {ko("까지")} means until. If a pack gives only the months after opening, it has to give the day it was made too.</p>
+<p>A line of letters and numbers next to the date is most often the batch number, {ko("제조번호")}. Keep it if you write to the shop or the brand about a problem.</p>
+<h2 id="ingredients">The ingredients</h2>
+<p>Look for {ko("전성분")} or {ko("모든 성분")}, all ingredients. The list starts with the one that is used most. There is an exception: ingredients of 1% or less can come in any order, and so can fragrance and colours. So the end of a long list does not tell you much about amounts.</p>
+<h2 id="fragrance">Fragrance, and \u201cunscented\u201d</h2>
+<p>{ko("향료")} means fragrance. Some substances in fragrances are known to cause allergies. Korea keeps {s.ext(ALLERGENS, "a list of them", lang="ko")}, and the word {ko("향료")} alone is not enough for those. Above a very small amount, the pack has to give their names. These are some that you will meet:</p>
+{table(names, "Korean", "English")}
+<p>On our list, {s.a("/items/haruharu-hand-nail-cream/", "the haruharu wonder hand cream")} names fragrance and five of these. {s.a("/items/haruharu-hyaluronic-cream/", "The 10 Hyaluronic Cream")} has lavender oil, and the brand sells an unscented version as well. The names of the two are nearly the same, so read the whole name in the shop.</p>
+<p>If something has made your skin react before, look for its name in the list before you order. A list without that name does not prove that there is none of it at all. If you are not sure, ask a doctor or a pharmacist. We cannot tell you what suits your skin.</p>
+<h2 id="companies">Two companies</h2>
+<p>{ko("화장품제조업자")} is the company that made it. {ko("화장품책임판매업자")} is the company that is responsible for selling it. If one company does both, the pack can say so in one line.</p>
+<p>A maker that you have never heard of is normal, because many brands have their products made for them. For {s.a("/items/haruharu-cleansing-oil/", "the cleansing oil of haruharu wonder")}, for example, the maker is GDK Cosmetics.</p>
+<h2 id="other">Three more words</h2>
+<dl class="words">
+<div><dt>{ko("용량")}</dt><dd>The amount inside, in ml or g. The weight of the pack is not part of it.</dd></div>
+<div><dt>{ko("제조국")}</dt><dd>The country where it was made. {s.a("/guides/made-in-korea/", "More about this word")}</dd></div>
+<div><dt>{ko("기능성화장품")}</dt><dd>Functional cosmetic. Korean law uses this name for certain kinds of products, such as sunscreen. It does not mean that a product is better than others. OLIVE YOUNG Global shows it as \u201cMFDS Evaluation of Functional Cosmetics\u201d, with \u201cN\u201d for no.</dd></div>
+</dl>
+<h2 id="english">No English on the pack?</h2>
+<ul class="ticks">
+<li>Look at the outer box before you throw it away. The date or the ingredients may be only there.</li>
+<li>Take a photo of the label, and let a translation app on your phone read it.</li>
+<li>Look the product up in a Korean shop. {s.ext(f["haruharu-hyaluronic-toner"]["proof"], "This page of Musinsa", lang="ko")} shows how long it keeps, the maker, the country and all ingredients in one table.</li>
+</ul>
+<p class="small">This page is about labels. It does not tell you whether a product is safe for you.</p>"""
+    article(s, "korean-skincare-label",
+            "The label tells you how long it keeps, what is in it and who made it. Here is how to find that when the pack is in Korean.", body,
+            [s.ext(LABEL_RULE, "Enforcement Rule of the Cosmetics Act, annex 4: what a pack must say", lang="ko") + " (in Korean)",
+             s.ext(ALLERGENS, "Ministry of Food and Drug Safety: rules on warnings and on allergens in cosmetics", lang="ko") + " (in Korean)",
+             s.ext(f["haruharu-hyaluronic-toner"]["proof"], "Musinsa: haruharu wonder Hyaluronic Toner", lang="ko") + " (in Korean)",
+             s.ext(f["haruharu-hyaluronic-cream"]["proof"], "Musinsa: haruharu wonder 10 Hyaluronic Cream", lang="ko") + " (in Korean)",
+             s.ext(f["haruharu-hand-nail-cream"]["proof"], "Musinsa: haruharu wonder Hand &amp; Nail Cream", lang="ko") + " (in Korean)",
+             s.ext(f["skin1004-centella-ampoule"]["proof"], "OLIVE YOUNG Global: SKIN1004 Madagascar Centella Ampoule")], sky="home")
+
+
+def trouble(s):
+    s.at = "/guides/problem-with-an-order/"
+    body = f"""<h2 id="film">Film it while you open it</h2>
+<p>{s.ext(COKO_REFUND, "COKODIVE")} asks for a video of you opening the parcel. Without one it may not look into your claim. A video helps with any other shop too. Show the label on the closed parcel first, and then each item as you take it out.</p>
+<h2 id="rules">What the shops say</h2>
+<p>These are the three shops on our list, as we read their pages on {when(READ)}:</p>
+<table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">Damaged, wrong or missing</th><th scope="col">What it wants from you</th><th scope="col">You changed your mind</th></tr></thead><tbody>
+<tr><th scope="row">{s.ext(COKO_REFUND, "COKODIVE")}</th><td data-t="Damaged, wrong or missing">Tell it within 10 days of delivery</td><td data-t="What it wants from you">An email with the order number, the items and the reason, and the video</td><td data-t="You changed your mind">Tell it within 10 days. The cost of the way back comes off your refund, and the first delivery cost is lost</td></tr>
+<tr><th scope="row">{s.ext(HARU_REFUND, "haruharu wonder")}</th><td data-t="Damaged, wrong or missing">Tell it at once</td><td data-t="What it wants from you">An email. Do not send anything back before it agrees</td><td data-t="You changed your mind">It does not take back beauty products</td></tr>
+<tr><th scope="row">{s.ext(OLIVE_REFUND, "OLIVE YOUNG Global")}</th><td data-t="Damaged, wrong or missing">Tell it as soon as you can, and within 30 days</td><td data-t="What it wants from you">A 1:1 inquiry on its website, with the order number and photos. If the item is a wrong one, a photo of the label on the parcel too</td><td data-t="You changed your mind">No returns and no exchanges</td></tr>
+</tbody></table>
+<p>If COKODIVE finds that you are right, you get a new one or your money back. OLIVE YOUNG Global pays for the return if it accepts your request. The money goes back the way you paid. Depending on the shop, that can take up to 15 business days.</p>
+<p>Have you changed your mind about a cheap album? COKODIVE does not take back an item that costs less than half of the return fee.</p>
+<h2 id="cancel">If you want to cancel</h2>
+<p>Write at once. COKODIVE pays back the full amount as long as it has not packed or sent the order. At haruharu wonder you can cancel a pre-order until it is sent. After that, the rules for returns apply.</p>
+<h2 id="late">If it is late</h2>
+<ul class="ticks">
+<li><b>Look at the tracking first.</b> Go to the courier's website yourself and type in the number. Do not follow a link in a text message about a parcel, because many of those are scams.</li>
+<li><b>Look at how long it should take.</b> haruharu wonder says 1 to 3 weeks by Korea Post. OLIVE YOUNG Global expects 8 to 11 days to Canada and 7 to 9 days to Australia.</li>
+<li><b>Was it a pre-order?</b> Then count from the day that the shop gives for sending it, not from the day you paid.</li>
+<li><b>Is there tax to pay?</b> A parcel can wait until you have paid it. {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</li>
+</ul>
+<p>Do not leave it too long. If nobody pays the tax or takes the parcel, it can go back to Korea or be destroyed. COKODIVE asks you for the cost of the return, and pays nothing back for a parcel that customs has destroyed. Neither COKODIVE nor OLIVE YOUNG Global pays you back if the address was wrong.</p>
+<h2 id="write">What to write</h2>
+<p>Keep it short. Give the order number, say what is wrong, add your proof and say what you want. For example:</p>
+<blockquote><p>Order 12345 arrived on 3 January. One of the two albums has a broken cover. I add a video of the opening and two photos. Please send a new one, or pay me back for that album. Thank you.</p></blockquote>
+<h2 id="silence">If the shop does not answer</h2>
+<p><b>Ask the company that you paid with.</b> The ACCC, the consumer authority in Australia, says that a card company may be able to undo a payment if you paid by credit card and the goods did not come. There can be a time limit. It says that PayPal can also pay you back in some cases. In Canada, ask your card company how it handles this.</p>
+<p><b>In Australia:</b> a shop abroad that sells straight to people in Australia has to follow the Australian Consumer Law. The ACCC adds that it can be difficult in practice to get your money back from such a shop. The law does not cover you if you have the goods sent to an address abroad first and forwarded from there.</p>
+<p><b>In Canada:</b> the consumer office of your province or territory can tell you what your rights are.</p>
+<h2 id="next">Before you order</h2>
+<ul class="ticks">
+<li>Write your address in full, with the postcode, and check it twice.</li>
+<li>Look for words such as \u201cnon-refundable\u201d on the page. COKODIVE does not take back goods from special promotions, and haruharu wonder does not take back sale items.</li>
+<li>Keep the order confirmation and the box until you know that all is well.</li>
+</ul>
+<p>We do not see your order and cannot step in for you. But if one of these shops did not keep to its own rules, {s.a("/about/#contact", "tell us")}. That matters for our list.</p>
+<p class="small">This is general information, not legal advice. The shop's own page counts.</p>"""
+    article(s, "problem-with-an-order",
+            "Every shop has its own rules, and one of them wants proof that you can make only once. Read this before you open the parcel.", body,
+            [s.ext(COKO_REFUND, "COKODIVE: refund policy"), s.ext(HARU_REFUND, "haruharu wonder: refund policy"), s.ext(OLIVE_REFUND, "OLIVE YOUNG Global: returns and exchanges"),
+             s.ext(ACCC, "Australian Competition and Consumer Commission: buying online")], sky="picks")
+
+
 # ───────────────────────── 확인하는 방법과 수입
 
 def how(s):
@@ -451,7 +687,7 @@ def how(s):
     where = {}
     for i in s.data["items"]:
         where.setdefault(i["checkedAt"], []).append(i)
-    about = {"Weverse Shop": "HYBE's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
+    about = {"Weverse Shop": "HYBE's own shop for its artists", "SMTOWN &STORE": "SM's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
              "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of the same chain"}
     rows = "".join(f'<tr><th scope="row">{E(n)}</th><td data-t="What it is">{about[n][0].upper() + about[n][1:]}</td><td data-t="Items">{len(v)}</td></tr>'
                    for n, v in sorted(where.items(), key=lambda x: -len(x[1])))

@@ -56,6 +56,96 @@
    "proof": "https://shop.weverse.io/en/shop/USD/artists/112/sales/62074",
    "says": "KOREA"
   },
+  "txt-perfect-storm": {
+   "kind": "K-pop album",
+   "what": "The standard version of the ninth mini album by TOMORROW X TOGETHER.",
+   "listed": "TXT - PERFECT STORM 9TH MINI ALBUM STANDARD RANDOM",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric poster, postcard, photocard, stickers"], ["Released", "16 November 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "550 g",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "The Weverse Shop page that we read is about the edition for the US of one of the versions. Small extras can differ."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/70318",
+   "says": "KOREA"
+  },
+  "seventeen-happy-burstday": {
+   "kind": "K-pop album",
+   "what": "The DAREDEVIL version of the group's fifth album.",
+   "listed": "SEVENTEEN - HAPPY BURSTDAY 5TH ALBUM DAREDEVIL VER RANDOM",
+   "facts": [["Format", "CD"], ["Released", "26 May 2025"], ["Label", "PLEDIS Entertainment"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "600 g",
+   "notes": ["“Random” means that the shop picks which one you get. You cannot choose it.", "HAPPY BURSTDAY comes in several versions. The others have another price and other contents."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/38811",
+   "says": "Korea"
+  },
+  "le-sserafim-made-my-night": {
+   "kind": "K-pop album",
+   "what": "The compact version of the group's second single album.",
+   "listed": "LE SSERAFIM - MADE MY NIGHT 2ND SINGLE ALBUM COMPACT VER RANDOM",
+   "facts": [["Format", "CD"], ["Released", "11 September 2026"], ["Label", "SOURCE MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "750 g",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "Weverse Shop also has this title on vinyl, and gives the Czech Republic for that one. This page is about the CD."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/50/sales/67136",
+   "says": "Korea"
+  },
+  "cortis-greengreen": {
+   "kind": "K-pop album",
+   "what": "A small version of the group's second EP that you play in the Weverse Albums app.",
+   "listed": "CORTIS - GREENGREEN 2ND EP ALBUM WEVERSE ALBUMS VER RANDOM",
+   "facts": [["Format", "Card with a code, no CD"], ["Released", "4 May 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "300 g",
+   "notes": ["There is no CD inside. You scan a code on a card and play the songs on your phone.", "“Random” means that the shop picks the version. You cannot choose it."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/255/sales/56308",
+   "says": "Korea"
+  },
+  "bts-map-of-the-soul-7": {
+   "kind": "K-pop album",
+   "what": "The group's fourth album, first sold in 2020.",
+   "listed": "BTS - 4TH FULL ALBUM MAP OF THE SOUL 7",
+   "facts": [["Format", "CD"], ["In the box", "Photo book, lyric book, CD, mini book, photo card, postcard, sticker, colouring paper"], ["Released", "21 February 2020"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"]],
+   "parcel": "1 kg",
+   "notes": ["The page lets you pick a version. The price here is for a random one. On 25 December 2026 versions 1 and 4 were sold out.", "MAP OF THE SOUL : 7 ~ THE JOURNEY ~ is another album, for Japan. Weverse Shop gives Japan as the country for that one."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/724",
+   "says": "Korea"
+  },
+  "aespa-lemonade": {
+   "kind": "K-pop album",
+   "what": "The ACID version of the group's second album.",
+   "listed": "AESPA - LEMONADE 2ND ALBUM ACID VER RANDOM",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, sticker, postcard, folded poster, photocard"], ["Released", "29 May 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "parcel": "650 g",
+   "notes": ["The ACID version has four covers. “Random” means that the shop picks one. You cannot choose it."],
+   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=28565",
+   "says": "South Korea"
+  },
+  "nct-dream-dreamscape": {
+   "kind": "K-pop album",
+   "what": "The photobook version of a mini album from 2024.",
+   "listed": "NCT DREAM - DREAM SCAPE 5TH MINI ALBUM PHOTOBOOK VER. RANDOM",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, stickers, postcard set, ornament card, folded poster, photocard"], ["Released", "25 March 2024"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "parcel": "800 g",
+   "notes": ["There are two covers, icantfeelanything and Smoothie. The shop picks one."],
+   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=22595",
+   "says": "South Korea"
+  },
+  "nct-wish-i-spy": {
+   "kind": "K-pop album",
+   "what": "The deluxe version of the group's fourth mini album, with a book of 184 pages.",
+   "listed": "NCT WISH - I SPY 4TH MINI ALBUM DELUXE BOOK VER",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, folded poster, sticker, photocard"], ["Released", "12 October 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "parcel": "600 g",
+   "notes": ["This version has one cover, so you know which book you will get. The poster and the photocard are random."],
+   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=29341",
+   "says": "South Korea"
+  },
+  "nct-127-blingy": {
+   "kind": "K-pop album",
+   "what": "The photobook version of the group's seventh album.",
+   "listed": "NCT 127 - BLINGY 7TH ALBUM PHOTOBOOK VER RANDOM",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, stickers, folded poster, postcard, identity card, 2 photocards"], ["Released", "24 August 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "parcel": "1 kg",
+   "notes": ["There are two covers. The shop picks one.", "SMTOWN &STORE's page is about the set with both covers."],
+   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=29120",
+   "says": "South Korea"
+  },
   "bts-light-stick-4": {
    "kind": "Official light stick",
    "what": "The fourth version of the group's official light stick.",
@@ -115,6 +205,76 @@
    "notes": ["The light stick is not included.", "The shop says that you may not be able to cancel once you have ordered."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/255/sales/75128",
    "says": "Republic of Korea"
+  },
+  "txt-light-stick-2": {
+   "kind": "Official light stick",
+   "what": "The second version of the official light stick of TOMORROW X TOGETHER.",
+   "listed": "TXT - OFFICIAL LIGHT STICK VER.2",
+   "facts": [["In the box", "Light stick, strap, pouch, manual, 5 photocards"], ["Size", "10.7 x 7.8 x 23.1 cm"], ["Material", "PC, ABS"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "About 3 hours"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "800 g",
+   "notes": ["Extras can come from another country. Weverse Shop gives China for a light stick cover and a light stick case of the same group."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/22323",
+   "says": "REPUBLIC OF KOREA"
+  },
+  "boynextdoor-light-stick": {
+   "kind": "Official light stick",
+   "what": "The group's official light stick, with a stand to put it in.",
+   "listed": "BOYNEXTDOOR - OFFICIAL LIGHT STICK SET",
+   "facts": [["In the box", "Light stick, stand, USB cable, dust bag, strap, manual, 6 photo cards"], ["Size", "9.6 x 9.6 x 21.1 cm"], ["Material", "ABS, PC"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "About 3 hours"], ["Manufacturer", "Thinkware"]],
+   "parcel": "800 g",
+   "notes": ["We took the contents of the box from Weverse Shop's page. COKODIVE's page gives the height as 20.8 cm."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/112/sales/71348",
+   "says": "REPUBLIC OF KOREA"
+  },
+  "seventeen-light-stick-3-10th": {
+   "kind": "Official light stick",
+   "what": "The third version of the group's official light stick, in the edition for its tenth anniversary.",
+   "listed": "SEVENTEEN - OFFICIAL LIGHT STICK VER.3 10TH ANNIV.",
+   "facts": [["In the box", "Light stick, dust bag, strap, manual"], ["Size", "9.7 x 9.7 x 23.8 cm"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "2.5 hours in normal mode, up to 4 hours in others"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "1.35 kg",
+   "notes": ["The regular Ver.3 is on our list too. The shop counts it as 1 kg, so its delivery costs less."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/36527",
+   "says": "KOREA"
+  },
+  "katseye-light-stick": {
+   "kind": "Official light stick",
+   "what": "The group's official light stick.",
+   "listed": "[4TH PRE-ORDER] KATSEYE - OFFICIAL LIGHT STICK",
+   "facts": [["In the box", "Light stick, strap, dust bag, manual, 5 photo cards"], ["Size", "8.6 x 8.6 x 21.05 cm"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "1.5 to 3.5 hours, depending on the mode"], ["Manufacturer", "FANLIGHT"]],
+   "parcel": "1.65 kg",
+   "notes": ["This is the fourth round of pre-orders. The shop says that it sends them from 24 December 2026."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/206/sales/42117",
+   "says": "KOREA"
+  },
+  "tws-light-stick": {
+   "kind": "Official light stick",
+   "what": "The group's official light stick. You can make it shorter, from 25.7 cm to 14.7 cm.",
+   "listed": "TWS - OFFICIAL LIGHT STICK",
+   "facts": [["In the box", "Light stick, strap, dust bag, 3 stickers, manual"], ["Size", "4.6 x 4.6 x 25.7 cm at its longest"], ["Material", "PC, ABS"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "About 3 hours"], ["Manufacturer", "Thinkware"]],
+   "parcel": "1.1 kg",
+   "notes": ["On 25 December 2026 Weverse Shop asked US$35.05 for it before tax and delivery. It shows only after you log in whether it can send it to you."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/165/sales/34776",
+   "says": "REPUBLIC OF KOREA"
+  },
+  "bts-light-stick-4-keyring": {
+   "kind": "Light stick keyring",
+   "what": "A small copy of the Ver.4 light stick on a key ring. It lights up too.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4 KEYRING",
+   "facts": [["Size", "5 x 11.98 cm"], ["Material", "ABS, PC, steel"], ["Power", "3 LR44 button batteries"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "650 g",
+   "notes": ["Weverse Shop gives China as the country of the batteries.", "Keep button batteries away from small children.", "The shop says that you may not be able to cancel once you have ordered."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/61852",
+   "says": "KOREA"
+  },
+  "illit-light-stick-keyring": {
+   "kind": "Light stick keyring",
+   "what": "A small copy of the group's light stick on a key ring. It lights up too.",
+   "listed": "ILLIT - OFFICIAL LIGHT STICK KEYRING",
+   "facts": [["Size", "4.5 x 4.3 x 13.8 cm"], ["Material", "PC, ABS, steel"], ["Power", "6 LR41 button batteries. It also works with 3, for a shorter time"], ["Runs for", "At least 1 hour"], ["Manufacturer", "Thinkware"]],
+   "parcel": "650 g",
+   "notes": ["Weverse Shop gives China as the country of the batteries.", "Keep button batteries away from small children."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/120/sales/61986",
+   "says": "KOREA"
   },
   "haruharu-barrier-essence": {
    "kind": "Skincare",
@@ -211,6 +371,33 @@
    "listed": "LANEIGE Lip Sleeping Mask EX 20g (Set/Single) (11 Shades)",
    "facts": [["Size", "20 g"], ["Brand", "LANEIGE"]],
    "notes": ["The shop lists 11 shades, alone or as a set, and some choices cost more than the price here."]
+  },
+  "haruharu-hyaluronic-cream": {
+   "kind": "Skincare",
+   "what": "A face cream to use after a toner. It contains lavender oil.",
+   "listed": "10 Hyaluronic Cream",
+   "facts": [["Size", "50 ml"], ["Other sizes", "90 ml, US$30.00"], ["Scent", "Contains lavender oil"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["Its label lists lavender oil, linalool and limonene. The shop also sells an unscented version, for US$22.00. Look for “Unscented” in the name."],
+   "proof": "https://www.musinsa.com/products/1581212",
+   "says": "한국 (Korea)"
+  },
+  "haruharu-hand-nail-cream": {
+   "kind": "Hand care",
+   "what": "A scented hand cream with bamboo extract and coconut oil.",
+   "listed": "Nourishing Calming Hand & Nail Cream",
+   "facts": [["Size", "50 ml, the only size"], ["Scent", "Contains fragrance"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["Its label lists fragrance, citronellol, geraniol, limonene, linalool and citral."],
+   "proof": "https://www.musinsa.com/products/3087711",
+   "says": "한국 (Korea)"
+  },
+  "skin1004-centella-ampoule": {
+   "kind": "Skincare",
+   "what": "A light serum with an extract of centella, a plant that is also called cica.",
+   "listed": "SKIN1004 Madagascar Centella Ampoule 100ml",
+   "facts": [["Size", "100 ml"], ["Other sizes", "55 ml, US$13.60"], ["Keeps for", "36 months from the day it was made"], ["Manufacturer", "SR BIOTEK"]],
+   "notes": ["US$18.70 was a sale price. The shop gave US$22.00 as the regular one.", "“Madagascar” is about the plant. The product was made in Korea."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA250127893",
+   "says": "South Korea"
   }
  },
  "together": {

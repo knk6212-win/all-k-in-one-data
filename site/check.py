@@ -201,7 +201,7 @@ def main():
         need(json.loads((a.app / "assets/data/sellers.json").read_text(encoding="utf-8")) == sellers, "판매처 명단이 앱의 것과 다릅니다")
 
     # 제조국의 근거가 적어 둔 곳의 주소인지, 상품이 정해 둔 판매처로 이어지는지
-    hosts = {"Weverse Shop": "shop.weverse.io", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr"}
+    hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr"}
     for i in data["items"]:
         f = facts["items"].get(i["id"])
         if not f:

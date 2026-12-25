@@ -32,7 +32,7 @@ UPDATED = "2026-12-25"  # 개인정보 안내와 이용 안내를 고친 날
 
 SECTIONS = {
     "albums": ("Albums", "disc", "K-pop albums"),
-    "sticks": ("Light sticks", "stick", "Light sticks and cradles"),
+    "sticks": ("Light sticks", "stick", "Light sticks, cradles and keyrings"),
     "beauty": ("Skincare and hair", "bride", "Skincare and hair care"),
 }
 E = html.escape
@@ -50,6 +50,11 @@ def day(iso):
 
 def when(iso):
     return f'<time datetime="{iso}">{day(iso)}</time>'
+
+
+def near_free(d):
+    """캐나다의 면세 한도(CA$20) 바로 아래인가. 환율이 조금만 움직여도 세금이 붙을 수 있다."""
+    return d.country is CANADA and d.tax_high == 0 and d.goods * d.rate > d.free * .9
 
 
 def listing(words, last="and"):
@@ -257,6 +262,8 @@ class Site:
 
     def fee_note(self, d):
         """총액에 넣지 않은 것. 캐나다에서는 세금을 대신 받는 곳이 자기 몫을 더 받는다."""
+        if near_free(d):
+            return f" This one is just below that, at about CA${d.goods * d.rate:.2f}. The exchange rate on the day decides."
         if d.country is not CANADA or d.tax_high == 0:
             return ""
         if d.by.startswith("Korea Post"):
@@ -294,7 +301,11 @@ class Site:
         elif doors[0].free_from:
             notes.append(f'Delivery is free from {usd(doors[0].free_from).removesuffix(".00")}, so a second item can cost less than it seems.')
         if item["section"] == "beauty":
-            notes.append("Read the label before you use it. We have not tried it and cannot tell you whether it suits your skin.")
+            notes.append(f'Read the label before you use it. We have not tried it and cannot tell you whether it suits your skin. {self.a("/guides/korean-skincare-label/", "How to read the label")}.')
+        elif item["section"] == "albums":
+            notes.append(f'Not sure which version to pick? {self.a("/guides/kpop-album-versions/", "What is in the box")}.')
+        elif f["kind"] == "Official light stick":
+            notes.append(f'{self.a("/guides/light-stick-checklist/", "Five things to look at")} before you buy a light stick.')
         others = [i for i in self.data["items"] if i["section"] == item["section"] and i["id"] != item["id"]]
         k = [i["id"] for i in self.data["items"] if i["section"] == item["section"]].index(item["id"])
         others = (others[k:] + others[:k])[:4]
@@ -339,6 +350,7 @@ class Site:
 </div>
 <h2>Delivery from {E(item["shop"])}</h2>
 <p class="measure">{E(shop["delivery"])}</p>
+<p>{self.a("/guides/problem-with-an-order/", "If the parcel is late, damaged or wrong", "more")}</p>
 <h2>More {E(SECTIONS[item["section"]][0].lower())}</h2>
 <ul class="grid four">{"".join(self.card(i) for i in others)}</ul>
 <p class="measure small">Is something on this page wrong? Write to {self.mail()} and we will look into it.</p>

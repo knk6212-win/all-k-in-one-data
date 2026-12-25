@@ -270,6 +270,7 @@ main .to-door { margin: 0; }
 .facts div { display: grid; grid-template-columns: 9.4rem minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); }
 .facts dt { font-weight: 700; }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+blockquote { margin: 14px 0 0; padding: 14px 20px; border-radius: 16px; background: var(--plate); }
 .ticks { list-style: none; padding: 0; }
 .ticks li { position: relative; padding-left: 30px; }
 .ticks li + li { margin-top: .6em; }
@@ -422,3 +423,9 @@ span[lang="ko"] { white-space: nowrap; }
 @media (max-width: 374px) { .art.sit { width: 84px; } .head:has(.coin) h1 { padding-right: 84px; } }
 @media (max-width: 339px) { .art.sit { display: none; } }
 @media print { .top nav, .menu, .foot, .saek, .check { display: none; } }
+
+/* 좁은 화면에서는 한글 낱말 표의 첫 칸도 줄을 바꾼다 */
+@media (max-width: 400px) {
+  .words-table th { width: 44%; }
+  .words-table th, .words-table th span { white-space: normal; word-break: keep-all; }
+}
