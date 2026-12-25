@@ -102,11 +102,11 @@ def home(s):
         row = {"sticks": ["seventeen-light-stick-3", "bts-light-stick-4", "enhypen-light-stick-2"],
                "goods": ["enhypen-seasons-greetings-2027", "txt-seasons-greetings-2027", "plave-seasons-greetings-2027"],
                "beauty": ["haruharu-barrier-essence", "laneige-lip-sleeping-mask", "haruharu-cleansing-oil", "cosrx-propolis-toner", "aestura-atobarrier-365"],
-               "clothes": ["nutoffe-essential-v-neck-knit", "cet-blin-wool-long-skirt", "unalloyed-argyle-wool-knit", "dankedir-wool-bandana-scarf", "nothing-written-carrel-collar-knit"],
+               "clothes": ["unalloyed-argyle-wool-knit", "alvinclo-half-zip-hoodie", "82gallery-heavy-cotton-sweatshirt", "chiquita-striped-boat-neck-t-shirt", "chiquita-corduroy-dress"],
                "gifts": ["gaanche-irworobongdo-silk-fan", "gat-wind-chime", "areum-celestial-maiden-door-bell", "gaanche-folk-painting-umbrella", "lotus-mother-of-pearl-keyring"]}.get(key)
         row = [s.items[i] for i in row if i in s.items] if row else mine[:3]
         pictures = "".join(s.img("goods/" + i["id"], 120, 120, "goods") for i in row)
-        some = "".join(f'<li>{s.a("/items/" + i["id"] + "/", E(s.full(i)))}</li>' for i in mine[:4])
+        some = "".join(f'<li>{s.a("/items/" + i["id"] + "/", E(s.full(i)))}</li>' for i in (row if len(row) > 4 else mine)[:4])  # 넓은 칸에는 그림으로 보인 것의 이름을 적는다
         shelves += (f'<section class="shelf{" broad" if broad else ""}"><span class="plate {key} wide">{pictures}</span><h3>{name}</h3><ul>{some}</ul>'
                     f'<p>{s.a("/items/#" + key, f"All {len(mine)} items" if len(mine) > 4 else "Prices and totals", "more")}</p></section>')
     head = f"""<div class="hero wrap">

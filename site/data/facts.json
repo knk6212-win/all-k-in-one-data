@@ -944,6 +944,60 @@
    "proof": "https://www.wconcept.com/product/wool-hair-bandana-knit-scarf-hair-accessories-3color-/720620515.html",
    "says": "Country of Origin: Korea"
   },
+  "82gallery-heavy-cotton-sweatshirt": {
+   "kind": "Sweatshirt",
+   "what": "A plain cotton sweatshirt with a round neck. The cuffs and the hem are ribbed.",
+   "listed": "Heavy Blend Cotton MTM",
+   "facts": [["Size", "S to XXL. Chest 60, 63, 64.5, 65 or 69 cm laid flat, length 68 to 78 cm, sleeve 56 to 67 cm"], ["Colours", "Black, cream, light brown, grey, red, blue, brown"], ["Material", "All cotton"], ["Department", "Men"], ["Brand", "+82GALLERY"]],
+   "notes": ["The page says that the cotton fabric is from Korea too.", "The page says “Non-returnable”. You cannot send it back if you change your mind."],
+   "proof": "https://www.wconcept.com/product/heavy-blend-cotton-mtm/720921437.html",
+   "says": "Country of Origin: South Korea"
+  },
+  "82gallery-essential-t-shirt": {
+   "kind": "T-shirt",
+   "what": "A plain cotton T-shirt with short sleeves and a round neck.",
+   "listed": "Essential 16s T-Shirt",
+   "facts": [["Size", "S to XXL. Chest 54.5, 55.5, 57, 59 or 62 cm laid flat, length 72 to 78.5 cm, sleeve 21 to 25 cm"], ["Colours", "White, black, grey, cream, brown, blue, red, navy"], ["Material", "All cotton"], ["Department", "Men"], ["Brand", "+82GALLERY"]],
+   "notes": ["The page says “Non-returnable”. You cannot send it back if you change your mind."],
+   "proof": "https://www.wconcept.com/product/essential-16s-t-shirt/720921443.html",
+   "says": "Country of Origin: South Korea"
+  },
+  "chiquita-striped-boat-neck-t-shirt": {
+   "kind": "T-shirt",
+   "what": "A cream cotton T-shirt with thin blue stripes, a wide neck and long sleeves with a button at the cuffs.",
+   "listed": "Cotton Striped Boat Neck Long Sleeve Tee Blue",
+   "facts": [["Size", "1 or 2. Chest 50 or 54 cm laid flat, length 62 or 70 cm, sleeve 56 or 58 cm"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "CHIQUITA"]],
+   "notes": ["It comes in red and in black too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price. The shop crossed out CA$80 and A$70. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
+   "proof": "https://www.wconcept.com/product/cotton-striped-boat-neck-long-sleeve-tee-blue/720933289.html",
+   "says": "Country of Origin: South Korea"
+  },
+  "chiquita-corduroy-dress": {
+   "kind": "Dress",
+   "what": "A long brown corduroy dress with a collar, buttons at the front and long sleeves. You put it on over your head.",
+   "listed": "Pullover Corduroy Dress [Brown] (244201SBR)",
+   "facts": [["Size", "1 or 2. Chest 53 or 58 cm laid flat, length 110 or 114 cm, sleeve 51 or 53 cm"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "CHIQUITA"]],
+   "notes": ["It comes in navy, khaki and white too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price. The shop crossed out CA$200 and A$190. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "proof": "https://www.wconcept.com/product/pullover-corduroy-dress-brown-244201sbr-/720485700.html",
+   "says": "Country of Origin: Korea"
+  },
+  "alvinclo-daily-striped-t-shirt": {
+   "kind": "T-shirt",
+   "what": "A loose cotton T-shirt with long sleeves, a round neck and thin stripes.",
+   "listed": "ALVINCLO Daily Stripe Loose Fit Long Sleeve Tee AVT958 (4 Colors)",
+   "facts": [["Size", "M, L or XL. Chest 55, 57 or 59 cm laid flat, length 69, 71 or 73 cm, sleeve 58, 60 or 62 cm"], ["Colours", "Ivory, brown, navy, black"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "ALVINCLO"]],
+   "notes": ["This is a reduced price. The shop crossed out CA$60 and A$50. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "The page says “Non-returnable”. You cannot send it back if you change your mind."],
+   "proof": "https://www.wconcept.com/product/alvinclo-daily-stripe-loose-fit-long-sleeve-tee-avt958-4-colors-/721082799.html",
+   "says": "Country of Origin: South Korea"
+  },
+  "alvinclo-half-zip-hoodie": {
+   "kind": "Hoodie",
+   "what": "A plain hoodie with a wide cut, a short zip at the neck and a pocket at the front.",
+   "listed": "Vislon Half-Zip Plain Overfit Hoodie (AVH623)",
+   "facts": [["Size", "M, L or XL. Chest 64, 66 or 68 cm laid flat, length 67, 70 or 73 cm, sleeve 58, 60 or 62 cm"], ["Colours", "Grey, brown, navy, black"], ["Material", "65% cotton, 35% polyester"], ["Department", "Women"], ["Brand", "ALVINCLO"]],
+   "notes": ["This is a reduced price. The shop crossed out CA$70 and A$60. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
+   "proof": "https://www.wconcept.com/product/alvinchlo-vislon-half-zip-plain-overfit-hoodie-avh623-/720438688.html",
+   "says": "Country of Origin: Republic of Korea"
+  },
   "hurom-h-aa-juicer": {
    "kind": "Slow juicer",
    "what": "A juicer that turns slowly and presses the juice out of fruit and vegetables.",
