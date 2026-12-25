@@ -207,7 +207,7 @@ class Site:
         return f'<div class="head wrap"><div>{above}<h1>{title}</h1>{lead}{more}</div><!--art--></div>'
 
     def footer(self):
-        links = [[("/items/", "Items"), ("/shops/", "Official shops"), ("/guides/", "Guides")],
+        links = [[("/items/", "Items"), ("/new/", "What is new"), ("/shops/", "Official shops"), ("/guides/", "Guides")],
                  [("/how-we-check/", "How we check"), ("/how-we-check/#earn", "How we earn"), ("/about/", "About and contact")],
                  [("/privacy/", "Privacy"), ("/terms/", "Terms of use")]]
         cols = "".join("<ul>" + "".join(f"<li>{self.a(p, t)}</li>" for p, t in col) + "</ul>" for col in links)

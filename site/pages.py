@@ -65,6 +65,7 @@ def write_all(s):
     for i in s.data["items"]:
         s.at = f"/items/{i['id']}/"
         s.item_page(i)
+    news(s)
     shops(s)
     guides(s)
     cost(s)
@@ -94,6 +95,8 @@ def home(s):
     n = len(s.data["items"])
     show = [s.items["bts-arirang-living-legend"], s.items["cosrx-snail-96-essence"]]
     most = max(d.high for i in show for d in s.doors(i))
+    last = max(first_day(i) for i in s.data["items"])
+    new = [i for i in s.data["items"] if first_day(i) == last]
     shelves = ""
     for key, (short, face, name) in SECTIONS.items():
         mine = [i for i in s.data["items"] if i["section"] == key]
@@ -127,6 +130,7 @@ def home(s):
 <h2>What is on the list</h2>
 <p class="measure">The list grows slowly because we check every item by hand. All {n} were made in Korea.</p>
 <div class="shelves">{shelves}</div>
+<p>{s.a("/new/", f"{len(new)} new items on {day(last)}", "more")}</p>
 </section>
 </div>
 <div class="band check"><section class="wrap ask">
@@ -171,6 +175,49 @@ def read_on(brands):
 def guide_list(s, level=3):
     return '<ul class="guides">' + "".join(
         f'<li>{s.img(art, 68, 68)}<div><h{level} class="name">{s.a(f"/guides/{path}/", title)}</h{level}><p>{about}</p></div></li>' for path, title, about, art in GUIDES) + "</ul>"
+
+
+# ───────────────────────── 새로 바뀐 것
+
+START = "2026-12-24"  # 목록을 시작한 날. 그날의 상품에는 added가 없다
+
+
+def first_day(item):
+    return item.get("added", START)
+
+
+def news(s):
+    """날마다 더한 상품은 목록에서 가져오고, 뺀 것과 글을 고친 것만 여기에 적는다. 새 날은 more의 맨 위에 더한다."""
+    s.at = "/new/"
+    guide = lambda path, text: s.a(f"/guides/{path}/", text)  # noqa: E731
+    more = {
+        "2026-12-26": [
+            f"Our albums now open at OLIVE YOUNG Global. We took 14 albums off the list, because it does not sell them. We also took off a cream that it sells only in another version, and three juicers, because we found no partner programme at the shop in Canada that sold them. {s.a('/how-we-check/#earn', 'Why we need one')}",
+            f"The {guide('kpop-album-versions', 'guide to album versions')} now shows what one, two and three albums cost in one parcel.",
+        ],
+        "2026-12-25": [
+            f"This website opened, with {s.a('/guides/', COUNT[len(GUIDES)] + ' guides')}.",
+            f"The {s.a('/shops/', 'shop check')} now knows the sellers that Purito Seoul and AXIS-Y name on their websites.",
+        ],
+        START: ["We started the list for the Android app that we are testing."],
+    }
+    days = sorted({first_day(i) for i in s.data["items"]}, reverse=True)
+    assert set(days) == set(more), "news()의 more에 새 날을 적으세요"
+    word = {"albums": "albums", "sticks": "light sticks and parts", "goods": "K-pop goods", "beauty": "skincare and hair care items",
+            "gifts": "Korean gifts", "clothes": "pieces of clothing"}
+    body = ""
+    for d in days:
+        mine = [i for i in s.data["items"] if first_day(i) == d]
+        kinds = listing(s.a(f"/items/#{k}", f"{n}\u00a0{word[k]}") for k in SECTIONS if (n := sum(i["section"] == k for i in mine)))
+        # 가장 새로운 날의 상품만 하나씩 보여 준다
+        count = f"{len(mine)} new items: {kinds}." if d == days[0] else f"{len(mine)} items from that day are on the list now: {kinds}."
+        cards = f'<ul class="grid four">{"".join(s.card(i) for i in mine)}</ul>' if d == days[0] else ""
+        body += f'<section><h2 id="d{d}">{when(d)}</h2>' + "".join(f'<p class="measure">{x}</p>' for x in [*more[d], count]) + cards + "</section>"
+    s.write("/new/", "What is new on All K in One", "The items we added, the ones we took off the list and the guides we changed, day by day.",
+            f'<div class="wrap">{body}</div>',
+            head=s.head("What is new", "In Korea, a magpie is said to bring good news. Here is ours, day by day: what we added, what we took off the list and which guides we changed.",
+                        f'<p class="small">Last change on {when(days[0])}</p>'),
+            sky="picks", art=s.img("magpie", 200, 180, "art perch", "A magpie on a persimmon branch", lazy=False))
 
 
 # ───────────────────────── 상품 목록
