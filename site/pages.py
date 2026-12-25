@@ -226,7 +226,7 @@ def shops(s):
 </div>"""
     s.write("/shops/", "Official K-pop shops and skincare sellers",
             "Check whether a K-pop agency or a skincare brand names a shop on its own website. Lists for Canada, Australia and worldwide orders.",
-            body, head=head, sky="check", art=s.img("mapae", 176, 264, "art hang", "A medallion that royal officers in old Korea showed as proof", lazy=False))
+            body, head=head, sky="check", art=s.img("mapae", 176, 264, "art hang coin", "A medallion that royal officers in old Korea showed as proof", lazy=False))
 
 
 # ───────────────────────── 안내 글

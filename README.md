@@ -43,7 +43,7 @@ COKODIVE의 배송비는 장바구니에 상품 하나를 담고, 배송비 계�
 
 ## 홈페이지(`site/`)
 
-이 목록을 읽어 만드는 영어 홈페이지입니다. 만들고 고치는 법은 [site/README.md](site/README.md)에 있습니다. 목록에 상품을 더할 때는 `site/data/facts.json`에도 그 상품을 적습니다.
+이 목록을 읽어 만드는 영어 홈페이지입니다. 주소는 <https://all-k-in-one.pages.dev/>입니다. 만들고 고치는 법은 [site/README.md](site/README.md)에 있습니다. 목록에 상품을 더할 때는 `site/data/facts.json`에도 그 상품을 적습니다.
 
 ## 구글 플레이의 그림(`store/`)
 

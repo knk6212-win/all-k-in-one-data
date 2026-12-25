@@ -38,4 +38,4 @@ python3 site/build.py --preview 폴더   올리지 않고 열어 볼 때
 
 ## 올릴 때
 
-Cloudflare Pages에 이 저장소를 이어 둡니다. 만드는 명령은 `python3 site/check.py && python3 site/build.py`, 내보낼 폴더는 `site/dist`입니다. 확인에서 걸리면 올라가지 않고 앞의 것이 그대로 남습니다. 주소가 바뀌면 `build.py`의 `BASE`를 고칩니다.
+Cloudflare Pages가 이 저장소의 `main`을 보고 있어서, `main`에 올리면 몇 분 안에 <https://all-k-in-one.pages.dev/>가 새로 만들어집니다. 만드는 명령은 `python3 site/check.py && python3 site/build.py`, 내보낼 폴더는 `site/dist`입니다. 확인에서 걸리면 올라가지 않고 앞의 것이 그대로 남습니다. 주소가 바뀌면 `build.py`의 `BASE`를 고칩니다.
