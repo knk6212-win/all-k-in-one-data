@@ -338,8 +338,8 @@ class Site:
             notes.append(f'Not sure which version to pick? {self.a("/guides/kpop-album-versions/", "What is in the box")}.')
         elif f["kind"] == "Official light stick":
             notes.append(f'{self.a("/guides/light-stick-checklist/", "Five things to look at")} before you buy a light stick.')
-        if f.get("natural"):  # 대나무, 자개처럼 식물이나 동물에서 온 것
-            notes.append(f'{E(f["natural"])} In Australia, the Department of Agriculture may have to inspect goods before you get them. '
+        if item.get("natural"):  # 대나무, 자개처럼 식물이나 동물에서 온 것
+            notes.append(f'{E(item["natural"])} In Australia, the Department of Agriculture may have to inspect goods before you get them. '
                          f'{self.ext(ABF, "What the Australian Border Force says")}')
         more = SECTIONS[item["section"]][0]
         more = more if more.startswith("K") else more.lower()  # K-pop goods와 Korean gifts는 대문자로 시작한다

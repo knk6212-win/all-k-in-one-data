@@ -727,8 +727,7 @@
    "notes": ["The shop's name for it says silk. The page gives the material as cotton-silk.", "The shop says that it can take up to a week after you order before it sends this item."],
    "proof": "https://cokodive.com/products/ilwolobongdo-silk-folding-fan",
    "says": "제조국 대한민국",
-   "picture": true,
-   "natural": "The ribs are bamboo."
+   "picture": true
   },
   "gaanche-flower-butterfly-fan": {
    "kind": "Folding fan",
@@ -739,8 +738,7 @@
    "notes": ["Ivory is only the name of the colour. The fan is made of bamboo and polyester.", "The shop says that it can take up to a week after you order before it sends this item."],
    "proof": "https://cokodive.com/products/flowers-and-butterfly-folding-fan-ivory",
    "says": "제조국 대한민국",
-   "picture": true,
-   "natural": "The ribs are bamboo."
+   "picture": true
   },
   "changdeokgung-phoenix-silk-scarf": {
    "kind": "Silk scarf",
@@ -773,8 +771,7 @@
    "notes": ["Both kinds cost the same.", "The page says that it won a prize in Korea's contest for tourist souvenirs in 2025.", "The shop says that it can take up to a week after you order before it sends this item."],
    "proof": "https://cokodive.com/products/gat-wind-chime",
    "says": "Made in Korea",
-   "picture": true,
-   "natural": "It has charcoal and paper in it."
+   "picture": true
   },
   "silla-gold-crown-pin-badge": {
    "kind": "Pin badge",
@@ -806,8 +803,7 @@
    "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
    "proof": "https://cokodive.com/products/lotus-pattern-keyring",
    "says": "Made in korea",
-   "picture": true,
-   "natural": "Mother-of-pearl comes from the inside of shells."
+   "picture": true
   },
   "areum-celestial-maiden-door-bell": {
    "kind": "Door bell",

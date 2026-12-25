@@ -40,7 +40,7 @@ laneige-lip-sleeping-mask
 """.split())
 
 MUST = {"id", "section", "maker", "name", "note", "price", "shop", "checkedAt", "madeIn", "url"}
-MAY = {"from", "unscented", "low", "added", "priced", "checked", "send", "soldOut"}
+MAY = {"from", "unscented", "low", "added", "priced", "checked", "send", "soldOut", "natural"}
 
 # 총액을 보여 주는 나라. 상품값이 나오는 곳에 배송비와 세금을 더한 값도 함께 보여야 해서, 세 나라가 모두 있어야 한다.
 COUNTRIES = {"uk", "canada", "australia"}
@@ -188,6 +188,8 @@ def main():
                 bad.append(f"{where}: {p['shop']}의 상품에는 세 나라까지의 배송비(send)를 적습니다: {send}")
         if "soldOut" in p and p["soldOut"] is not True:
             bad.append(f"{where}: 품절이 아니면 soldOut을 지웁니다")
+        if "natural" in p and not (isinstance(p["natural"], str) and re.fullmatch(r"[A-Z][^\n]{5,80}\.", p["natural"])):
+            bad.append(f"{where}: natural에는 무엇이 들었는지 짧은 영어 문장 하나를 적습니다: {p['natural']!r}")
         if p["section"] == "beauty" and re.search(r"\bsun\b|sunscreen|\bspf\b|\bpa\+", f"{p['name']} {p['note']}".lower()):
             bad.append(f"{where}: 선크림은 나라마다 의약품일 수 있어 넣지 않습니다")
         if p["id"] not in FIRST:

@@ -1,5 +1,5 @@
 {
- "rev": 7,
+ "rev": 8,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
@@ -1151,6 +1151,7 @@
    "shop": "COKODIVE",
    "checkedAt": "COKODIVE",
    "madeIn": "Korea",
+   "natural": "The ribs are bamboo.",
    "url": "https://cokodive.com/products/ilwolobongdo-silk-folding-fan",
    "priced": "2026-12-25",
    "checked": "2026-12-25",
@@ -1167,6 +1168,7 @@
    "shop": "COKODIVE",
    "checkedAt": "COKODIVE",
    "madeIn": "Korea",
+   "natural": "The ribs are bamboo.",
    "url": "https://cokodive.com/products/flowers-and-butterfly-folding-fan-ivory",
    "priced": "2026-12-25",
    "checked": "2026-12-25",
@@ -1215,6 +1217,7 @@
    "shop": "COKODIVE",
    "checkedAt": "COKODIVE",
    "madeIn": "Korea",
+   "natural": "It has charcoal and paper in it.",
    "url": "https://cokodive.com/products/gat-wind-chime",
    "priced": "2026-12-25",
    "checked": "2026-12-25",
@@ -1263,6 +1266,7 @@
    "shop": "COKODIVE",
    "checkedAt": "COKODIVE",
    "madeIn": "Korea",
+   "natural": "Mother-of-pearl comes from the inside of shells.",
    "url": "https://cokodive.com/products/lotus-pattern-keyring",
    "priced": "2026-12-25",
    "checked": "2026-12-25",
