@@ -8,7 +8,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 
 1. `v1/products.json`을 고치고 맨 위의 `rev`를 1 올립니다. 앱은 `rev`가 더 큰 목록만 받습니다.
 2. 새 상품이면 올린 날을 `added`에 적고, 직접 그린 그림을 `v1/goods/<id>.png`로 넣습니다. 그 그룹을 고르고 알림을 켠 사람에게 알림이 갑니다.
-3. `python3 tool/check.py`로 확인한 뒤 올립니다. 인터넷에는 5분쯤 뒤에 바뀐 목록이 보입니다.
+3. `python3 tool/check.py`와 `python3 site/check.py`로 확인한 뒤 올립니다. 인터넷에는 5분쯤 뒤에 바뀐 목록이 보입니다.
 
 값과 배송비, 환율은 일주일에 한 번 다시 봅니다. 판매처에서 다시 본 상품은 `priced`를, 배송비를 다시 보았으면 `door`의 `seen`을 그날로 고칩니다.
 
@@ -40,6 +40,10 @@ The product list read by the All K in One app. Group and brand names only say wh
 | `shops` | 판매처마다 보내는 방법(`by`)과 배송비 단계(`steps`: 상품값이 얼마부터 배송비가 얼마인지), 결제할 때 세금을 함께 받는 나라(`adds`) |
 
 COKODIVE의 배송비는 장바구니에 상품 하나를 담고, 배송비 계산 칸에 나라를 넣어 나온 가장 싼 값(FedEx)입니다. 택배사의 그때 요금이라 조금씩 바뀝니다.
+
+## 홈페이지(`site/`)
+
+이 목록을 읽어 만드는 영어 홈페이지입니다. 만들고 고치는 법은 [site/README.md](site/README.md)에 있습니다. 목록에 상품을 더할 때는 `site/data/facts.json`에도 그 상품을 적습니다.
 
 ## 구글 플레이의 그림(`store/`)
 

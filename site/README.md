@@ -1,0 +1,41 @@
+# 홈페이지
+
+`v1/products.json`을 읽어 만드는 All K in One의 영어 홈페이지입니다. 앱과 같은 상품, 같은 총액, 같은 가게 확인을 씁니다.
+
+The source of the All K in One website. The texts and drawings are ours, so please ask before you reuse them. The typeface is Gothic A1 under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+
+## 만들고 확인하기
+
+```
+python3 site/build.py          올릴 홈페이지를 site/dist에 만듭니다
+python3 site/check.py          주소, 값, 글자, 가게 확인을 다시 봅니다
+python3 site/build.py --preview 폴더   올리지 않고 열어 볼 때
+```
+
+파이썬만 있으면 됩니다. `node`가 있으면 가게 확인 시험(`check_test.mjs`)도 함께 돕니다.
+
+## 무엇이 어디에 있나
+
+| 파일 | 내용 |
+| --- | --- |
+| `pages.py` | 모든 글. 우리가 확인한 것만, 확인한 곳과 날짜를 함께 적습니다. |
+| `build.py` | 페이지의 틀, 상품 카드, 상품 페이지, 가게 줄 |
+| `door.py` | 집까지의 총액. 앱과 같은 셈입니다. |
+| `check.js` | 가게 확인. 앱과 같은 답을 합니다. |
+| `data/facts.json` | 상품마다의 사실과 근거 주소 |
+| `data/sellers.json` | 소속사와 브랜드가 적어 둔 판매처. 앱의 것과 같은 파일이어야 합니다. |
+| `site.css` | 모양 |
+| `_headers` | 보안 규칙과 글꼴을 오래 두고 쓰는 규칙 |
+| `fonts.py`, `pictures.py` | 글꼴과 그림을 다시 만들 때만 씁니다. 새 한글을 글에 넣으면 `fonts.py`를 돌립니다. |
+
+## 고칠 때
+
+- 상품을 더하면 `data/facts.json`에도 그 상품을 적고, 그림을 `art/goods/<id>.svg`로 넣습니다. 빠지면 만들다가 멈춥니다.
+- 값과 배송비, 환율은 `v1/products.json`에서 옵니다. 그 파일을 고치면 홈페이지도 새로 만들어집니다.
+- 앱의 판매처 명단, 가게 확인, 총액을 고치면 여기 것도 고치고 `check.py --app 앱의 폴더`를 돌립니다.
+- 나라를 더할 때는 `door.py`의 `COUNTRIES`에 넣습니다.
+- 수수료가 붙는 주소를 쓰기 시작하면 그 자리에 `Ad`를 붙이고, 첫 화면의 "Nobody pays us today", `/how-we-check/#earn`, `/privacy/`, `/terms/`, `/about/`, 상품 페이지의 "This link does not earn us money"를 함께 고칩니다. `check.py`는 수수료가 붙는 주소가 보이면 멈춥니다.
+
+## 올릴 때
+
+Cloudflare Pages에 이 저장소를 이어 둡니다. 만드는 명령은 `python3 site/check.py && python3 site/build.py`, 내보낼 폴더는 `site/dist`입니다. 확인에서 걸리면 올라가지 않고 앞의 것이 그대로 남습니다. 주소가 바뀌면 `build.py`의 `BASE`를 고칩니다.

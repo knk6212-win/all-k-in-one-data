@@ -1,0 +1,221 @@
+{
+ "seen": "2026-12-25",
+ "shops": {
+  "COKODIVE": {
+   "site": "cokodive.com",
+   "home": "https://cokodive.com/",
+   "kind": "K-pop shop in Korea",
+   "text": "COKODIVE is a Korean shop for K-pop albums and goods. The artists' agencies do not run it. It is on Hanteo Chart's list of certified stores, which means that its album sales count towards that chart.",
+   "proof": "https://www.hanteochart.com/en/family/search",
+   "proofName": "Hanteo Chart's list",
+   "delivery": "Delivery goes by weight, so we put each item in the shop's cart and wrote down the cheapest offer. The shop does not collect your country's tax."
+  },
+  "haruharu wonder": {
+   "site": "haruharuwonder.com",
+   "home": "https://haruharuwonder.com/",
+   "kind": "The brand's own shop",
+   "text": "haruharu wonder is a Korean skincare brand, and it runs this shop itself.",
+   "delivery": "Korea Post takes 1 to 3 weeks and costs US$5, or nothing from US$50. Express takes 3 to 10 business days and costs US$20, US$10 from US$50 and nothing from US$100. The shop does not collect your country's tax."
+  },
+  "OLIVE YOUNG Global": {
+   "site": "global.oliveyoung.com",
+   "home": "https://global.oliveyoung.com/",
+   "kind": "Korean beauty store",
+   "text": "OLIVE YOUNG Global is the overseas shop of OLIVE YOUNG, a Korean chain of health and beauty stores. It sells many brands.",
+   "delivery": "Delivery costs US$25 and is free from US$60. The shop expects a parcel to take 8 to 11 days to Canada and 7 to 9 days to Australia. It adds Australian GST when you pay. For Canada, tax is due on delivery."
+  }
+ },
+ "items": {
+  "bts-arirang-living-legend": {
+   "kind": "K-pop album",
+   "what": "The Living Legend version of ARIRANG, the group's fifth album.",
+   "listed": "BTS - ARIRANG 5TH ALBUM LIVING LEGEND VER",
+   "facts": [["Format", "CD"], ["Released", "20 March 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1.5 kg",
+   "notes": ["ARIRANG comes in several versions. This one is a single design, so you know what you will get."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/55555",
+   "says": "Republic of Korea"
+  },
+  "enhypen-sin-parallel-world": {
+   "kind": "K-pop album",
+   "what": "The standard version of a spin-off single album.",
+   "listed": "ENHYPEN - THE SIN : PARALLEL WORLD SPIN OFF SINGLE ALBUM STANDARD VER RANDOM",
+   "facts": [["Format", "CD"], ["Released", "23 November 2026"], ["Label", "BELIFT LAB"], ["Manufacturer", "KT Genie Music, Stone Music Entertainment"]],
+   "parcel": "800 g",
+   "notes": ["\u201cRandom\u201d means that the shop picks the version. You cannot choose it."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/75189",
+   "says": "KOREA"
+  },
+  "boynextdoor-home": {
+   "kind": "K-pop album",
+   "what": "The standard version of the group's first studio album.",
+   "listed": "BOYNEXTDOOR - HOME 1ST STUDIO ALBUM STANDARD RANDOM",
+   "facts": [["Format", "CD"], ["Released", "8 June 2026"], ["Label", "KOZ Entertainment"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "550 g",
+   "notes": ["\u201cRandom\u201d means that the shop picks the version. You cannot choose it.", "There is also a later repackage, HOME: DELUXE. This page is about the first release."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/112/sales/62074",
+   "says": "KOREA"
+  },
+  "bts-light-stick-4": {
+   "kind": "Official light stick",
+   "what": "The fourth version of the group's official light stick.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4",
+   "facts": [["In the box", "Light stick, dust bag, strap, manual, 7 instant photos"], ["Size", "9.3 x 9.3 x 21.8 cm"], ["Material", "ABS, PC"], ["Power", "3 AAA alkaline batteries, not included"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "1.4 kg",
+   "notes": ["The shop calls this its final batch and says that it is ready to ship.", "The charging cradle is sold separately. The Ver.4 cradle fits this version only."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/54189",
+   "says": "KOREA"
+  },
+  "seventeen-light-stick-3": {
+   "kind": "Official light stick",
+   "what": "The third version of the group's official light stick.",
+   "listed": "SEVENTEEN - OFFICIAL LIGHT STICK VER.3",
+   "facts": [["In the box", "Light stick, dust bag, strap, manual"], ["Size", "9.7 x 9.7 x 23.8 cm"], ["Material", "ABS, PC"], ["Power", "3 AAA alkaline batteries, not included"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "1 kg",
+   "notes": ["There is also a 10th anniversary edition of Ver.3. This page is about the regular one."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/13690",
+   "says": "KOREA"
+  },
+  "le-sserafim-light-stick": {
+   "kind": "Official light stick",
+   "what": "The group's official light stick.",
+   "listed": "LE SSERAFIM - OFFICIAL LIGHT STICK",
+   "facts": [["In the box", "Light stick, dust bag, strap, manual"], ["Size", "About 4.96 x 4.2 x 25.7 cm"], ["Material", "ABS, PC"], ["Power", "3 AAA alkaline batteries, not included"], ["Runs for", "3 hours"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "800 g",
+   "notes": [],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/50/sales/14167",
+   "says": "KOREA"
+  },
+  "enhypen-light-stick-2": {
+   "kind": "Official light stick",
+   "what": "The Renewal Edition of the group's second official light stick.",
+   "listed": "[2ND PRE-ORDER] ENHYPEN - OFFICIAL LIGHT STICK VER.2 (RENEWAL EDITION)",
+   "facts": [["In the box", "Light stick, strap, dust bag, 6 photo cards, manual"], ["Size", "9.93 x 9.2 x 22.54 cm"], ["Material", "ABS, PC"], ["Power", "3 AAA alkaline batteries, not included"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "1.75 kg",
+   "notes": ["This is a pre-order. You pay now and the shop sends it later, so look for the shipping date on the shop's page."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/69978",
+   "says": "KOREA"
+  },
+  "bts-light-stick-4-cradle": {
+   "kind": "Light stick cradle",
+   "what": "A stand for the BTS Official Light Stick Ver.4.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4 CRADLE",
+   "facts": [["In the box", "Cradle, USB-C cable, manual"], ["Size", "6.6 x 13.7 x 6.6 cm"], ["Material", "ABS, PC"], ["Works with", "BTS Official Light Stick Ver.4 only"], ["Power", "The shop suggests a 5 V, 1 A adapter"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "700 g",
+   "notes": ["The light stick is not included.", "The shop says that you may not be able to cancel once you have ordered."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/54195",
+   "says": "KOREA"
+  },
+  "cortis-light-stick-cradle": {
+   "kind": "Light stick cradle",
+   "what": "A stand for the CORTIS Official Light Stick.",
+   "listed": "CORTIS - OFFICIAL LIGHT STICK CRADLE",
+   "facts": [["In the box", "Cradle, cradle cap, USB-C cable, manual"], ["Size", "10.7 x 9 x 10.3 cm"], ["Material", "ABS, SUS, CU, NBR+PVC"], ["Works with", "CORTIS Official Light Stick only"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "750 g",
+   "notes": ["The light stick is not included.", "The shop says that you may not be able to cancel once you have ordered."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/255/sales/75128",
+   "says": "Republic of Korea"
+  },
+  "haruharu-barrier-essence": {
+   "kind": "Skincare",
+   "what": "A creamy, unscented essence.",
+   "listed": "Probiotics Barrier Essence / Unscented",
+   "facts": [["Size", "120 ml"], ["Other sizes", "30 ml, US$10.00"], ["Scent", "Unscented"], ["How to use it", "Shake it well first"]],
+   "notes": ["The shop's page says that you can order only one at a time."]
+  },
+  "haruharu-cleansing-oil": {
+   "kind": "Skincare",
+   "what": "An unscented oil that washes off make-up.",
+   "listed": "Moisture Cleansing Oil / Unscented",
+   "facts": [["Size", "150 ml"], ["Other sizes", "30 ml, US$8.00"], ["Scent", "Unscented"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["It used to have \u201cDeep\u201d in its name. The shop says that the ingredients are the same.", "The shop allows one 30 ml bottle per order."],
+   "proof": "https://www.musinsa.com/products/1729613",
+   "says": "\ud55c\uad6d (Korea)"
+  },
+  "haruharu-facial-oil": {
+   "kind": "Skincare",
+   "what": "A light oil for the last step of a routine.",
+   "listed": "Facial Oil",
+   "facts": [["Size", "30 ml"], ["Other sizes", "10 ml, US$11.00"], ["Scent", "Contains lavender oil"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["Unlike the other haruharu wonder items here, it is not sold as unscented. Its label lists lavender oil, linalool and limonene."],
+   "proof": "https://www.musinsa.com/products/1581416",
+   "says": "\ud55c\uad6d (Korea)"
+  },
+  "haruharu-bakuchiol-eye-cream": {
+   "kind": "Skincare",
+   "what": "An unscented eye cream with bakuchiol.",
+   "listed": "Bakuchiol Eye Cream / Unscented",
+   "facts": [["Size", "20 ml, the only size"], ["Scent", "Unscented"]],
+   "notes": [],
+   "proof": "https://www.musinsa.com/products/4640828",
+   "says": "\ub300\ud55c\ubbfc\uad6d (Republic of Korea)"
+  },
+  "haruharu-hyaluronic-toner": {
+   "kind": "Skincare",
+   "what": "A toner that the shop sells as free of alcohol and fragrance.",
+   "listed": "Black Rice Hyaluronic Toner / Free of Alcohol & Fragrance",
+   "facts": [["Size", "150 ml"], ["Other sizes", "30 ml, US$6.00 and 300 ml, US$32.00"], ["Scent", "Fragrance free"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["The brand has another version of this toner that is not sold as fragrance free. Look for \u201cFree of Alcohol & Fragrance\u201d in the name.", "The shop allows one 30 ml bottle per order."],
+   "proof": "https://www.musinsa.com/products/2015225",
+   "says": "\ud55c\uad6d (Korea)"
+  },
+  "haruharu-soft-cleansing-gel": {
+   "kind": "Skincare",
+   "what": "An unscented gel face wash.",
+   "listed": "Moisture 5.5 Soft Cleansing Gel / Unscented",
+   "facts": [["Size", "100 ml"], ["Other sizes", "20 ml, US$5.00"], ["Scent", "Unscented"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": [],
+   "proof": "https://www.musinsa.com/products/1729608",
+   "says": "\ud55c\uad6d (Korea)"
+  },
+  "torriden-dive-in-serum-set": {
+   "kind": "Skincare set",
+   "what": "A set built around the Dive In hyaluronic acid serum.",
+   "listed": "Torriden Dive In Low Molecular Hyaluronic Acid Serum 50ml (+Refill 50ml*2+Serum 20ml*2+Intensive Cream 20ml)",
+   "facts": [["In the set", "One 50 ml serum, two 50 ml refills, two 20 ml serums, one 20 ml cream"], ["Brand", "Torriden"]],
+   "notes": ["The brand has changed the bottle and the formula. The shop says that it sends the new one."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145063",
+   "says": "Korea"
+  },
+  "dr-althea-345-relief-cream": {
+   "kind": "Skincare set",
+   "what": "Two 50 ml packs of the 345 Relief Cream with a small serum.",
+   "listed": "Dr. Althea 345 Relief Cream 50ml (+50ml+345 Serum 15ml)",
+   "facts": [["In the set", "Two 50 ml creams, one 15 ml serum"], ["Brand", "Dr. Althea"]],
+   "notes": []
+  },
+  "aestura-atobarrier-365": {
+   "kind": "Skincare",
+   "what": "A face cream.",
+   "listed": "AESTURA Atobarrier 365 Cream 80ml (2 Options)",
+   "facts": [["Size", "80 ml"], ["Brand", "AESTURA"]],
+   "notes": ["The shop lists two options. Check which one you have picked before you pay."]
+  },
+  "unove-hair-mask-double": {
+   "kind": "Hair care set",
+   "what": "Two large packs of a hair mask.",
+   "listed": "UNOVE Deep Damage Repair Hair Mask 320mL Double Pack (6 Options)",
+   "facts": [["In the set", "Two 320 ml packs"], ["Brand", "UNOVE"]],
+   "notes": ["The shop lists six options, and some cost more than the price here."]
+  },
+  "bioheal-boh-3d-lifting": {
+   "kind": "Skincare",
+   "what": "A face cream.",
+   "listed": "BIOHEAL BOH Probioderm 3D Lifting Cream 50mL (4 Options)",
+   "facts": [["Size", "50 ml"], ["Brand", "BIOHEAL BOH"]],
+   "notes": ["The shop lists four options, and some cost more than the price here."]
+  },
+  "laneige-lip-sleeping-mask": {
+   "kind": "Lip care",
+   "what": "A lip mask to leave on overnight.",
+   "listed": "LANEIGE Lip Sleeping Mask EX 20g (Set/Single) (11 Shades)",
+   "facts": [["Size", "20 g"], ["Brand", "LANEIGE"]],
+   "notes": ["The shop lists 11 shades, alone or as a set, and some choices cost more than the price here."]
+  }
+ },
+ "together": {
+  "seen": "2026-12-25",
+  "albums": {"items": ["boynextdoor-home", "enhypen-sin-parallel-world"], "canada": 35.21, "australia": 31.42},
+  "stick": {"items": ["bts-light-stick-4", "bts-light-stick-4-cradle"], "canada": 42.80, "australia": 36.99}
+ }
+}

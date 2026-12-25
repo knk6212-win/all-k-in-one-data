@@ -16,3 +16,4 @@ jobs:
         with:
           fetch-depth: 0   # 앞에 올라가 있던 목록과 견준다
       - run: python3 tool/check.py
+      - run: python3 site/check.py
