@@ -289,7 +289,7 @@ def guides(s):
             sky="ask", art=s.img("lanterns", 191, 264, "art hang", "Two paper lanterns", lazy=False))
 
 
-def article(s, path, lead, body, sources, sky="ask"):
+def article(s, path, lead, body, sources, sky="ask", last=READ):
     title, about = next((t, a) for p, t, a, _ in GUIDES if p == path)
     others = "".join(f'<li>{s.a(f"/guides/{p}/", t)}</li>' for p, t, _, _ in GUIDES if p != path)
     listed = "".join(f"<li>{x}</li>" for x in sources)
@@ -300,7 +300,7 @@ def article(s, path, lead, body, sources, sky="ask"):
 <ul>{listed}</ul></section>
 <section><h2>More guides</h2><ul>{others}</ul></section>"""
     s.write(f"/guides/{path}/", title, about if about.endswith(".") and len(about) > 60 else f"{title}. {about}", whole,
-            head=s.head(title, lead, f'<p class="small">Last checked on {when(READ)}</p>', above=f'<p class="crumbs">{s.a("/guides/", "Guides")}</p>'),
+            head=s.head(title, lead, f'<p class="small">Last checked on {when(last)}</p>', above=f'<p class="crumbs">{s.a("/guides/", "Guides")}</p>'),
             sky=sky, kind="text", art=s.img(face, 68, 68, "art face", lazy=False))
 
 
@@ -550,7 +550,7 @@ def versions(s):
                s.ext(SMTOWN + "26351", "SMTOWN &amp;STORE: RIIZE ODYSSEY, SMART ALBUM"),
                s.ext(WEVERSE + "167/sales/69957", "Weverse Shop: PLAVE HYPERDRIVE, Racer Ver., set") + f", read on {day(PLAVE_DAY)}",
                s.ext(WEVERSE + "50/sales/67136", "Weverse Shop: LE SSERAFIM Made My Night, CD") + " and " + s.ext(WEVERSE + "50/sales/68333", "vinyl"),
-               "The product pages of " + s.ext(s.facts["shops"]["OLIVE YOUNG Global"]["home"], "OLIVE YOUNG Global") + f", read on {day(PLAVE_DAY)}"], sky="check")
+               "The product pages of " + s.ext(s.facts["shops"]["OLIVE YOUNG Global"]["home"], "OLIVE YOUNG Global") + f", read on {day(PLAVE_DAY)}"], sky="check", last=PLAVE_DAY)
 
 
 def sticks(s):
