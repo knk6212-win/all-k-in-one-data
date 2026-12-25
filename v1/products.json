@@ -1,5 +1,5 @@
 {
- "rev": 3,
+ "rev": 4,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$41 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
@@ -7,8 +7,8 @@
   "OLIVE YOUNG Global": "US$25, free from US$60 (UK, Canada, Australia)"
  },
  "door": {
-  "seen": "2026-12-24",
-  "rates": {"day": "2026-12-23", "from": "Bank of Canada", "uk": 0.7845, "canada": 1.4377, "australia": 1.5396},
+  "seen": "2026-12-25",
+  "rates": {"day": "2026-12-24", "from": "Bank of Canada", "uk": 0.7816, "canada": 1.4339, "australia": 1.5329},
   "taxes": {
    "uk": {"name": "VAT", "percent": [20, 20], "withDelivery": true, "duty": 135},
    "canada": {"name": "sales tax", "percent": [5, 15], "withDelivery": false, "free": 20},
@@ -38,7 +38,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/bts-arirang-5th-album-living-legend-ver",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 35.59, "canada": 35.21, "australia": 31.42}
   },
   {
@@ -52,7 +53,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/enhypen-the-sin-parallel-world-spin-off-single-album-standard-ver-random",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 31.03, "canada": 27.97, "australia": 28.64}
   },
   {
@@ -66,7 +68,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/boynextdoor-home-1st-studio-album-standard-random-ap",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 25.96, "canada": 23.38, "australia": 25.54}
   },
   {
@@ -80,7 +83,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/bts-official-light-stick-ver-4",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 35.59, "canada": 35.21, "australia": 31.42}
   },
   {
@@ -94,7 +98,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/seventeen-official-light-stick-ver-3-1",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 31.03, "canada": 27.97, "australia": 28.64}
   },
   {
@@ -108,7 +113,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/3rd-pre-order-le-sserafim-official-light-stick",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 31.03, "canada": 27.97, "australia": 28.64}
   },
   {
@@ -122,8 +128,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/enhypen-official-light-stick-ver-2-renewal-edition",
-   "priced": "2026-12-24",
-   "checked": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "added": "2026-12-24",
    "send": {"uk": 40.61, "canada": 39.07, "australia": 34.27}
   },
@@ -138,7 +144,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/bts-official-light-stick-ver-4-cradle",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 31.03, "canada": 27.97, "australia": 28.64}
   },
   {
@@ -152,7 +159,8 @@
    "checkedAt": "Weverse Shop",
    "madeIn": "Korea",
    "url": "https://cokodive.com/products/cortis-official-light-stick-cradle",
-   "priced": "2026-12-24",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
    "send": {"uk": 31.03, "canada": 27.97, "australia": 28.64}
   },
   {
@@ -167,7 +175,7 @@
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-probiotics-barrier-essence",
    "unscented": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   },
   {
    "id": "haruharu-cleansing-oil",
@@ -181,7 +189,8 @@
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-cleansing-oil",
    "unscented": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "haruharu-facial-oil",
@@ -194,7 +203,8 @@
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-facial-oil",
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "haruharu-bakuchiol-eye-cream",
@@ -208,7 +218,8 @@
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-bakuchiol-eye-cream-20ml",
    "unscented": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "haruharu-hyaluronic-toner",
@@ -222,7 +233,8 @@
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-hyaluronic-toner-for-sensitive-skin",
    "unscented": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "haruharu-soft-cleansing-gel",
@@ -236,7 +248,8 @@
    "madeIn": "Korea",
    "url": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-5-5-soft-cleansing-gel-100ml",
    "unscented": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "torriden-dive-in-serum-set",
@@ -244,12 +257,13 @@
    "maker": "Torriden",
    "name": "Dive In Serum set",
    "note": "50ml with refills",
-   "price": 40.89,
+   "price": 42.22,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145063",
-   "priced": "2026-12-24"
+   "priced": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "id": "dr-althea-345-relief-cream",
@@ -262,7 +276,7 @@
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145075",
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   },
   {
    "id": "aestura-atobarrier-365",
@@ -270,13 +284,13 @@
    "maker": "AESTURA",
    "name": "Atobarrier 365 Cream",
    "note": "80ml",
-   "price": 36.52,
+   "price": 39.6,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA240121573",
    "low": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   },
   {
    "id": "unove-hair-mask-double",
@@ -284,13 +298,13 @@
    "maker": "UNOVE",
    "name": "Deep Damage Repair Hair Mask",
    "note": "320ml x 2",
-   "price": 33.36,
+   "price": 34.76,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA220916169",
    "from": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   },
   {
    "id": "bioheal-boh-3d-lifting",
@@ -305,7 +319,7 @@
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA260338983",
    "from": true,
    "low": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   },
   {
    "id": "laneige-lip-sleeping-mask",
@@ -313,14 +327,14 @@
    "maker": "LANEIGE",
    "name": "Lip Sleeping Mask EX",
    "note": "20g",
-   "price": 17.59,
+   "price": 19.2,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145083",
    "from": true,
    "low": true,
-   "priced": "2026-12-24"
+   "priced": "2026-12-25"
   }
  ]
 }
