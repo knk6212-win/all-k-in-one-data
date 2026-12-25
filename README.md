@@ -40,3 +40,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 | `shops` | 판매처마다 보내는 방법(`by`)과 배송비 단계(`steps`: 상품값이 얼마부터 배송비가 얼마인지), 결제할 때 세금을 함께 받는 나라(`adds`) |
 
 COKODIVE의 배송비는 장바구니에 상품 하나를 담고, 배송비 계산 칸에 나라를 넣어 나온 가장 싼 값(FedEx)입니다. 택배사의 그때 요금이라 조금씩 바뀝니다.
+
+## 구글 플레이의 그림(`store/`)
+
+앱을 소개하는 화면에 올리는 아이콘, 대표 그림, 휴대폰 화면 사진입니다. 화면 사진의 상품과 가게는 보기 이름입니다. The screenshots show sample items.
