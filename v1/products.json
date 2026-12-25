@@ -1,5 +1,5 @@
 {
- "rev": 12,
+ "rev": 13,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
@@ -1643,7 +1643,7 @@
    "id": "susumu-ghibon-tee",
    "section": "clothes",
    "maker": "SUSUMU",
-   "name": "Ghibon Tee",
+   "name": "Ghibon T-Shirt",
    "note": "Long sleeves, 3 colours, one size",
    "local": {"canada": 86, "australia": 102},
    "shop": "SUSUMU",
@@ -1688,7 +1688,7 @@
    "id": "susumu-juhl-tee",
    "section": "clothes",
    "maker": "SUSUMU",
-   "name": "Juhl Striped Tee",
+   "name": "Juhl Striped T-Shirt",
    "note": "Long sleeves, grey or black, 2 sizes",
    "local": {"canada": 154, "australia": 182},
    "shop": "SUSUMU",
