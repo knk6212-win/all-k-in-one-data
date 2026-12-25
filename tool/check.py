@@ -19,18 +19,17 @@ LIST = ROOT / "v1" / "products.json"
 GOODS = ROOT / "v1" / "goods"
 
 # 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처와 분류의 상품만 보여 주고 나머지는 건너뛴다.
-# Jolse와 분류 goods, gifts는 앱 0.5.0부터, W Concept, Hurom Canada와 분류 clothes, kitchen은 0.6.0부터 보인다. 홈페이지에는 모두 나온다.
+# 제휴(수수료) 제도가 있는 가게만 넣는다. Jolse와 분류 goods, gifts는 앱 0.5.0부터, W Concept와 분류 clothes는 0.6.0부터 보인다. 홈페이지에는 모두 나온다.
+# 앱은 haruharu wonder와 Hurom Canada, 분류 kitchen도 알지만 제휴를 신청할 수 없어 2026-12-26에 뺐다.
 SHOPS = {
     "COKODIVE": "cokodive.com",
-    "haruharu wonder": "haruharuwonder.com",
     "OLIVE YOUNG Global": "global.oliveyoung.com",
     "Jolse": "jolse.com",
-    "Hurom Canada": "hurom.ca",
     "W Concept": "www.wconcept.com",
 }
-SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts", "clothes", "kitchen"}
+SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts", "clothes"}
 # 한국산만 넣는 분류. K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적는다.
-KOREAN_ONLY = {"beauty": "화장품", "gifts": "한국 선물", "clothes": "옷", "kitchen": "주방 가전"}
+KOREAN_ONLY = {"beauty": "화장품", "gifts": "한국 선물", "clothes": "옷"}
 
 # 첫 앱에 그림까지 들어 있는 상품. 그 뒤에 더한 상품은 added와 그림이 있어야 한다.
 FIRST = set("""

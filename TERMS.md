@@ -1,6 +1,6 @@
 # All K in One: terms of use
 
-Last updated: 25 December 2026. [Earlier versions](https://github.com/knk6212-win/all-k-in-one-data/commits/main/TERMS.md)
+Last updated: 26 December 2026. [Earlier versions](https://github.com/knk6212-win/all-k-in-one-data/commits/main/TERMS.md)
 
 All K in One is a free Android app made by nk_kim, an individual developer in South Korea ("we"). This page says what the app does, what it does not do and what you can expect from us. If you use the app, these terms apply. Questions: anipage6212@gmail.com
 
@@ -21,15 +21,16 @@ The app is for your own use. Please do not use it to break the law, do not try t
 
 ## How we choose and order items
 
-- We list official K-pop goods, and skincare, gifts, clothes and kitchen appliances made in Korea, from a few shops. Each item names its shop.
+- We list official K-pop goods, and skincare, gifts and clothes made in Korea, from a few shops. Each item names its shop.
+- We list only shops that have a partner (affiliate) programme, because we hope to earn from it later. A shop without one is not on the list, even if it is cheaper.
 - We do not call the gifts and the clothes official. We have not asked their makers which shops they supply.
-- We look up where each item is made, and write down the shop where we read it and the date. That is an official shop, a large Korean shop or the shop that sells the item. For an appliance it can be another shop that sells the same model.
+- We look up where each item is made, and write down the shop where we read it and the date. That is an official shop, a large Korean shop or the shop that sells the item.
 - The list is short. It does not cover every shop or every item, so a lower price may exist somewhere else.
 - Items are grouped by type and keep the order of our list. The app first shows a few of each type, one from each group or brand. The price does not decide the order, and nobody can pay to change it.
 
 ## How we earn money
 
-The app earns nothing today. It has no ads, and no shop, brand or agency pays us. Some of the shops on our list have affiliate programmes, which pay when a visitor buys something. We may join them later. If we do, we will mark each paid link "Ad" and say so next to it, before you tap.
+The app earns nothing today. It has no ads, and no shop, brand or agency pays us. The shops on our list have affiliate programmes, which pay when a visitor buys something. We have not joined any of them yet, but we plan to. When we do, we will mark each paid link "Ad" and say so next to it, before you tap. The size of the share will not change what we write about an item, or the order of the list.
 
 ## What "official" means on Check
 

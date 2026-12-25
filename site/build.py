@@ -29,7 +29,7 @@ MAIL = "anipage6212@gmail.com"
 MAKER = "nk_kim"
 ABF = "https://www.abf.gov.au/buying-online/buying-online"
 APP_PRIVACY = "https://github.com/knk6212-win/all-k-in-one-data/blob/main/PRIVACY.md"
-UPDATED = "2026-12-25"  # 개인정보 안내와 이용 안내를 고친 날
+UPDATED = "2026-12-26"  # 개인정보 안내와 이용 안내를 고친 날
 
 SECTIONS = {
     "albums": ("Albums", "disc", "K-pop albums"),
@@ -38,10 +38,9 @@ SECTIONS = {
     "beauty": ("Skincare and hair", "bride", "Skincare and hair care"),
     "gifts": ("Korean gifts", "fan", "Korean gifts"),
     "clothes": ("Clothes", "jeogori", "Clothes"),
-    "kitchen": ("Kitchen", "millstone", "For the kitchen"),
 }
-KOREAN_ONLY = ("beauty", "gifts", "clothes", "kitchen")  # 한국산만 넣는 갈래. 나머지는 K팝 공식 상품이다
-SKIES = {"albums": "check", "sticks": "ask", "goods": "picks", "beauty": "home", "gifts": "check", "clothes": "picks", "kitchen": "check"}  # 상품 페이지의 하늘색
+KOREAN_ONLY = ("beauty", "gifts", "clothes")  # 한국산만 넣는 갈래. 나머지는 K팝 공식 상품이다
+SKIES = {"albums": "check", "sticks": "ask", "goods": "picks", "beauty": "home", "gifts": "check", "clothes": "picks"}  # 상품 페이지의 하늘색
 E = html.escape
 
 
@@ -318,7 +317,8 @@ class Site:
         if item["maker"] in shop.get("named", []):
             b = next(b for b in self.sellers["brands"] if b["name"] == item["maker"])
             return f'{shop["text"]} {b["name"]} names it as a seller on its own website.', self.ext(b["page"], f'The list of {E(b["name"])}'), b["checked"]
-        return shop["text"], self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), self.facts["seen"]
+        more = " " + shop["albums"] if item["section"] == "albums" and "albums" in shop else ""  # 음반 화면에 차트의 표시가 있는 가게
+        return shop["text"] + more, self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), self.facts["seen"]
 
     def delivery_costs(self, item, doors):
         """'US$35.21 to Canada and US$31.42 to Australia.'처럼 나라마다의 배송비. 보내지 않는 나라도 적는다."""
@@ -354,6 +354,7 @@ class Site:
         saw = price_text(item)
         each = " The shop has its own price for each country." if len(item.get("local", {})) > 1 else ""
         facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in f["facts"])
+        listed = f"<div><dt>Name at the shop</dt><dd>{E(f['listed'])}</dd></div>" if f.get("listed") else ""  # 가게에 적힌 이름을 그대로 옮겨 적은 것만
         seller, proven, read = self.seller(item)
         offer = self.offer(item["shop"])
         fees = (self.ext(shop["fees"], E(shop.get("feesName", "The delivery table of " + item["shop"]))) if shop.get("fees")
@@ -367,7 +368,7 @@ class Site:
             notes.append(f'Delivery is free {listing(f"{to} from {v}" for to, v in free.items())}, so a second item can cost less than it seems.')
         elif free:
             notes.append(f'Delivery is free from {next(iter(free.values()))}, so a second item can cost less than it seems.')
-        if item["section"] == "beauty":
+        if item["section"] == "beauty" or f["kind"] == "K-pop lip balm":
             notes.append(f'Read the label before you use it. We have not tried it and cannot tell you whether it suits your skin. {self.a("/guides/korean-skincare-label/", "How to read the label")}.')
         elif item["section"] == "albums":
             notes.append(f'Not sure which version to pick? {self.a("/guides/kpop-album-versions/", "What is in the box")}.')
@@ -380,7 +381,6 @@ class Site:
                          f'{self.ext(ABF, "What the Australian Border Force says")}')
         more = SECTIONS[item["section"]][0]
         more = more if more.startswith("K-pop") or more.startswith("Korean") else more.lower()
-        more = "for the kitchen" if item["section"] == "kitchen" else more
         others = [i for i in self.data["items"] if i["section"] == item["section"] and i["id"] != item["id"]]
         k = [i["id"] for i in self.data["items"] if i["section"] == item["section"]].index(item["id"])
         others = (others[k:] + others[:k])[:4]
@@ -416,7 +416,7 @@ class Site:
 <div class="sides">
 <section>
 <h2>About this item</h2>
-<dl class="facts"><div><dt>Name at the shop</dt><dd>{E(f["listed"])}</dd></div>{facts}</dl>
+<dl class="facts">{listed}{facts}</dl>
 </section>
 <section>
 <h2>Before you buy</h2>

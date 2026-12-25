@@ -4,7 +4,7 @@
 """
 import re
 
-from build import ABF, APP_PRIVACY, E, KOREAN_ONLY, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, when
+from build import ABF, APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, when
 from door import AUSTRALIA, CANADA, COUNTRIES, door, usd
 
 CBSA = "https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html"
@@ -23,7 +23,6 @@ HEALTH_CANADA = "https://www.canada.ca/en/health-canada/services/sun-safety/suns
 CLOUDFLARE = "https://www.cloudflare.com/privacypolicy/"
 ACCC = "https://www.accc.gov.au/consumers/buying-products-and-services/buying-online-including-apps-and-ai-tools"
 COKO_REFUND = "https://cokodive.com/policies/refund-policy"
-HARU_REFUND = "https://haruharuwonder.com/policies/refund-policy"
 OLIVE_REFUND = "https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=12"
 JOLSE_REFUND = "https://jolse.com/article/faq/3/130701/"
 JOLSE_CANCEL = "https://jolse.com/article/faq/3/133957/"
@@ -31,13 +30,14 @@ JOLSE_HELP = "https://jolse.com/shopinfo/guide.html"
 JOLSE_CUSTOMS = "https://jolse.com/article/faq/3/130700/"
 WCONCEPT_ORDER = "https://www.wconcept.com/mypage/customer-service/order-shipping.html"
 WCONCEPT_RETURN = "https://www.wconcept.com/mypage/customer-service/return-exchange.html"
-HUROM_RETURN = "https://hurom.ca/pages/shipping-and-returns"
 ALLERGENS = "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%ED%99%94%EC%9E%A5%ED%92%88%EC%82%AC%EC%9A%A9%ED%95%A0%EB%95%8C%EC%9D%98%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD%EB%B0%8F%EC%95%8C%EB%A0%88%EB%A5%B4%EA%B8%B0%EC%9C%A0%EB%B0%9C%EC%84%B1%EB%B6%84%ED%91%9C%EC%8B%9C%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%A0%95"
 WEVERSE = "https://shop.weverse.io/en/shop/USD/artists/"
 SMTOWN = "https://en.smtownandstore.com/product/detail.html?product_no="
-COKO_SET = "https://cokodive.com/products/nct-127-blingy-7th-album-photobook-ver-set"
+HYALURONIC = "https://www.musinsa.com/products/1581212"  # 하루하루원더 10 히알루론 크림(라벤더 오일이 든 것)
 
 READ = "2026-12-25"  # 아래의 정부 안내와 누리집을 읽은 날
+PLAVE_SET, PLAVE_ONE, PLAVE_DAY = 31.83, 6.36, "2026-12-26"  # 위버스샵의 HYPERDRIVE Racer Ver. 다섯 장 묶음과 한 장
+COUNT = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 GUIDES = [
     ("cost-to-your-door", "What a parcel from Korea costs in Canada and Australia",
@@ -92,26 +92,25 @@ def cheap_money(v):
 def home(s):
     s.at = "/"
     n = len(s.data["items"])
-    show = [s.items["bts-arirang-living-legend"], s.items["haruharu-barrier-essence"]]
+    show = [s.items["bts-arirang-living-legend"], s.items["cosrx-snail-96-essence"]]
     most = max(d.high for i in show for d in s.doors(i))
     shelves = ""
     for key, (short, face, name) in SECTIONS.items():
         mine = [i for i in s.data["items"] if i["section"] == key]
-        # 위에 셋, 아래에 넓은 것이 둘씩. 넓은 칸에는 그림이 다섯이고, 좁은 화면에서는 셋만 보인다.
-        broad = key in KOREAN_ONLY
+        # 갈래가 여섯이라 한 줄에 셋씩, 칸마다 그림 셋
         row = {"sticks": ["seventeen-light-stick-3", "bts-light-stick-4", "enhypen-light-stick-2"],
-               "goods": ["enhypen-seasons-greetings-2027", "txt-seasons-greetings-2027", "plave-seasons-greetings-2027"],
-               "beauty": ["haruharu-barrier-essence", "laneige-lip-sleeping-mask", "haruharu-cleansing-oil", "cosrx-propolis-toner", "aestura-atobarrier-365"],
-               "clothes": ["unalloyed-argyle-wool-knit", "alvinclo-half-zip-hoodie", "82gallery-heavy-cotton-sweatshirt", "chiquita-striped-boat-neck-t-shirt", "chiquita-corduroy-dress"],
-               "gifts": ["gaanche-irworobongdo-silk-fan", "gat-wind-chime", "areum-celestial-maiden-door-bell", "gaanche-folk-painting-umbrella", "lotus-mother-of-pearl-keyring"]}.get(key)
+               "goods": ["enhypen-seasons-greetings-2027", "fansignal-super-junior", "txt-seasons-greetings-2027"],
+               "beauty": ["haruharu-barrier-essence", "laneige-lip-sleeping-mask", "cosrx-propolis-toner"],
+               "clothes": ["unalloyed-argyle-wool-knit", "82gallery-heavy-cotton-sweatshirt", "chiquita-corduroy-dress"],
+               "gifts": ["gaanche-irworobongdo-silk-fan", "gat-wind-chime", "gaanche-folk-painting-umbrella"]}.get(key)
         row = [s.items[i] for i in row if i in s.items] if row else mine[:3]
         pictures = "".join(s.img("goods/" + i["id"], 120, 120, "goods") for i in row)
-        some = "".join(f'<li>{s.a("/items/" + i["id"] + "/", E(s.full(i)))}</li>' for i in (row if len(row) > 4 else mine)[:4])  # 넓은 칸에는 그림으로 보인 것의 이름을 적는다
-        shelves += (f'<section class="shelf{" broad" if broad else ""}"><span class="plate {key} wide">{pictures}</span><h3>{name}</h3><ul>{some}</ul>'
+        some = "".join(f'<li>{s.a("/items/" + i["id"] + "/", E(s.full(i)))}</li>' for i in mine[:4])
+        shelves += (f'<section class="shelf"><span class="plate {key} wide">{pictures}</span><h3>{name}</h3><ul>{some}</ul>'
                     f'<p>{s.a("/items/#" + key, f"All {len(mine)} items" if len(mine) > 4 else "Prices and totals", "more")}</p></section>')
     head = f"""<div class="hero wrap">
 <h1>Korean goods, checked one\u00a0by\u00a0one</h1>
-<p class="lead">K-pop goods, skincare, gifts, clothes and juicers made in Korea. For each item we look up where it was made and who sells it. Then we add delivery and tax, so you see the full price before you open the shop.</p>
+<p class="lead">K-pop goods, skincare, gifts and clothes made in Korea. For each item we look up where it was made and who sells it. Then we add delivery and tax, so you see the full price before you open the shop.</p>
 <p class="acts">{s.a("/items/", f"See all {n} items", "button")} {s.a("/shops/", "Check a shop", "button line")}</p>
 <p class="small">We do not sell anything. You buy from the shop, and the shop handles payment, delivery and refunds.</p>
 </div>
@@ -153,11 +152,11 @@ def home(s):
 </section>
 <section class="plain">
 <h2>Nobody pays us today</h2>
-<p class="measure">No link on this website earns us money, and no shop, brand or agency pays us. We plan to join the affiliate programmes of shops that we link to. A paid link will then say \u201cAd\u201d next to it. It will not change what we list or in which order. {s.a("/how-we-check/#earn", "How we earn")}</p>
+<p class="measure">No link on this website earns us money, and no shop, brand or agency pays us. Later we would like to earn a share when you buy through one of our links. That is why we list only shops that have a partner programme. A paid link will then say \u201cAd\u201d next to it. The share will not change the facts we write or the order of the list. {s.a("/how-we-check/#earn", "How we earn")}</p>
 </section>
 </div>"""
     s.write("/", "All K in One: K-pop goods, skincare, gifts and clothes made in Korea",
-            "K-pop goods, skincare, gifts, clothes and juicers made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
+            "K-pop goods, skincare, gifts and clothes made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
             body, head=head, sky="home", kind="home")
 
 
@@ -177,10 +176,10 @@ def guide_list(s, level=3):
 # ───────────────────────── 상품 목록
 
 INTRO = {
-    "goods": "A season\u2019s greetings set is a box that a group sells once a year. It holds a calendar for the new year, and photos and small goods.",
+    "albums": "OLIVE YOUNG Global sells all of these. It asks US$25 for the delivery of an order under US$60, and nothing from US$60. So it can pay to order two or three albums at once.",
+    "goods": "A season\u2019s greetings set is a box that a group sells once a year. It holds a calendar for the new year, and photos and small goods. The lip balms are a joint product of SM Entertainment, the agency of these groups, and Amorepacific, a Korean cosmetics company.",
     "gifts": "These are not K-pop goods, so no agency stands behind them. We list a gift only if its page at the shop says that it was made in Korea.",
     "clothes": "W Concept has its own price for each country, so these prices and totals are in Canadian and Australian dollars. It charges your card in US dollars. A sale price can change after 31 December 2026.",
-    "kitchen": "These juicers come from Hurom\u2019s own shop for Canada. It sends only to addresses in Canada, and its prices are in Canadian dollars.",
 }
 
 
@@ -201,19 +200,19 @@ def items(s):
     both = [door(s.data, pair, c) for c in COUNTRIES]
     tip = f"""<section class="tip">{s.img("bundle", 168, 156)}
 <div><h2>Two items, no delivery cost</h2>
-<p>At {E(pair[0]["shop"])}, delivery by Korea Post is free from US$50. {E(pair[0]["name"])} and {E(pair[1]["name"])} together cost {usd(both[0].goods)}. That comes to <b>{both[0].total}</b> {both[0].country.to} and <b>{both[1].total}</b> {both[1].country.to}, with tax.</p></div></section>"""
+<p>At {E(pair[0]["shop"])}, delivery is free from US$60. {E(pair[0]["maker"])} {E(pair[0]["name"])} and {E(pair[1]["maker"])} {E(pair[1]["name"])} together cost {usd(both[0].goods)}. That comes to <b>{both[0].total}</b> {both[0].country.to} and <b>{both[1].total}</b> {both[1].country.to}, with tax.</p></div></section>"""
     head = s.head(f"{n} items, all made in Korea" if made == {"Korea"} else f"{n} official items",
                   "The first price is the shop's own, most often in US dollars. Below it is what the item costs at your door when you order it on its own, with delivery and tax.",
                   f'<ul class="jump">{jump}</ul>')
     body = f"""<div class="wrap">
-<p class="small">Prices seen on {when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it.</p>
+<p class="small">Prices seen on {when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it. We list only shops that have a partner programme, because we hope to earn from it later. {s.a("/how-we-check/#earn", "How we earn")}</p>
 {lists}
 {tip}
 <section class="plain"><h2>Is something missing?</h2>
 <p class="measure">Send us a link to the item: {s.mail()}. We look for an official seller and for the country it was made in. We cannot promise to add everything. Sunscreen is not on the list, because Canada and Australia have {s.a("/guides/korean-skincare-sellers/#sunscreen", "stricter rules for it")}.</p></section>
 </div>"""
     s.write("/items/", f"{n} items made in Korea",
-            f"K-pop goods, skincare, gifts, clothes and juicers: {n} items made in Korea, with the total to your door in Canada and Australia.",
+            f"K-pop goods, skincare, gifts and clothes: {n} items made in Korea, with the total to your door in Canada and Australia.",
             body, head=head, sky="home", art=s.img("bundle", 168, 156, "art sit", lazy=False))
 
 
@@ -307,7 +306,7 @@ def article(s, path, lead, body, sources, sky="ask"):
 
 def cost(s):
     s.at = "/guides/cost-to-your-door/"
-    show = [s.items[i] for i in ("bts-arirang-living-legend", "seventeen-light-stick-3", "haruharu-barrier-essence", "torriden-dive-in-serum-set")]
+    show = [s.items[i] for i in ("bts-arirang-living-legend", "seventeen-light-stick-3", "cosrx-snail-96-essence", "torriden-dive-in-serum-set")]
 
     def table(c):
         rows = ""
@@ -320,9 +319,8 @@ def cost(s):
 
     send = lambda i, c: s.items[i]["send"][c]  # noqa: E731
     t = s.facts["together"]
-    al, st = t["albums"], t["stick"]
-    apart = {k: {c: sum(send(i, c) for i in v["items"]) for c in ("canada", "australia")} for k, v in (("al", al), ("st", st))}
-    a1, a2 = (s.items[i] for i in al["items"])
+    st = t["stick"]
+    apart = {c: sum(send(i, c) for i in st["items"]) for c in ("canada", "australia")}
     light = min((i for i in s.data["items"] if i.get("send")), key=lambda i: i["send"]["canada"])
     heavy = max((i for i in s.data["items"] if i.get("send")), key=lambda i: i["send"]["canada"])
     pf = s.facts["items"]
@@ -330,38 +328,36 @@ def cost(s):
     rates = [("Alberta, Northwest Territories, Nunavut, Yukon", "5%"), ("Saskatchewan", "11%"), ("British Columbia, Manitoba", "12%"), ("Ontario", "13%"),
              ("Nova Scotia", "14%"), ("Quebec", "14.975%"), ("New Brunswick, Newfoundland and Labrador, Prince Edward Island", "15%")]
     fx = s.data["door"]["rates"]
-    body = f"""<p>We put four items in the shops' carts on {when(s.data["door"]["seen"])} and wrote down the delivery cost. For the album and the light stick, delivery is a large part of the price. For the skincare sent by post, it is a small one.</p>
+    body = f"""<p>We looked up the delivery cost at each shop on {when(s.data["door"]["seen"])}. Every shop has its own rule. So two items with nearly the same price can come to very different amounts at your door.</p>
 {table(CANADA)}
 {table(AUSTRALIA)}
 <p class="small">Amounts are in US dollars, as the shops charge them. Where we cannot tell how much tax you will pay, we show the lowest and the highest total.</p>
 <h2 id="delivery">Delivery goes by weight, or it has one price</h2>
-<p>COKODIVE, which sells K-pop goods and Korean gifts, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
-<p>The three beauty shops on our list have one price for a parcel. haruharu wonder asks US$5 by Korea Post, and nothing from US$50. OLIVE YOUNG Global asks US$25, and nothing from US$60. Jolse asked nothing for standard delivery when we looked, as a holiday offer that ends on {when(s.facts["shops"]["Jolse"]["offer"]["ends"])} (US Pacific time).</p>
-<p>W Concept, which sells clothes, asks CA$15 to Canada and A$15 to Australia. On its item pages delivery is free from CA$130 or A$99. Hurom Canada sends its juicers only within Canada, and does not charge for delivery.</p>
+<p>COKODIVE, which sells light sticks and Korean gifts, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
+<p>OLIVE YOUNG Global sells K-pop albums and skincare. It has one price for a parcel: US$25, and nothing from US$60. Jolse sells skincare. It asked nothing for standard delivery when we looked, as a holiday offer that ends on {when(s.facts["shops"]["Jolse"]["offer"]["ends"])} (US Pacific time).</p>
+<p>W Concept, which sells clothes, asks CA$15 to Canada and A$15 to Australia. On its item pages delivery is free from CA$130 or A$99.</p>
 <h2 id="one-parcel">One parcel costs less than two</h2>
-<p>We put two albums in one cart: {E(s.full(a1))} and {E(s.full(a2))}. Then we compared that with sending them one by one. We did the same with a light stick and its cradle.</p>
+<p>We put a light stick and its cradle in one cart at COKODIVE. Then we compared that with sending them one by one.</p>
 <table class="stack"><thead><tr><th scope="col">Delivery by COKODIVE</th><th scope="col">In one parcel</th><th scope="col">In two parcels</th><th scope="col">You save</th></tr></thead><tbody>
-<tr><th scope="row">Two albums to Canada</th><td data-t="In one parcel">{usd(al["canada"])}</td><td data-t="In two parcels">{usd(apart["al"]["canada"])}</td><td data-t="You save">{usd(apart["al"]["canada"] - al["canada"])}</td></tr>
-<tr><th scope="row">Two albums to Australia</th><td data-t="In one parcel">{usd(al["australia"])}</td><td data-t="In two parcels">{usd(apart["al"]["australia"])}</td><td data-t="You save">{usd(apart["al"]["australia"] - al["australia"])}</td></tr>
-<tr><th scope="row">Light stick and cradle to Canada</th><td data-t="In one parcel">{usd(st["canada"])}</td><td data-t="In two parcels">{usd(apart["st"]["canada"])}</td><td data-t="You save">{usd(apart["st"]["canada"] - st["canada"])}</td></tr>
-<tr><th scope="row">Light stick and cradle to Australia</th><td data-t="In one parcel">{usd(st["australia"])}</td><td data-t="In two parcels">{usd(apart["st"]["australia"])}</td><td data-t="You save">{usd(apart["st"]["australia"] - st["australia"])}</td></tr>
+<tr><th scope="row">Light stick and cradle to Canada</th><td data-t="In one parcel">{usd(st["canada"])}</td><td data-t="In two parcels">{usd(apart["canada"])}</td><td data-t="You save">{usd(apart["canada"] - st["canada"])}</td></tr>
+<tr><th scope="row">Light stick and cradle to Australia</th><td data-t="In one parcel">{usd(st["australia"])}</td><td data-t="In two parcels">{usd(apart["australia"])}</td><td data-t="You save">{usd(apart["australia"] - st["australia"])}</td></tr>
 </tbody></table>
-<p>So if a friend wants something too, order together. For skincare, look at the amount where delivery becomes free. {E(pair[0]["name"])} and {E(pair[1]["name"])} from {E(pair[0]["shop"])} come to {usd(sum(i["price"] for i in pair))}, which is just over the line.</p>
+<p>So if a friend wants something too, order together. At OLIVE YOUNG Global, look at the amount where delivery becomes free. {E(pair[0]["maker"])} {E(pair[0]["name"])} and {E(pair[1]["maker"])} {E(pair[1]["name"])} come to {usd(sum(i["price"] for i in pair))}, which is just over the line. With albums it works in the same way. {s.a("/guides/kpop-album-versions/#delivery", "One, two or three albums")}</p>
 <h2 id="canada">Tax in Canada</h2>
 <p><b>Up to CA$20:</b> an item that comes by mail is free of tax and duty. Splitting one order into small parcels does not help, because customs counts them together.</p>
 <p><b>Above CA$20:</b> you pay sales tax on the price of the item. The rate depends on your province. The Canada Revenue Agency gives these rates:</p>
 <table class="rates"><thead><tr><th scope="col">Province or territory</th><th scope="col">Sales tax</th></tr></thead><tbody>{"".join(f'<tr><th scope="row">{p}</th><td>{r}</td></tr>' for p, r in rates)}</tbody></table>
 <p><b>Customs duty:</b> Canada has a trade agreement with Korea that ends duty on nearly everything, apart from some farm goods. An item gets the benefit when you buy it in Korea for your own use and it is marked as made in Korea. That is one reason to {s.a("/guides/made-in-korea/", "look up where it was made")}.</p>
-<p><b>Handling fee:</b> Canada Post adds CA$9.95 to each parcel that it collects tax for. Couriers set their own fees. These fees are not in our totals. W Concept and Hurom Canada work differently: they take the tax when you pay, so it is in the amount that you see there.</p>
+<p><b>Handling fee:</b> Canada Post adds CA$9.95 to each parcel that it collects tax for. Couriers set their own fees. These fees are not in our totals. W Concept works differently: it takes the tax when you pay, so it is in the amount that you see there.</p>
 <h2 id="australia">Tax in Australia</h2>
 <p><b>Up to A$1,000:</b> there is generally nothing to pay at the border. The shop may add 10% GST when you pay. A shop that sells A$75,000 or more a year to Australia has to do that, and the 10% is on the price with delivery.</p>
-<p>Of the shops on our list, OLIVE YOUNG Global says that it adds GST. COKODIVE, haruharu wonder and Jolse say that tax is not in their prices. W Concept says that it works out the tax when you pay, and its page showed none for a sweater of A$100. That is why some of our totals for Australia have a lowest and a highest amount.</p>
+<p>Of the shops on our list, OLIVE YOUNG Global says that it adds GST. COKODIVE and Jolse say that tax is not in their prices. W Concept says that it works out the tax when you pay, and its page showed none for a sweater of A$100. That is why some of our totals for Australia have a lowest and a highest amount.</p>
 <p><b>Above A$1,000:</b> you need an import declaration, and you pay duty, GST and charges at the border.</p>
 <h2 id="before">Before you pay</h2>
 <ul class="ticks">
 <li>Put the item in the cart and enter your own address. The delivery cost you see there is the real one.</li>
 <li>Look at who delivers it. In Canada that decides which handling fee you may get.</li>
-<li>Check the currency. Four of the six shops show prices in US dollars. W Concept shows Canadian or Australian dollars, but charges your card in US dollars. Your bank uses its own rate for that and may add a fee. The prices of Hurom Canada are in Canadian dollars. We use the daily rates of the {E(fx["from"])}: US$1 was CA${fx["canada"]} and A${fx["australia"]} on {when(fx["day"])}.</li>
+<li>Check the currency. Our prices from COKODIVE, Jolse and OLIVE YOUNG Global are in US dollars. OLIVE YOUNG Global can show you Canadian dollars instead, at a rate of its own. W Concept shows Canadian or Australian dollars, but charges your card in US dollars. Your bank uses its own rate and may add a fee. We use the daily rates of the {E(fx["from"])}: US$1 was CA${fx["canada"]} and A${fx["australia"]} on {when(fx["day"])}.</li>
 <li>Keep the order confirmation. It shows what you paid if customs asks.</li>
 </ul>
 <p class="small">This is general information, not tax advice.</p>"""
@@ -393,7 +389,7 @@ def kpop(s):
 <p>Two shops have changed. {E(closed["name"])} stopped taking new orders on {when(closed["closed"])}, so use {E(closed["instead"])} for SM artists. The shop once called JYP SHOP is now FANS SHOP.</p>
 <h2 id="retailers">Shops that sell official goods for others</h2>
 <p>Many shops buy official albums and goods and sell them abroad. The goods are official even though the agency does not run the shop.</p>
-<p>For albums there is a public list to check. Hanteo Chart, a Korean music chart, names the stores whose sales it counts. Each store has a code and a mark that is renewed every year. {s.ext(HANTEO, "Search the list")}</p>
+<p>For albums there is a public list to check. Hanteo Chart, a Korean music chart, names the stores whose sales it counts. Each store has a code and a mark that is renewed every year. {s.ext(HANTEO, "Search the list")}. Some shops show the mark on the page of an album. OLIVE YOUNG Global does, for example.</p>
 <p>The list is about album sales. It does not vouch for light sticks, photocards or clothes in the same store. For those, check the item itself.</p>
 <h2 id="item">Check the item, not only the shop</h2>
 <p>Find the same item in the agency's own shop and compare. {s.ext(f["proof"], "Weverse Shop's page for the BTS light stick")}, for example, says that the box holds a {E(listing((f["facts"][0][1][0].lower() + f["facts"][0][1][1:]).split(", ")))}. It also says that the light stick was made in {E(stick["madeIn"])}. A real one from another shop should match all of that.</p>
@@ -447,7 +443,7 @@ def made(s):
 <li>A page can be wrong or out of date. If the country matters to you, ask the shop before you order.</li>
 </ul>
 <h2 id="ours">What we write on this website</h2>
-<p>Each item page gives the country, the shop page where we read it and the day. We add skincare, Korean gifts, clothes and kitchen appliances only if they were made in Korea. K-pop goods can come from another country, and then we will name that country. Today all {len(s.data["items"])} items on the list were made in Korea.</p>"""
+<p>Each item page gives the country, the shop page where we read it and the day. We add skincare, Korean gifts and clothes only if they were made in Korea. K-pop goods can come from another country, and then we will name that country. Today all {len(s.data["items"])} items on the list were made in Korea.</p>"""
     article(s, "made-in-korea",
             "A Korean brand can have a product made in another country, and so can a K-pop agency. The country is written down, if you know the word for it.", body,
             [s.ext(KFTC, "Korea Fair Trade Commission notice on product information in online shops, in force since 1 January 2023", lang="ko") + " (in Korean)",
@@ -500,66 +496,61 @@ def versions(s):
     i, f = s.items, s.facts["items"]
     link = lambda id: s.a(f"/items/{id}/", E(s.full(i[id])))  # noqa: E731
     price = lambda id: usd(i[id]["price"])  # noqa: E731
-    rows = [("Standard Ver., Photobook Ver.", "A CD with a photo book and cards", f"{link('nct-dream-dreamscape')}: a book of 88 pages, {price('nct-dream-dreamscape')}"),
-            ("Deluxe Ver.", "A CD with a thicker book or a bigger box", f"{link('nct-wish-i-spy')}: a book of 184 pages, {price('nct-wish-i-spy')}"),
-            ("Compact Ver.", "A CD in a smaller pack", f"{link('le-sserafim-made-my-night')}: {price('le-sserafim-made-my-night')}"),
-            ("Weverse Albums Ver., SMART ALBUM", "A card with a code. You play the songs on your phone", f"{link('cortis-greengreen')}: {price('cortis-greengreen')}"),
-            ("SMini Ver.", "A very small case with a chip. You play the songs on your phone", f"{link('red-velvet-cosmic')}: {price('red-velvet-cosmic')}"),
-            ("LP, Vinyl", "A record. You need a record player", s.ext(SMTOWN + "29299", "Red Velvet Velvet Summer, LP Ver.")),
-            ("Set", "One of each cover", s.ext(COKO_SET, "NCT 127 BLINGY, both covers") + ": US$27.60")]
+    spy, blingy = s.ext(SMTOWN + "29341", "NCT WISH I SPY"), s.ext(SMTOWN + "29120", "NCT 127 BLINGY")
+    rows = [("Standard Ver., Photobook Ver.", "A CD with a photo book and cards", f"{link('enhypen-border-day-one')}: a book of 136 pages, {price('enhypen-border-day-one')}"),
+            ("Deluxe Ver.", "A CD with a thicker book or a bigger box", s.ext(SMTOWN + "29341", "NCT WISH I SPY, Deluxe Book Ver.") + ": a book of 184 pages"),
+            ("Compact Ver.", "A CD in a smaller pack", f"{link('bts-proof-compact')}, Compact Edition: {price('bts-proof-compact')}"),
+            ("Jewel Case Ver.", "A CD in an ordinary CD case, with a thin booklet", f"{link('nct-wish-ode-to-love')}: a booklet of 16 pages, {price('nct-wish-ode-to-love')}"),
+            ("Weverse Albums Ver., SMART ALBUM", "A card with a code. You play the songs on your phone", f"{link('cortis-greengreen')}, Weverse Albums Ver.: {price('cortis-greengreen')}"),
+            ("SMini Ver.", "A very small case with a chip. You play the songs on your phone", f"{link('red-velvet-cosmic')}, SMini Ver.: {price('red-velvet-cosmic')}"),
+            ("LP, Vinyl", "A record. You need a record player", f"{link('bts-arirang-vinyl')}: {price('bts-arirang-vinyl')}"),
+            ("Set", "One of each cover", s.ext(WEVERSE + "167/sales/69957", "PLAVE HYPERDRIVE, Racer Ver., five covers"))]
     table = "".join(f'<tr><th scope="row">{a}</th><td data-t="What you usually get">{b}</td><td data-t="For example">{c}</td></tr>' for a, b, c in rows)
-    show = ("cortis-greengreen", "le-sserafim-made-my-night", "nct-127-blingy", "bts-arirang-living-legend")
-    sums = ""
-    for k in show:
-        c, a = door(s.data, [i[k]], CANADA), door(s.data, [i[k]], AUSTRALIA)
-        sums += (f'<tr><th scope="row">{link(k)}</th><td data-t="Price">{price(k)}</td><td data-t="Counts as">{f[k]["parcel"]}</td>'
-                 f'<td data-t="To Canada"><b>{c.total}</b></td><td data-t="To Australia"><b>{a.total}</b></td></tr>')
-    one = lambda id: usd(i[id]["send"]["canada"])  # noqa: E731
-    ways = {k: door(s.data, [i[k]], CANADA) for k in show}
-    under, near = [k for k in show if ways[k].tax_high == 0], [k for k in show if near_free(ways[k])]
-    line = ""
-    if under:
-        line = f"<p>Canada charges no tax on an order of up to CA$20, so there is none on {listing(E(s.full(i[k])) for k in under)}."
-        line += f" {E(s.full(i[near[0]]))} is only just under that line." if len(near) == 1 else ""
-        line += f' {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</p>'
-    wish = s.a("/items/nct-wish-i-spy/", "NCT WISH I SPY")
-    al = s.facts["together"]["albums"]
-    apart = sum(i[k]["send"]["canada"] for k in al["items"])
+    pile = [i[k] for k in ("boynextdoor-home", "enhypen-sin-vanish", "bts-map-of-the-soul-7")]
+    orders = [pile[:n] for n in (1, 2, 3)]
+    ways = [[door(s.data, o, c) for c in (CANADA, AUSTRALIA)] for o in orders]
+    assert [w[0].delivery for w in ways] == [25, 25, 0] and ways[2][0].goods < ways[1][0].goods + 25, "음반 세 장의 보기를 다시 고르세요"
+    sums = "".join(f'<tr><th scope="row">{" + ".join(link(x["id"]) for x in o)}</th><td data-t="Price">{usd(c.goods)}</td><td data-t="Delivery">{usd(c.delivery)}</td>'
+                   f'<td data-t="To Canada"><b>{c.total}</b></td><td data-t="To Australia"><b>{a.total}</b></td></tr>' for o, (c, a) in zip(orders, ways))
+    under = [x for x in s.data["items"] if x["section"] == "albums" and door(s.data, [x], CANADA).tax_high == 0]
+    line = (f'<p>Canada charges no tax on an order of up to CA$20, so there is none on {listing(E(s.full(x)) for x in under)}. {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</p>' if under else "")
     body = f"""<h2 id="names">What the names mean</h2>
 <p>The version comes after the title. These are the names you will meet most often:</p>
 <table class="stack"><thead><tr><th scope="col">Name</th><th scope="col">What you usually get</th><th scope="col">For example</th></tr></thead><tbody>{table}</tbody></table>
-<p>Some versions have a name of their own, such as DAREDEVIL or ACID. Then only the shop's page tells you what is inside.</p>
+<p>Some versions have a name of their own, such as ACID or REFINED. Then only the shop's page tells you what is inside.</p>
 <h2 id="cd">Look for the word CD</h2>
 <p>A version for an app has no CD. {link("cortis-greengreen")} holds a card with a code. SM calls its own kind SMART ALBUM. For {s.ext(SMTOWN + "26351", "one by RIIZE")}, SMTOWN &amp;STORE writes \u201cQR\u201d where it writes \u201cCD\u201d for other versions. If you want something for a CD player, look for that word.</p>
-<p>Some CDs are small. The one in {link("plave-caligo-pt2")} is 8 cm across, and a player with a slot may not take it.</p>
+<p>Some CDs are small. The one in {link("plave-hyperdrive")} is a mini CD, and a player with a slot may not take it.</p>
 <h2 id="random">Random, or a set</h2>
-<p>\u201cRandom\u201d means that the shop picks the cover. A set has one of each. The photobook version of {link("nct-127-blingy")} has two covers. On {when(READ)} COKODIVE asked {price("nct-127-blingy")} for a random one and US$27.60 for the set. That is just what two random ones cost, but with the set you know that you get both. It was the same with the four covers of {link("aespa-lemonade")}: {price("aespa-lemonade")} for one, US$60.00 for the set.</p>
+<p>\u201cRandom\u201d means that the shop picks the cover. A set has one of each. The Racer version of {link("plave-hyperdrive")} has five covers. On {when(PLAVE_DAY)} Weverse Shop asked {s.ext(WEVERSE + "167/sales/69956", usd(PLAVE_ONE))} for a random one and {s.ext(WEVERSE + "167/sales/69957", usd(PLAVE_SET))} for the set. That is about what five random ones cost, but with the set you know that you get each cover once.</p>
 <p>So if you want every cover, buy the set. If any cover will do, one random album is enough.</p>
 <h2 id="cards">The photocard is a draw</h2>
-<p>Most versions hold a photocard, and which one you get is random too. SMTOWN &amp;STORE writes how many there are: one of 4 for {link("aespa-lemonade")}, one of 5 for {link("nct-127-blingy")} and one of 6 for {wish}. It adds that each has the same chance. A shop cannot pick one for you.</p>
-<p>The first batch of an album can hold something more. For {wish} it is an extra photocard, one of 12. If a page says \u201cfirst press only\u201d, ask the shop whether it still has that batch.</p>
+<p>Most versions hold a photocard, and which one you get is random too. SMTOWN &amp;STORE writes how many there are: one of 4 for {link("aespa-lemonade")}, one of 5 for {blingy} and one of 6 for {spy}. It adds that each has the same chance. A shop cannot pick one for you.</p>
+<p>The first batch of an album can hold something more. For {spy} it is an extra photocard, one of 12. If a page says \u201cfirst press only\u201d, ask the shop whether it still has that batch.</p>
 <h2 id="delivery">Delivery often costs more than the album</h2>
-<p>Here are four albums from COKODIVE, in order of weight. The totals are for one album on its own, with delivery and any tax:</p>
-<table class="stack sums-table"><thead><tr><th scope="col">Album</th><th scope="col">Price</th><th scope="col">Counts as</th><th scope="col">To Canada</th><th scope="col">To Australia</th></tr></thead><tbody>{sums}</tbody></table>
+<p>The albums on our list open at OLIVE YOUNG Global. It asks US$25 for the delivery of an order under US$60, and nothing from US$60. The weight does not matter. This is what one, two and three albums come to, with delivery and any tax:</p>
+<table class="stack sums-table"><thead><tr><th scope="col">Order</th><th scope="col">Price</th><th scope="col">Delivery</th><th scope="col">To Canada</th><th scope="col">To Australia</th></tr></thead><tbody>{sums}</tbody></table>
+<p>Here three albums come to less than two. So if you are just under US$60, see whether there is something else that you want anyway, or order with a friend. {s.a("/guides/cost-to-your-door/#one-parcel", "More about one parcel or two")}</p>
 {line}
-<p>Delivery to Canada was {one("cortis-greengreen")} for the lightest and {one("bts-arirang-living-legend")} for the heaviest. That is why two albums in one parcel are a better deal than two parcels. For {E(s.full(i[al["items"][0]]))} and {E(s.full(i[al["items"][1]]))} together it saved {usd(apart - al["canada"])}. {s.a("/guides/cost-to-your-door/#one-parcel", "See the difference")}</p>
 <h2 id="country">Two versions can come from two countries</h2>
-<p>For the CD of {link("le-sserafim-made-my-night")}, {s.ext(f["le-sserafim-made-my-night"]["proof"], "Weverse Shop")} gives Korea. For the {s.ext(WEVERSE + "50/sales/68333", "vinyl of the same title")} it gives the Czech Republic. If the country matters to you, look it up for the version that you want. {s.a("/guides/made-in-korea/", "How to find it")}</p>
+<p>For the CD of Made My Night by LE SSERAFIM, {s.ext(WEVERSE + "50/sales/67136", "Weverse Shop")} gives Korea. For the {s.ext(WEVERSE + "50/sales/68333", "vinyl of the same title")} it gives the Czech Republic. If the country matters to you, look it up for the version that you want. {s.a("/guides/made-in-korea/", "How to find it")}</p>
 <h2 id="choose">Which one to pick</h2>
 <ul class="ticks">
 <li><b>To listen on a CD player:</b> any version that says CD.</li>
 <li><b>For the photos:</b> a photobook or deluxe version. The page often gives the number of pages.</li>
 <li><b>For every cover:</b> the set.</li>
-<li><b>To spend as little as you can:</b> a compact or an app version, in one parcel with something else.</li>
+<li><b>To spend as little as you can:</b> a small version or one for an app, in one parcel with something else.</li>
 </ul>
-<p>Before you pay, compare the name of the version with the one in the agency's own shop. {s.a("/guides/official-kpop-shops/", "How to tell whether a shop is official")}</p>"""
+<p>Before you pay, compare the name of the version with the one in the agency's own shop. Compare the price too, because the agency's shop can be cheaper. {s.a("/guides/official-kpop-shops/", "How to tell whether a shop is official")}</p>"""
     article(s, "kpop-album-versions",
             "One album can come in many versions. The songs are usually the same. The book, the cards, the price and sometimes even the CD are not.", body,
             [s.ext(f[k]["proof"], f"{i[k]['checkedAt'].replace('&', '&amp;')}: {E(s.full(i[k]))}") for k in
-             ("nct-dream-dreamscape", "nct-wish-i-spy", "nct-127-blingy", "aespa-lemonade", "le-sserafim-made-my-night", "cortis-greengreen")]
-            + [s.ext(SMTOWN + "26351", "SMTOWN &amp;STORE: RIIZE ODYSSEY, SMART ALBUM"), s.ext(SMTOWN + "29299", "SMTOWN &amp;STORE: Red Velvet Velvet Summer, LP Ver."),
-               s.ext(WEVERSE + "50/sales/68333", "Weverse Shop: LE SSERAFIM Made My Night, vinyl"), s.ext(COKO_SET, "COKODIVE: NCT 127 BLINGY, set of both covers"),
-               "The carts and product pages of " + s.ext(s.facts["shops"]["COKODIVE"]["home"], "COKODIVE")], sky="check")
+             ("enhypen-border-day-one", "bts-proof-compact", "nct-wish-ode-to-love", "cortis-greengreen", "red-velvet-cosmic", "bts-arirang-vinyl", "aespa-lemonade")]
+            + [s.ext(SMTOWN + "29341", "SMTOWN &amp;STORE: NCT WISH I SPY, Deluxe Book Ver."), s.ext(SMTOWN + "29120", "SMTOWN &amp;STORE: NCT 127 BLINGY"),
+               s.ext(SMTOWN + "26351", "SMTOWN &amp;STORE: RIIZE ODYSSEY, SMART ALBUM"),
+               s.ext(WEVERSE + "167/sales/69957", "Weverse Shop: PLAVE HYPERDRIVE, Racer Ver., set") + f", read on {day(PLAVE_DAY)}",
+               s.ext(WEVERSE + "50/sales/67136", "Weverse Shop: LE SSERAFIM Made My Night, CD") + " and " + s.ext(WEVERSE + "50/sales/68333", "vinyl"),
+               "The product pages of " + s.ext(s.facts["shops"]["OLIVE YOUNG Global"]["home"], "OLIVE YOUNG Global") + f", read on {day(PLAVE_DAY)}"], sky="check")
 
 
 def sticks(s):
@@ -611,7 +602,7 @@ def sticks(s):
 <h2 id="real">Is it the real one?</h2>
 <p>Compare it with the agency's page: what is in the box, the size and the name of the maker. Some pages also give the numbers under which the radio part is approved. For the {s.ext(f["tws-light-stick"]["proof"], "TWS light stick")}, Weverse Shop gives one each for Korea, Japan and the US. If the label on yours shows another number, ask the shop.</p>"""
     article(s, "light-stick-checklist",
-            "A light stick costs about as much as three albums, and every group has its own. Look at these five things before you order.", body,
+            "A light stick costs about as much as two albums, and every group has its own. Look at these five things before you order.", body,
             [s.ext(f[x["id"]]["proof"], f"Weverse Shop: {E(s.full(x))}") for x in mine]
             + [s.ext(u, f"Weverse Shop: Official Fanlight, {g}") for g, u, _ in lands]
             + [s.ext(f["illit-light-stick-keyring"]["proof"], "Weverse Shop: ILLIT Official Light Stick Keyring"),
@@ -637,7 +628,7 @@ def label(s):
 <h2 id="fragrance">Fragrance, and \u201cunscented\u201d</h2>
 <p>{ko("향료")} means fragrance. Some substances in fragrances are known to cause allergies. Korea keeps {s.ext(ALLERGENS, "a list of them", lang="ko")}, and the word {ko("향료")} alone is not enough for those. Above a very small amount, the pack has to give their names. These are some that you will meet:</p>
 {table(names, "Korean", "English")}
-<p>On our list, {s.a("/items/haruharu-hand-nail-cream/", "the haruharu wonder hand cream")} names fragrance and five of these. {s.a("/items/haruharu-hyaluronic-cream/", "The 10 Hyaluronic Cream")} has lavender oil, and the brand sells an unscented version as well. The names of the two are nearly the same, so read the whole name in the shop.</p>
+<p>On our list, {s.a("/items/haruharu-hand-nail-cream/", "the haruharu wonder hand cream")} names fragrance and five of these. {s.a("/items/haruharu-facial-oil/", "Its facial oil")} has lavender oil. The brand sells its 10 Hyaluronic Cream in two versions, {s.ext(HYALURONIC, "one with lavender oil", lang="ko")} and one that is unscented. The names of the two are nearly the same, so read the whole name in the shop.</p>
 <p>If something has made your skin react before, look for its name in the list before you order. A list without that name does not prove that there is none of it at all. If you are not sure, ask a doctor or a pharmacist. We cannot tell you what suits your skin.</p>
 <h2 id="companies">Two companies</h2>
 <p>{ko("화장품제조업자")} is the company that made it. {ko("화장품책임판매업자")} is the company that is responsible for selling it. If one company does both, the pack can say so in one line.</p>
@@ -660,7 +651,7 @@ def label(s):
             [s.ext(LABEL_RULE, "Enforcement Rule of the Cosmetics Act, annex 4: what a pack must say", lang="ko") + " (in Korean)",
              s.ext(ALLERGENS, "Ministry of Food and Drug Safety: rules on warnings and on allergens in cosmetics", lang="ko") + " (in Korean)",
              s.ext(f["haruharu-hyaluronic-toner"]["proof"], "Musinsa: haruharu wonder Hyaluronic Toner", lang="ko") + " (in Korean)",
-             s.ext(f["haruharu-hyaluronic-cream"]["proof"], "Musinsa: haruharu wonder 10 Hyaluronic Cream", lang="ko") + " (in Korean)",
+             s.ext(HYALURONIC, "Musinsa: haruharu wonder 10 Hyaluronic Cream", lang="ko") + " (in Korean)",
              s.ext(f["haruharu-hand-nail-cream"]["proof"], "Musinsa: haruharu wonder Hand &amp; Nail Cream", lang="ko") + " (in Korean)",
              s.ext(f["skin1004-centella-ampoule"]["proof"], "OLIVE YOUNG Global: SKIN1004 Madagascar Centella Ampoule")], sky="home")
 
@@ -670,24 +661,22 @@ def trouble(s):
     body = f"""<h2 id="film">Film it while you open it</h2>
 <p>{s.ext(COKO_REFUND, "COKODIVE")} asks for a video of you opening the parcel. Without one it may not look into your claim. A video helps with any other shop too. Show the label on the closed parcel first, and then each item as you take it out.</p>
 <h2 id="rules">What the shops say</h2>
-<p>These are the six shops on our list, as we read their pages on {when(READ)}:</p>
+<p>These are the {COUNT[len(s.facts["shops"])]} shops on our list, as we read their pages on {when(READ)}:</p>
 <table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">Damaged, wrong or missing</th><th scope="col">What it wants from you</th><th scope="col">You changed your mind</th></tr></thead><tbody>
 <tr><th scope="row">{s.ext(COKO_REFUND, "COKODIVE")}</th><td data-t="Damaged, wrong or missing">Tell it within 10 days of delivery</td><td data-t="What it wants from you">An email with the order number, the items and the reason, and the video</td><td data-t="You changed your mind">Tell it within 10 days. The cost of the way back comes off your refund, and the first delivery cost is lost</td></tr>
-<tr><th scope="row">{s.ext(HARU_REFUND, "haruharu wonder")}</th><td data-t="Damaged, wrong or missing">Tell it at once</td><td data-t="What it wants from you">An email. Do not send anything back before it agrees</td><td data-t="You changed your mind">It does not take back beauty products</td></tr>
 <tr><th scope="row">{s.ext(OLIVE_REFUND, "OLIVE YOUNG Global")}</th><td data-t="Damaged, wrong or missing">Tell it as soon as you can, and within 30 days</td><td data-t="What it wants from you">A 1:1 inquiry on its website, with the order number and photos. If the item is a wrong one, a photo of the label on the parcel too</td><td data-t="You changed your mind">No returns and no exchanges</td></tr>
 <tr><th scope="row">{s.ext(JOLSE_REFUND, "Jolse")}</th><td data-t="Damaged, wrong or missing">Tell it within 7 days of delivery</td><td data-t="What it wants from you">An email or a 1:1 inquiry with the order number, photos of everything that came, a photo or video of the damage, and the label on the parcel</td><td data-t="You changed your mind">No returns. That is also the rule if you ordered the wrong item</td></tr>
 <tr><th scope="row">{s.ext(WCONCEPT_RETURN, "W Concept")}</th><td data-t="Damaged, wrong or missing">Tell it within 30 days of delivery</td><td data-t="What it wants from you">A return request on its website. For a missing parcel, an email within 7 days of the delivery date</td><td data-t="You changed your mind">Ask within 7 days, with the clothes unworn and in their packaging. The return costs CA$15 or A$15, or twice that if delivery was free. No returns of items under US$50, of final sale items, or of items reduced by half or more</td></tr>
-<tr><th scope="row">{s.ext(HUROM_RETURN, "Hurom Canada")}</th><td data-t="Damaged, wrong or missing">Tell it within 3 days of delivery</td><td data-t="What it wants from you">Refuse the parcel if you can, and call. Keep the packaging as it is, because it may ask for photos</td><td data-t="You changed your mind">30 days from delivery for an opened juicer, 90 days from the order for a sealed one. It gives you a return number first. It can keep up to 30% if something is damaged or missing</td></tr>
 </tbody></table>
 <p>If COKODIVE finds that you are right, you get a new one or your money back. OLIVE YOUNG Global pays for the return if it accepts your request. Jolse pays you back once the item is in Korea again, and it does not take back anything that has been opened. The money goes back the way you paid. Depending on the shop, that can take up to 15 business days.</p>
-<p>Have you changed your mind about a cheap album? COKODIVE does not take back an item that costs less than half of the return fee.</p>
+<p>Have you changed your mind about something cheap? COKODIVE does not take back an item that costs less than half of the return fee.</p>
 <h2 id="cancel">If you want to cancel</h2>
-<p>Write at once. COKODIVE pays back the full amount as long as it has not packed or sent the order. At haruharu wonder you can cancel a pre-order until it is sent. After that, the rules for returns apply. {s.ext(JOLSE_CANCEL, "Jolse")} sends most orders after about one business day, so there it can soon be too late. If one of your items is sold out, Jolse pays back that item and sends the rest.</p>
-<p>At W Concept you can cancel until the brand has sent the item. W Concept can cancel too, if the brand finds that the item is sold out. Hurom Canada passes its orders to the warehouse every day at 11 pm Eastern time, and charges a fee if you cancel after that.</p>
+<p>Write at once. COKODIVE pays back the full amount as long as it has not packed or sent the order. After that, the rules for returns apply. {s.ext(JOLSE_CANCEL, "Jolse")} sends most orders after about one business day, so there it can soon be too late. If one of your items is sold out, Jolse pays back that item and sends the rest.</p>
+<p>At W Concept you can cancel until the brand has sent the item. W Concept can cancel too, if the brand finds that the item is sold out.</p>
 <h2 id="late">If it is late</h2>
 <ul class="ticks">
 <li><b>Look at the tracking first.</b> Go to the courier's website yourself and type in the number. Do not follow a link in a text message about a parcel, because many of those are scams.</li>
-<li><b>Look at how long it should take.</b> haruharu wonder says 1 to 3 weeks by Korea Post. OLIVE YOUNG Global expects 8 to 11 days to Canada and 7 to 9 days to Australia. {s.ext(JOLSE_HELP, "Jolse")} says 7 to 50 business days for standard delivery, not counting customs. W Concept expects 4 to 12 business days.</li>
+<li><b>Look at how long it should take.</b> OLIVE YOUNG Global expects 8 to 11 days to Canada and 7 to 9 days to Australia. {s.ext(JOLSE_HELP, "Jolse")} says 7 to 50 business days for standard delivery, not counting customs. W Concept expects 4 to 12 business days.</li>
 <li><b>Was it a pre-order?</b> Then count from the day that the shop gives for sending it, not from the day you paid.</li>
 <li><b>Is there tax to pay?</b> A parcel can wait until you have paid it. {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</li>
 </ul>
@@ -702,16 +691,16 @@ def trouble(s):
 <h2 id="next">Before you order</h2>
 <ul class="ticks">
 <li>Write your address in full, with the postcode, and check it twice.</li>
-<li>Look for words such as \u201cnon-refundable\u201d on the page. COKODIVE does not take back goods from special promotions, and haruharu wonder does not take back sale items.</li>
+<li>Look for words such as \u201cnon-refundable\u201d on the page. COKODIVE does not take back goods from special promotions, and W Concept marks some clothes as \u201cNon-returnable\u201d.</li>
 <li>Keep the order confirmation and the box until you know that all is well.</li>
 </ul>
 <p>We do not see your order and cannot step in for you. But if one of these shops did not keep to its own rules, {s.a("/about/#contact", "tell us")}. That matters for our list.</p>
 <p class="small">This is general information, not legal advice. The shop's own page counts.</p>"""
     article(s, "problem-with-an-order",
             "Every shop has its own rules, and one of them wants proof that you can make only once. Read this before you open the parcel.", body,
-            [s.ext(COKO_REFUND, "COKODIVE: refund policy"), s.ext(HARU_REFUND, "haruharu wonder: refund policy"), s.ext(OLIVE_REFUND, "OLIVE YOUNG Global: returns and exchanges"),
+            [s.ext(COKO_REFUND, "COKODIVE: refund policy"), s.ext(OLIVE_REFUND, "OLIVE YOUNG Global: returns and exchanges"),
              s.ext(JOLSE_REFUND, "Jolse: returns"), s.ext(JOLSE_CANCEL, "Jolse: cancelling"), s.ext(JOLSE_CUSTOMS, "Jolse: customs and shipping"), s.ext(JOLSE_HELP, "Jolse: help"),
-             s.ext(WCONCEPT_RETURN, "W Concept: returns and exchanges"), s.ext(WCONCEPT_ORDER, "W Concept: orders and shipping"), s.ext(HUROM_RETURN, "Hurom Canada: shipping and returns"),
+             s.ext(WCONCEPT_RETURN, "W Concept: returns and exchanges"), s.ext(WCONCEPT_ORDER, "W Concept: orders and shipping"),
              s.ext(ACCC, "Australian Competition and Consumer Commission: buying online")], sky="picks")
 
 
@@ -726,27 +715,26 @@ def how(s):
     for i in s.data["items"]:
         where.setdefault(i["checkedAt"], []).append(i)
     about = {"Weverse Shop": "HYBE's own shop, which also sells the official goods of some other agencies", "SMTOWN &STORE": "SM's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
-             "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of OLIVE YOUNG",
+             "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of OLIVE YOUNG. It gives the country on the page of each item",
              "Jolse": "a Korean online shop that the brands name as a seller",
              "COKODIVE": "a K-pop shop in Korea. We read the country there only for the Korean gifts that it sells",
-             "W Concept": "a Korean online shop for clothes. We read the country on the page of each item",
-             "Hurom Korea": "Hurom's own shop in Korea, which sells the same models as its shop for Canada",
-             "Williams Sonoma": "a US shop for kitchen goods, which sells one of the juicers too"}
+             "W Concept": "a Korean online shop for clothes. We read the country on the page of each item"}
     rows = "".join(f'<tr><th scope="row">{E(n)}</th><td data-t="What it is">{about[n][0].upper() + about[n][1:]}</td><td data-t="Items">{len(v)}</td></tr>'
                    for n, v in sorted(where.items(), key=lambda x: -len(x[1])))
     body = f"""<section id="list">
 <h2>What goes on the list</h2>
 <ul class="ticks">
-<li><b>Skincare, Korean gifts, clothes and kitchen appliances</b> only if they were made in Korea.</li>
+<li><b>Skincare, Korean gifts and clothes</b> only if they were made in Korea.</li>
 <li><b>K-pop goods</b> only if they are official. They can come from another country, and then we name that country.</li>
 <li><b>No resold goods,</b> no private sellers and no unofficial goods.</li>
 <li><b>No sunscreen,</b> because Canada and Australia have {s.a("/guides/korean-skincare-sellers/#sunscreen", "stricter rules for it")}.</li>
-<li><b>No K-pop item that costs more than twice</b> what the agency's own shop or Weverse Shop asks.</li>
+<li><b>No K-pop item that costs more than twice</b> what the agency's own shop or Weverse Shop asks, when we can see a price there.</li>
+<li><b>Only shops that have a partner programme,</b> because that is how we hope to earn later. A shop without one is not on the list, even if it is cheaper. {s.a("/how-we-check/#earn", "How we earn")}</li>
 </ul>
 </section>
 <section id="made">
 <h2>Where we look up the country</h2>
-<p>We read it on the product page of an official shop or a large Korean shop. For Korean gifts and clothes we read it on the page of the shop that sells them. For the juicers it is on the page of another shop that sells the same model, and the item page says which one. We write down the shop and the day. We do not open or test the goods.</p>
+<p>We read it on the product page of an official shop or a large Korean shop. For Korean gifts, clothes and some of the K-pop goods, we read it on the page of the shop that sells them. We write down the shop and the day. We do not open or test the goods.</p>
 <table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">What it is</th><th scope="col">Items we checked there</th></tr></thead><tbody>{rows}</tbody></table>
 </section>
 <section id="official">
@@ -754,20 +742,19 @@ def how(s):
 <p>We link to a shop only if it is one of these:</p>
 <ol>
 <li>The brand's own shop.</li>
-<li>OLIVE YOUNG Global, the overseas shop of a Korean chain of beauty stores.</li>
+<li>OLIVE YOUNG Global, the overseas shop of a Korean chain of beauty stores. It sells K-pop albums too, and its album pages carry the mark of Hanteo Chart, a Korean music chart that counts album sales.</li>
 <li>A shop that a brand names as a seller on its own website. We link to it only for that brand's products, and we take the link away if the brand takes the shop off its list.</li>
 <li>For K-pop goods, a store on Hanteo Chart's list of certified stores. We then check the item against the agency's own shop or Weverse Shop.</li>
 <li>For Korean gifts, the same K-pop store. These goods have no agency, and we have not asked their makers which shops they supply. So we do not call them official. We tell you what the shop's page says about the maker and the country.</li>
 <li>For clothes, W Concept, a Korean fashion shop. Its page about orders says that each brand sends the item to W Concept first. We have not asked the brands, so we do not call it official either.</li>
 </ol>
-<p>For electrical goods we link only to the brand's own shop for your country, so that the plug, the voltage and the warranty fit.</p>
 <p>Today the {len(s.data["items"])} items lead to {len(s.facts["shops"])} shops: {listing(s.facts["shops"])}. This does not promise that every item in a shop is genuine.</p>
 </section>
 <section id="totals">
 <h2>How we work out the total</h2>
 <ol>
-<li>We take the shop's price in US dollars. W Concept and Hurom Canada have a price in the money of your country, and then we take that one.</li>
-<li>We add the delivery cost. We put the item, or one that weighs about the same, in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer. For Jolse we use the {s.ext(s.facts["shops"]["Jolse"]["fees"], "delivery table")} on its website, for W Concept the cost on the page of the item, and for Hurom Canada its {s.ext(HUROM_RETURN, "delivery page")}.</li>
+<li>We take the shop's price in US dollars. W Concept has a price in the money of your country, and then we take that one.</li>
+<li>We add the delivery cost. We put the item, or one that weighs about the same, in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer. For Jolse we use the {s.ext(s.facts["shops"]["Jolse"]["fees"], "delivery table")} on its website, and for W Concept the cost on the page of the item.</li>
 <li>We add the tax. In Canada it is {d.percent} of the price, depending on the province. In Australia it is {a.percent} of the price with delivery.</li>
 <li>If we cannot tell whether tax will be charged, or how much, we show the lowest and the highest total. We round the first down and the second up.</li>
 </ol>
@@ -786,11 +773,13 @@ def how(s):
 <section id="earn">
 <h2>How we earn</h2>
 <p><b>Today we earn nothing.</b> This website and the app have no ads. No link here pays us, and no shop, brand or agency pays us.</p>
-<p>We plan to join the affiliate programmes of shops that we link to. Such a programme pays us a share when someone follows our link and buys something. You pay the same price. When that starts:</p>
+<p>We plan to join the partner programmes, also called affiliate programmes, of the shops that we link to. Such a programme pays us a share when someone follows our link and buys something. You pay the same price. We have not joined any of them yet.</p>
+<p><b>This plan already changes what you see here.</b> Our items lead only to shops that have such a programme. A shop without one is missing from the list, even if it is cheaper. That can be an agency's own shop. You find those on the {s.a("/shops/", "Official shops")} page, and no link there pays us.</p>
+<p>When a programme accepts us:</p>
 <ul class="ticks">
 <li>Each paid link will say \u201cAd\u201d next to it, where you can see it before you follow it.</li>
 <li>This page will name the shops that pay us.</li>
-<li>The share will not decide what we list, what we write or the order of the list.</li>
+<li>The size of the share will not change what we write about an item, or the order of the list.</li>
 </ul>
 </section>
 <section id="wrong">
@@ -828,7 +817,7 @@ def about(s):
 <h2>For shops, brands and affiliate programmes</h2>
 <p>We would like to link to more official sellers, and to work with their affiliate programmes. This is how we work:</p>
 <ul class="ticks">
-<li><b>Readers:</b> adults in Canada and Australia who look for K-pop goods and for skincare, clothes, gifts and kitchen appliances from Korea. The UK comes later.</li>
+<li><b>Readers:</b> adults in Canada and Australia who look for K-pop goods and for skincare, clothes and gifts from Korea. The UK comes later.</li>
 <li><b>Where links go:</b> on the page of an item, on the list of official shops and later in the app. A paid link is marked \u201cAd\u201d.</li>
 <li><b>What we write:</b> facts that we have checked, with the source and the day. We do not write reviews of goods that we have not tried, and we make no claims about what a product does for your skin.</li>
 <li><b>Pictures:</b> our own drawings. We use a shop's photos only if the shop allows it.</li>
@@ -902,7 +891,7 @@ def terms(s):
 <h2>What \u201cofficial\u201d means here</h2>
 <p>We say who names a shop, on which page and when we read it. This does not promise that every item in the shop is genuine. If a shop is not on our lists, it only means that we cannot confirm it. {s.a("/how-we-check/#official", "What we mean by official")}</p>
 <h2>How we earn</h2>
-<p>We earn nothing today. If we start to use paid links, we will mark each one \u201cAd\u201d. {s.a("/how-we-check/#earn", "How we earn")}</p>
+<p>We earn nothing today. We list only shops that have a partner programme, because it can pay us a share later. If we start to use paid links, we will mark each one \u201cAd\u201d. {s.a("/how-we-check/#earn", "How we earn")}</p>
 <h2>If something is wrong</h2>
 <p>Write to {s.mail()}. We look into it and correct or remove what is wrong. You can also ask us to add an item, but we cannot promise to add everything. If you send us an idea, we can use it without paying you.</p>
 <p>If you own a brand, a name or other rights and want something changed or removed, write to the same address. Say who you are, what it is and where you saw it.</p>

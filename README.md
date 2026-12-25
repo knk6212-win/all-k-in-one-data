@@ -17,12 +17,12 @@ The product list read by the All K in One app. Group and brand names only say wh
 | 이름 | 뜻 |
 | --- | --- |
 | `id` | 바꾸지 않는 이름. 앱은 이것으로 새 상품인지 압니다. |
-| `section` | `albums`, `sticks`, `goods`(K팝 굿즈), `beauty`, `gifts`(한국 선물), `clothes`(옷), `kitchen`(주방 가전) |
+| `section` | `albums`, `sticks`, `goods`(K팝 굿즈), `beauty`, `gifts`(한국 선물), `clothes`(옷). 앱은 `kitchen`(주방 가전)도 알지만 지금은 넣지 않습니다. |
 | `maker`, `name`, `note` | 그룹 또는 브랜드, 상품 이름, 덧붙이는 말. 한국 선물은 브랜드가 적혀 있지 않으면 무늬나 본뜬 것의 이름(`Dancheong`, `Gat`)을 적고, `site/data/facts.json`에 브랜드가 없다고 밝힙니다. |
 | `price`, `from` | 미국 달러 값. 고르는 것에 따라 달라지면 `from: true` |
-| `local` | 나라마다 그 나라 돈으로 값을 따로 매기는 판매처(W Concept, Hurom Canada)의 상품은 `price` 대신 `{"canada": 110, "australia": 100}`처럼 적습니다. 보내지 않는 나라는 적지 않습니다. |
-| `shop`, `url` | 공식 판매처와 그 주소. `tool/check.py`의 `SHOPS`에 있는 곳만 되고, 수수료 꼬리표는 받지 않습니다. 앱은 자기가 아는 판매처와 분류의 상품만 보여 줍니다. Jolse의 상품과 분류 `goods`, `gifts`는 앱 0.5.0부터, W Concept와 Hurom Canada의 상품과 분류 `clothes`, `kitchen`은 0.6.0부터 보입니다. |
-| `madeIn`, `checkedAt` | 제조국과 그것을 확인한 곳. 화장품, 한국 선물, 옷, 주방 가전은 한국산(`Korea`)만 넣고, K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적습니다. K팝 상품은 소속사의 가게에서, 한국 선물과 옷은 파는 곳의 상품 쪽에서 확인합니다. 가전은 같은 모델을 파는 다른 가게에서 확인해도 되고, 그때는 `site/data/facts.json`의 `notes`에 밝힙니다. |
+| `local` | 나라마다 그 나라 돈으로 값을 따로 매기는 판매처(W Concept)의 상품은 `price` 대신 `{"canada": 110, "australia": 100}`처럼 적습니다. 보내지 않는 나라는 적지 않습니다. |
+| `shop`, `url` | 판매처와 그 주소. 제휴(수수료) 제도가 있는 곳만 넣고(2026-12-26부터), `tool/check.py`의 `SHOPS`에 있는 곳만 됩니다. 아직 가입한 제휴가 없어 수수료 꼬리표는 받지 않습니다. 앱은 자기가 아는 판매처와 분류의 상품만 보여 줍니다. Jolse의 상품과 분류 `goods`, `gifts`는 앱 0.5.0부터, W Concept의 상품과 분류 `clothes`는 0.6.0부터 보입니다. |
+| `madeIn`, `checkedAt` | 제조국과 그것을 확인한 곳. 화장품, 한국 선물, 옷은 한국산(`Korea`)만 넣고, K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적습니다. K팝 상품은 소속사의 가게나 OLIVE YOUNG Global의 상품 쪽에서, 한국 선물과 옷은 파는 곳의 상품 쪽에서 확인합니다. |
 | `priced`, `checked` | 값을 본 날, 제조국을 확인한 날. 없으면 맨 위의 `checked` 날짜로 봅니다. |
 | `added` | 올린 날. 앱에서 2주 동안 New로 보입니다. 그런 상품이 목록의 절반을 넘으면 앱은 아무것에도 New를 붙이지 않습니다(0.5.0부터). |
 | `send` | 하나만 살 때 세 나라까지의 배송비(US$). 무게로 배송비를 정하는 COKODIVE의 상품에만 적습니다. |

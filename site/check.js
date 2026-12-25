@@ -13,7 +13,7 @@
     australia: { title: 'Australia', where: 'in Australia' },
   };
 
-  /* 이 홈페이지의 상품이 이어지는 판매처 */
+  /* 이 홈페이지의 상품이 이어지는 판매처와, 브랜드가 직접 하는 것을 확인한 가게 */
   const SHOPS = {
     'COKODIVE': 'cokodive.com',
     'haruharu wonder': 'haruharuwonder.com',
@@ -25,21 +25,21 @@
 
   /* 브랜드가 직접 하는 가게: 제목과 글 */
   const OWN = {
-    'haruharu wonder': ['haruharu wonder\'s own shop', 'The brand runs this shop itself. Our haruharu wonder items open here.'],
-    'Hurom Canada': ['Hurom\'s own shop for Canada', 'This is the brand\'s official shop for Canada. Our juicers open here.'],
+    'haruharu wonder': ['haruharu wonder\'s own shop', 'The brand runs this shop itself. Our haruharu wonder items open at OLIVE YOUNG Global.'],
+    'Hurom Canada': ['Hurom\'s own shop for Canada', 'This is the brand\'s official shop for Canada. Our list has no juicers now.'],
   };
 
   /* 우리가 고른 가게: 이 홈페이지의 무엇이 열리는지, 아직 모르는 것은 무엇인지 */
   const CHOSEN = {
-    'COKODIVE': ['The K-pop items and Korean gifts', 'it is not one of the agencies\' own shops'],
-    'OLIVE YOUNG Global': ['Some of the beauty items', 'we have no list from their brands yet'],
+    'COKODIVE': ['The light sticks, season\'s greetings and Korean gifts', 'it is not one of the agencies\' own shops'],
+    'OLIVE YOUNG Global': ['The K-pop albums and some of the beauty items', 'we have no list from their agencies or brands yet'],
     'W Concept': ['The clothes', 'we have not asked their brands whether they supply it'],
   };
 
   /* 같은 회사의 다른 나라 가게 */
   const SISTERS = {
-    'hurom.com': ['named', 'Hurom\'s own shop for the US', 'It belongs to the same company as hurom.ca, where our juicers open.'],
-    'hurom.co.kr': ['named', 'Hurom\'s own shop in Korea', 'It belongs to the same company as hurom.ca, where our juicers open.'],
+    'hurom.com': ['named', 'Hurom\'s own shop for the US', 'It belongs to the same company as hurom.ca, its shop for Canada.'],
+    'hurom.co.kr': ['named', 'Hurom\'s own shop in Korea', 'It belongs to the same company as hurom.ca, its shop for Canada.'],
     'wconcept.co.kr': ['unsure', 'W Concept\'s shop for Korea', 'It sends only within Korea. Our clothes open at wconcept.com, its shop for other countries.'],
   };
 

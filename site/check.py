@@ -195,7 +195,7 @@ def look(folder, preview, data, sellers):
     for url in re.findall(r'url\("([^"]+)"\)', (folder / "assets/site.css").read_text(encoding="utf-8")):
         need((folder / "assets" / url.partition("?")[0]).is_file(), f"모양 파일이 없는 것을 부릅니다: {url}")
     left = {f for f in (folder / "assets").rglob("*") if f.is_file()} - used
-    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/quilt.svg", "art/stamp.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css")  # 모양 파일이나 주소에서 부르는 것
+    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/quilt.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css")  # 모양 파일이나 주소에서 부르는 것
     unused = [str(f.relative_to(folder / "assets")) for f in sorted(left)]
     unused = [f for f in unused if not f.startswith(known)]
     need(not unused, f"아무 데서도 쓰지 않는 파일: {unused}")
@@ -221,7 +221,7 @@ def main():
 
     # 제조국의 근거가 적어 둔 곳의 주소인지, 상품이 정해 둔 판매처로 이어지는지
     hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr", "Jolse": "jolse.com", "COKODIVE": "cokodive.com",
-             "W Concept": "www.wconcept.com", "Hurom Korea": "www.hurom.co.kr", "Williams Sonoma": "www.williams-sonoma.com"}
+             "W Concept": "www.wconcept.com"}
     brands = {b["name"]: b for b in sellers["brands"]}
     for i in data["items"]:
         f = facts["items"].get(i["id"])
@@ -235,8 +235,9 @@ def main():
         host = urllib.parse.urlparse(i["url"]).hostname or ""
         need(host == site or host.endswith("." + site), f"{i['id']}: 상품 주소({host})가 {site}의 것이 아닙니다")
         need(i["section"] not in build.KOREAN_ONLY or i["madeIn"] == "Korea", f"{i['id']}: 한국산이 아닌 {i['section']}")
-        # K팝 상품의 제조국은 파는 곳이 아니라 소속사의 가게에서 확인한다
-        need(i["section"] in build.KOREAN_ONLY or i["checkedAt"] != i["shop"], f"{i['id']}: 제조국을 소속사의 가게에서 확인하지 않았습니다")
+        # K팝 상품의 제조국은 소속사의 가게에서 확인한다. 상품마다 제조국을 적고 음반에 한터의 표시를 다는 OLIVE YOUNG Global은 그 상품 쪽을 근거로 쓸 수 있다
+        need(i["section"] in build.KOREAN_ONLY or i["checkedAt"] != i["shop"] or (i["shop"] == "OLIVE YOUNG Global" and f.get("proof") == i["url"]),
+             f"{i['id']}: 제조국을 소속사의 가게에서 확인하지 않았습니다")
         # 브랜드가 적어 둔 가게는 그 브랜드의 상품만 이어 준다
         if "named" in facts["shops"][i["shop"]]:
             b = brands.get(i["maker"], {"shops": []})

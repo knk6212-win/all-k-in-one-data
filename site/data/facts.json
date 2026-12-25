@@ -11,18 +11,12 @@
    "gifts": {"text": "COKODIVE is a shop in Korea that sells K-pop goods and Korean gifts. We have not asked the makers of the gifts whether they supply it.", "page": "https://cokodive.com/collections/koreanfolk", "name": "Its page of Korean gifts"},
    "delivery": "Delivery goes by weight. We put items of different weights in the shop's cart and wrote down the cheapest offer for each. The shop does not collect your country's tax."
   },
-  "haruharu wonder": {
-   "site": "haruharuwonder.com",
-   "home": "https://haruharuwonder.com/",
-   "kind": "The brand's own shop",
-   "text": "haruharu wonder is a Korean skincare brand, and it runs this shop itself.",
-   "delivery": "Korea Post takes 1 to 3 weeks and costs US$5, or nothing from US$50. Express takes 3 to 10 business days and costs US$20, US$10 from US$50 and nothing from US$100. The shop does not collect your country's tax."
-  },
   "OLIVE YOUNG Global": {
    "site": "global.oliveyoung.com",
    "home": "https://global.oliveyoung.com/",
    "kind": "Korean beauty store",
-   "text": "OLIVE YOUNG Global is the overseas shop of OLIVE YOUNG, a Korean chain of health and beauty stores. It sells many brands.",
+   "text": "OLIVE YOUNG Global is the overseas shop of OLIVE YOUNG, a Korean chain of health and beauty stores. It sells many brands, and K-pop albums too.",
+   "albums": "Its album pages carry the mark of Hanteo Chart, a Korean music chart that counts album sales.",
    "delivery": "Delivery costs US$25 and is free from US$60. The shop expects a parcel to take 8 to 11 days to Canada and 7 to 9 days to Australia. It adds Australian GST when you pay. For Canada, tax is due on delivery."
   },
   "Jolse": {
@@ -34,15 +28,6 @@
    "fees": "https://jolse.com/shipping_notice.html",
    "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html"},
    "delivery": "Standard delivery was free when we looked. That is a holiday offer, and it ends on 30 December 2026 (US Pacific time). We do not know the usual cost yet, so look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
-  },
-  "Hurom Canada": {
-   "site": "hurom.ca",
-   "home": "https://hurom.ca/",
-   "kind": "The brand's own shop",
-   "text": "Hurom is a Korean brand of juicers. This is its official shop for Canada.",
-   "fees": "https://hurom.ca/pages/shipping-and-returns",
-   "feesName": "The delivery page of Hurom Canada",
-   "delivery": "Delivery is free for orders over CA$70. The shop sends only within Canada. It sends most orders on the next business day, and adds sales tax when you pay."
   },
   "W Concept": {
    "site": "wconcept.com",
@@ -59,260 +44,174 @@
   "bts-arirang-living-legend": {
    "kind": "K-pop album",
    "what": "The Living Legend version of ARIRANG, the group's fifth album.",
-   "listed": "BTS - ARIRANG 5TH ALBUM LIVING LEGEND VER",
+   "listed": "BTS - ARIRANG (Living Legend Ver.)",
    "facts": [["Format", "CD"], ["Released", "20 March 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1.5 kg",
    "notes": ["ARIRANG comes in several versions. This one is a single design, so you know what you will get."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/55555",
    "says": "Republic of Korea"
   },
-  "enhypen-sin-parallel-world": {
-   "kind": "K-pop album",
-   "what": "The standard version of a spin-off single album.",
-   "listed": "ENHYPEN - THE SIN : PARALLEL WORLD SPIN OFF SINGLE ALBUM STANDARD VER RANDOM",
-   "facts": [["Format", "CD"], ["Released", "23 November 2026"], ["Label", "BELIFT LAB"], ["Manufacturer", "KT Genie Music, Stone Music Entertainment"]],
-   "parcel": "800 g",
-   "notes": ["\u201cRandom\u201d means that the shop picks the version. You cannot choose it."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/75189",
-   "says": "KOREA"
-  },
   "boynextdoor-home": {
    "kind": "K-pop album",
    "what": "The standard version of the group's first studio album.",
-   "listed": "BOYNEXTDOOR - HOME 1ST STUDIO ALBUM STANDARD RANDOM",
    "facts": [["Format", "CD"], ["Released", "8 June 2026"], ["Label", "KOZ Entertainment"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "550 g",
-   "notes": ["\u201cRandom\u201d means that the shop picks the version. You cannot choose it.", "There is also a later repackage, HOME: DELUXE. This page is about the first release."],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There is also a later repackage, HOME: DELUXE. This page is about the first release."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/112/sales/62074",
    "says": "KOREA"
   },
-  "txt-perfect-storm": {
+  "txt-7th-year": {
    "kind": "K-pop album",
-   "what": "The standard version of the ninth mini album by TOMORROW X TOGETHER.",
-   "listed": "TXT - PERFECT STORM 9TH MINI ALBUM STANDARD RANDOM",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric poster, postcard, photocard, stickers"], ["Released", "16 November 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "550 g",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "The Weverse Shop page that we read is about the edition for the US of one of the versions. Small extras can differ."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/70318",
-   "says": "KOREA"
-  },
-  "seventeen-happy-burstday": {
-   "kind": "K-pop album",
-   "what": "The DAREDEVIL version of the group's fifth album.",
-   "listed": "SEVENTEEN - HAPPY BURSTDAY 5TH ALBUM DAREDEVIL VER RANDOM",
-   "facts": [["Format", "CD"], ["Released", "26 May 2025"], ["Label", "PLEDIS Entertainment"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "600 g",
-   "notes": ["“Random” means that the shop picks which one you get. You cannot choose it.", "HAPPY BURSTDAY comes in several versions. The others have another price and other contents."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/38811",
-   "says": "Korea"
-  },
-  "le-sserafim-made-my-night": {
-   "kind": "K-pop album",
-   "what": "The compact version of the group's second single album.",
-   "listed": "LE SSERAFIM - MADE MY NIGHT 2ND SINGLE ALBUM COMPACT VER RANDOM",
-   "facts": [["Format", "CD"], ["Released", "11 September 2026"], ["Label", "SOURCE MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "750 g",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "Weverse Shop also has this title on vinyl, and gives the Czech Republic for that one. This page is about the CD."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/50/sales/67136",
-   "says": "Korea"
+   "what": "The group's eighth mini album. The full title is 7TH YEAR: A Moment of Stillness in the Thorns.",
+   "facts": [["Released", "13 April 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260742163",
+   "says": "South Korea"
   },
   "cortis-greengreen": {
    "kind": "K-pop album",
    "what": "A small version of the group's second EP that you play in the Weverse Albums app.",
-   "listed": "CORTIS - GREENGREEN 2ND EP ALBUM WEVERSE ALBUMS VER RANDOM",
    "facts": [["Format", "Card with a code, no CD"], ["Released", "4 May 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "300 g",
    "notes": ["There is no CD inside. You scan a code on a card and play the songs on your phone.", "“Random” means that the shop picks the version. You cannot choose it."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/255/sales/56308",
    "says": "Korea"
   },
+  "illit-mamihlapinatapai": {
+   "kind": "K-pop album",
+   "what": "The group's fourth mini album. The title is a word for a look that two people share without speaking.",
+   "facts": [["Format", "CD"], ["Released", "30 April 2026"], ["Label", "BELIFT LAB"], ["Manufacturer", "KT Genie Music"]],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: GRWM, IT'S ME and FREE RIDER."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260742145",
+   "says": "South Korea"
+  },
+  "stray-kids-this-and-that": {
+   "kind": "K-pop album",
+   "what": "The “&” version of the group's tenth mini album.",
+   "facts": [["Released", "7 August 2026"], ["Label", "JYP Entertainment"], ["Manufacturer", "Dreamus"]],
+   "notes": ["This version comes in eight covers, and you cannot choose one.", "There are bigger versions with the names THIS and THAT. They cost more."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260842823",
+   "says": "South Korea"
+  },
+  "enhypen-sin-vanish": {
+   "kind": "K-pop album",
+   "what": "The group's seventh mini album.",
+   "facts": [["Released", "16 January 2026"], ["Label", "BELIFT LAB"], ["Manufacturer", "KT Genie Music"]],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260339060",
+   "says": "South Korea"
+  },
   "bts-map-of-the-soul-7": {
    "kind": "K-pop album",
    "what": "The group's fourth album, first sold in 2020.",
-   "listed": "BTS - 4TH FULL ALBUM MAP OF THE SOUL 7",
+   "listed": "[Random]BTS - MAP OF THE SOUL : 7",
    "facts": [["Format", "CD"], ["In the box", "Photo book, lyric book, CD, mini book, photo card, postcard, sticker, colouring paper"], ["Released", "21 February 2020"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"]],
-   "parcel": "1 kg",
-   "notes": ["The page lets you pick a version. The price here is for a random one. On 25 December 2026 versions 1 and 4 were sold out.", "MAP OF THE SOUL : 7 ~ THE JOURNEY ~ is another album, for Japan. Weverse Shop gives Japan as the country for that one."],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "MAP OF THE SOUL : 7 ~ THE JOURNEY ~ is another album, for Japan. Weverse Shop gives Japan as the country for that one."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/724",
    "says": "Korea"
   },
   "aespa-lemonade": {
    "kind": "K-pop album",
    "what": "The ACID version of the group's second album.",
-   "listed": "AESPA - LEMONADE 2ND ALBUM ACID VER RANDOM",
    "facts": [["Format", "CD"], ["In the box", "Photobook, CD, sticker, postcard, folded poster, photocard"], ["Released", "29 May 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
-   "parcel": "650 g",
    "notes": ["The ACID version has four covers. “Random” means that the shop picks one. You cannot choose it."],
    "proof": "https://en.smtownandstore.com/product/detail.html?product_no=28565",
    "says": "South Korea"
   },
-  "nct-dream-dreamscape": {
+  "nct-wish-ode-to-love": {
    "kind": "K-pop album",
-   "what": "The photobook version of a mini album from 2024.",
-   "listed": "NCT DREAM - DREAM SCAPE 5TH MINI ALBUM PHOTOBOOK VER. RANDOM",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, stickers, postcard set, ornament card, folded poster, photocard"], ["Released", "25 March 2024"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
-   "parcel": "800 g",
-   "notes": ["There are two covers, icantfeelanything and Smoothie. The shop picks one."],
-   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=22595",
+   "what": "The group's first full album, in an ordinary CD case.",
+   "listed": "NCT WISH - 1st Album [Ode to Love] (Jewel Case ver.)",
+   "facts": [["Format", "CD"], ["In the box", "CD, booklet (16 pages), 2 stickers, photo card"], ["Released", "20 April 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "notes": ["This is one of the smaller versions. There is also a version with a chip instead of a CD, called SMini."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260842451",
    "says": "South Korea"
   },
-  "nct-wish-i-spy": {
+  "nmixx-strange-muse": {
    "kind": "K-pop album",
-   "what": "The deluxe version of the group's fourth mini album, with a book of 184 pages.",
-   "listed": "NCT WISH - I SPY 4TH MINI ALBUM DELUXE BOOK VER",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, folded poster, sticker, photocard"], ["Released", "12 October 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
-   "parcel": "600 g",
-   "notes": ["This version has one cover, so you know which book you will get. The poster and the photocard are random."],
-   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=29341",
+   "what": "The group's sixth mini album.",
+   "facts": [["Released", "19 October 2026"], ["Label", "JYP Entertainment"], ["Manufacturer", "Dreamus"]],
+   "notes": ["There are two versions, Strange and Muse. The shop's title does not say which one you get. If it matters to you, ask the shop first."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044261",
    "says": "South Korea"
   },
-  "nct-127-blingy": {
+  "monsta-x-the-phase": {
    "kind": "K-pop album",
-   "what": "The photobook version of the group's seventh album.",
-   "listed": "NCT 127 - BLINGY 7TH ALBUM PHOTOBOOK VER RANDOM",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, stickers, folded poster, postcard, identity card, 2 photocards"], ["Released", "24 August 2026"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
-   "parcel": "1 kg",
-   "notes": ["There are two covers. The shop picks one.", "SMTOWN &STORE's page is about the set with both covers."],
-   "proof": "https://en.smtownandstore.com/product/detail.html?product_no=29120",
+   "what": "The REFINED version of a mini album from September 2026.",
+   "facts": [["Format", "CD with a photobook"], ["Released", "4 September 2026"], ["Label", "Starship Entertainment"], ["Manufacturer", "Kakao Entertainment"]],
+   "notes": ["There are other versions: OFFSET, HYPER and PHASE. Look for REFINED in the name."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260943435",
+   "says": "South Korea"
+  },
+  "plave-hyperdrive": {
+   "kind": "K-pop album",
+   "what": "A small version of the group's fifth mini album.",
+   "listed": "[Random] PLAVE - 5th Mini Album [HYPERDRIVE] (Racer Ver.)",
+   "facts": [["Format", "Mini CD"], ["In the box", "Mini CD, stickers, lyrics paper, photo card"], ["Released", "13 October 2026"], ["Label", "VLAST"], ["Manufacturer", "YG PLUS"]],
+   "notes": ["There are five covers, one for each member. “Random” means that the shop picks one.", "The CD is a small one. A player with a slot may not take it."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260943844",
+   "says": "South Korea"
+  },
+  "bts-arirang-vinyl": {
+   "kind": "K-pop album",
+   "what": "ARIRANG, the group's fifth album, on a vinyl record.",
+   "listed": "BTS - ARIRANG (Deluxe Vinyl)",
+   "facts": [["Format", "Vinyl record"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "notes": ["This is a pre-order. On 26 December 2026 the shop said that it sends the record from 20 January 2027.", "You need a record player for it. The list also has the album on CD, as the Living Legend version."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA260136937",
    "says": "South Korea"
   },
   "bts-proof-compact": {
    "kind": "K-pop album",
    "what": "The small edition of the anthology album from 2022, with three CDs.",
-   "listed": "BTS - ALBUM PROOF",
    "facts": [["Format", "3 CDs"], ["In the box", "Booklet (80 pages), 3 CDs on a plate, photo card, postcard, folded mini poster, discography guide"], ["Released", "10 June 2022"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1.5 kg",
-   "notes": ["The page sells two editions. Pick the Compact Edition. The Standard Edition is a bigger box with four books, and it costs more."],
+   "notes": ["This is the small edition. The Standard Edition is another item: a bigger box with four books."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/8598",
-   "says": "Korea"
-  },
-  "bts-butter": {
-   "kind": "K-pop album",
-   "what": "The single album from 2021 with Butter and Permission to Dance.",
-   "listed": "BTS - SINGLE ALBUM [BUTTER]",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, 2 lyric cards, instant photo card, photo stand, message card, sticker, photo card"], ["Released", "9 July 2021"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1 kg",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are two versions, Cream and Peaches. The photobook has 108 pages in Cream and 104 in Peaches."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/4465",
-   "says": "Korea"
-  },
-  "bts-love-yourself-her": {
-   "kind": "K-pop album",
-   "what": "The group's fifth mini album, from 2017. It comes in four versions: L, O, V and E.",
-   "listed": "BTS - LOVE YOURSELF ‘HER’ 5TH MINI ALBUM STANDARD VER",
-   "facts": [["Format", "CD"], ["In the box", "Book (100 pages), CD, mini book (20 pages), stickers, photo card, special photo card"], ["Released", "18 September 2017"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
-   "parcel": "650 g",
-   "notes": ["You pick the version on the page. The shop has another page for a random one. On 25 December 2026 both cost the same."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/5",
    "says": "Korea"
   },
   "enhypen-border-day-one": {
    "kind": "K-pop album",
    "what": "The group's first mini album, from 2020.",
-   "listed": "ENHYPEN [BORDER : DAY ONE]",
    "facts": [["Format", "CD"], ["In the box", "Photobook (136 pages), CD, 6 clear covers, bookmark, 2 photo cards, 8 postcards"], ["Released", "30 November 2020"], ["Label", "BELIFT LAB"]],
-   "parcel": "1 kg",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are two versions, DUSK and DAWN. If you order two random ones, the shop says that you can get the same one twice."],
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are two versions, DUSK and DAWN. If you order two random ones, you can get the same one twice."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/3456",
    "says": "Korea"
   },
   "enhypen-border-carnival": {
    "kind": "K-pop album",
    "what": "The group's second mini album, from 2021.",
-   "listed": "ENHYPEN - 2ND MINI ALBUM BORDER CARNIVAL",
    "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric book, 2 photo cards, lenticular card, sticker, ticket, folded poster"], ["Released", "26 April 2021"], ["Label", "BELIFT LAB"]],
-   "parcel": "1 kg",
    "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: UP, HYPE and DOWN. The photobook has 100 to 112 pages."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/3570",
    "says": "Korea"
   },
-  "enhypen-dimension-dilemma": {
-   "kind": "K-pop album",
-   "what": "The group's first full album, from 2021.",
-   "listed": "ENHYPEN - 1ST FULL ALBUM DIMENSION DILEMMA",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric book, photo card, hologram photo card, folded mini poster, sticker"], ["Released", "12 October 2021"], ["Label", "BELIFT LAB"], ["Manufacturer", "Genie Music"]],
-   "parcel": "1 kg",
-   "notes": ["On 25 December 2026 the shop had ODYSSEUS and CHARYBDIS. SCYLLA and the random one were sold out.", "The photobook has 120 pages in ODYSSEUS and 112 in CHARYBDIS."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/5882",
-   "says": "KOREA"
-  },
   "blackpink-born-pink": {
    "kind": "K-pop album",
    "what": "The box version of the group's second full album, from 2022.",
-   "listed": "BLACKPINK - 2ND FULL ALBUM BORN PINK BOX SET VER.",
    "facts": [["Format", "CD"], ["In the box", "CD, photobook (80 pages), envelope, lyrics paper, large photo card, postcard, 2 instant films, selfie photo card"], ["Released", "16 September 2022"], ["Label", "YG ENTERTAINMENT"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1 kg",
-   "notes": ["The page has three versions. On 25 December 2026 only GRAY was in stock.", "The Weverse Shop page that we read is about the PINK version of the same box."],
+   "notes": ["There are three versions of the box. This one is GRAY.", "The Weverse Shop page that we read is about the PINK version of the same box."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/32/sales/9976",
    "says": "Korea"
   },
-  "blackpink-deadline": {
-   "kind": "K-pop album",
-   "what": "The BLACK version of the group's third mini album.",
-   "listed": "BLACKPINK - DEADLINE 3RD MINI ALBUM STANDARD BLACK VER",
-   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, selfie photo cards, photo stickers, graphic sticker, folded poster"], ["Released", "27 February 2026"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "700 g",
-   "notes": ["DEADLINE comes in other versions too. Look for STANDARD BLACK in the name."],
-   "proof": "https://shop.weverse.io/en/shop/KRW/artists/32/sales/54934",
-   "says": "KOREA"
-  },
   "seventeen-fml": {
    "kind": "K-pop album",
-   "what": "The group's tenth mini album, from 2023. FML stands for Fight for My Life.",
-   "listed": "SEVENTEEN - FML 10TH MINI ALBUM",
-   "facts": [["Format", "CD"], ["In the box", "Photobook (88 pages), lyric book, CD, sticker, 2 photo cards, bookmark"], ["Released", "24 April 2023"], ["Label", "PLEDIS Entertainment"]],
-   "parcel": "500 g",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: A, B and C."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/15044",
-   "says": "KOREA"
+   "what": "The small CARAT version of the group's tenth mini album, from 2023. FML stands for Fight for My Life.",
+   "listed": "SEVENTEEN - 10TH MINI ALBUM [FML] (CARAT VER.)",
+   "facts": [["Released", "24 April 2023"], ["Label", "PLEDIS Entertainment"], ["Manufacturer", "YG PLUS"]],
+   "notes": ["Reviews at the shop say that each copy is about one member, and that you cannot choose which one."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA230418470",
+   "says": "South Korea"
   },
   "txt-dream-chapter-star": {
    "kind": "K-pop album",
    "what": "The first album by TOMORROW X TOGETHER, from 2019.",
-   "listed": "TXT - The Dream Chapter: STAR",
    "facts": [["Format", "CD"], ["In the box", "Photobook (80 pages), CD, 2 photo cards, transparent photo card, stickers"], ["Released", "4 March 2019"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
-   "parcel": "1 kg",
    "notes": ["This album has one version, so there is nothing to pick. The two photo cards are random."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/31",
    "says": "Korea"
   },
-  "txt-chaos-chapter-freeze": {
-   "kind": "K-pop album",
-   "what": "The group's second full album, from 2021.",
-   "listed": "TXT - ALBUM [THE CHAOS CHAPTER : FREEZE]",
-   "facts": [["Format", "CD"], ["In the box", "Photobook (88 pages), CD, 2 stickers, lyric book, behind book (32 pages), 2 photo cards, postcard"], ["Released", "31 May 2021"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1.4 kg",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: WORLD, YOU and BOY."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/4021",
-   "says": "Korea"
-  },
-  "txt-minisode1-blue-hour": {
-   "kind": "K-pop album",
-   "what": "The group's third mini album, from 2020.",
-   "listed": "TXT 3RD MINI ALBUM - MINISODE1 : Blue Hour",
-   "facts": [["Format", "CD"], ["In the box", "Photobook (128 pages), CD, 2 stickers, lyric paper, behind book (43 pages), photo card, postcard"], ["Released", "26 October 2020"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
-   "parcel": "1 kg",
-   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: R, AR and VR. On 25 December 2026 only the random one was in stock."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/3397",
-   "says": "Korea"
-  },
-  "plave-caligo-pt2": {
-   "kind": "K-pop album",
-   "what": "The photobook version of the fourth mini album by PLAVE, a virtual group.",
-   "listed": "PLAVE - CALIGO PT.2 4TH MINI ALBUM PHOTOBOOK VER",
-   "facts": [["Format", "Mini CD, 8 cm"], ["In the box", "Photobook (88 pages), mini CD, lyrics sticker book, folded poster, bookmark, photo strip, 2 photo cards, Starshard card, postcard, card sticker"], ["Released", "14 April 2026"], ["Label", "VLAST"], ["Manufacturer", "YG PLUS"]],
-   "parcel": "1 kg",
-   "notes": ["The CD is a small one, 8 cm across. A player with a slot may not take it.", "Caligo Pt.2 comes in other versions too. Look for PHOTOBOOK VER in the name."],
-   "proof": "https://shop.weverse.io/en/shop/USD/artists/167/sales/55955",
-   "says": "KOREA"
-  },
   "red-velvet-cosmic": {
    "kind": "K-pop album",
    "what": "A very small version of a mini album from 2024. You play the songs on your phone.",
-   "listed": "RED VELVET - COSMIC ALBUM SMINI RANDOM",
    "facts": [["Format", "NFC chip, no CD"], ["Released", "24 June 2024"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
-   "parcel": "500 g",
-   "notes": ["There is no ordinary CD inside. Your phone reads a chip (NFC) and opens the songs.", "“Random” means that the shop picks the version. You cannot choose it.", "The Weverse Shop page that we read is about a set of the same version."],
+   "notes": ["There is no ordinary CD inside. Your phone reads a chip (NFC) and opens the songs.", "There are several covers. The shop's title does not say which one you get.", "The Weverse Shop page that we read is about a set of the same version."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/129/sales/26204",
    "says": "KOREA"
   },
@@ -506,57 +405,129 @@
    "proof": "https://shop.weverse.io/en/shop/USD/artists/167/sales/76089",
    "says": "KOREA"
   },
+  "fansignal-exo": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal EXO Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["Its ingredients include coconut oil and corn starch.", "US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044836",
+   "says": "South Korea"
+  },
+  "fansignal-super-junior": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal SUPER JUNIOR Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044845",
+   "says": "South Korea"
+  },
+  "fansignal-nct-127": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal NCT 127 Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044838",
+   "says": "South Korea"
+  },
+  "fansignal-nct-dream": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal NCT DREAM Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044839",
+   "says": "South Korea"
+  },
+  "fansignal-wayv": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal WayV Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044842",
+   "says": "South Korea"
+  },
+  "fansignal-nct-wish": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal NCT WISH Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044841",
+   "says": "South Korea"
+  },
+  "fansignal-hearts2hearts": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal Hearts2Hearts Lip Balm",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["Its ingredients include soybean and pea.", "US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044843",
+   "says": "South Korea"
+  },
+  "fansignal-tvxq": {
+   "kind": "K-pop lip balm",
+   "what": "A lip balm in a case that looks like the group's official light stick.",
+   "listed": "FanSignal Lip Balm (9 Options)",
+   "facts": [["Size", "2.6 g"], ["Scent", "No fragrance in the list of ingredients"], ["Keeps for", "36 months from the day it was made, 18 months after opening"], ["Brand", "FanSignal, by SM Entertainment and Amorepacific"], ["Manufacturer", "COSVISION"]],
+   "notes": ["The page has nine lip balms to choose from. Pick the one for TVXQ!.", "US$13.64 was a sale price. The shop gave US$19.49 as the regular one.", "Turn it up only a little at a time. The shop says that too much may not go back in."],
+   "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044846",
+   "says": "South Korea"
+  },
   "haruharu-barrier-essence": {
    "kind": "Skincare",
    "what": "A creamy, unscented essence.",
-   "listed": "Probiotics Barrier Essence / Unscented",
-   "facts": [["Size", "120 ml"], ["Other sizes", "30 ml, US$10.00"], ["Scent", "Unscented"], ["How to use it", "Shake it well first"]],
-   "notes": ["The shop's page says that you can order only one at a time."]
+   "listed": "Haruharu wonder Black Rice Probiotics Barrier Essence 120ml",
+   "facts": [["Size", "120 ml"], ["Scent", "Unscented"], ["How to use it", "Shake it well first"]],
+   "notes": ["US$25.48 was a sale price. The shop gave US$28.00 as the regular one.", "Its list of ingredients has a wheat protein in it. That matters if you are allergic to wheat."]
   },
   "haruharu-cleansing-oil": {
    "kind": "Skincare",
    "what": "An unscented oil that washes off make-up.",
-   "listed": "Moisture Cleansing Oil / Unscented",
-   "facts": [["Size", "150 ml"], ["Other sizes", "30 ml, US$8.00"], ["Scent", "Unscented"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["It used to have \u201cDeep\u201d in its name. The shop says that the ingredients are the same.", "The shop allows one 30 ml bottle per order."],
+   "listed": "Haruharu wonder Black Rice Moisture Cleansing Oil 150ml",
+   "facts": [["Size", "150 ml"], ["Scent", "Unscented"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["US$21.25 was a sale price. The shop gave US$25.00 as the regular one.", "It used to have “Deep” in its name. The brand says that the ingredients are the same."],
    "proof": "https://www.musinsa.com/products/1729613",
-   "says": "\ud55c\uad6d (Korea)"
+   "says": "한국 (Korea)"
   },
   "haruharu-facial-oil": {
    "kind": "Skincare",
    "what": "A light oil for the last step of a routine.",
-   "listed": "Facial Oil",
-   "facts": [["Size", "30 ml"], ["Other sizes", "10 ml, US$11.00"], ["Scent", "Contains lavender oil"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["Unlike the other haruharu wonder items here, it is not sold as unscented. Its label lists lavender oil, linalool and limonene."],
+   "listed": "Haruharu wonder Black Rice Facial Oil 30ml",
+   "facts": [["Size", "30 ml"], ["Scent", "Contains lavender oil"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["US$22.95 was a sale price. The shop gave US$27.00 as the regular one.", "The brand does not sell it as unscented. Its label lists lavender oil, linalool and limonene."],
    "proof": "https://www.musinsa.com/products/1581416",
-   "says": "\ud55c\uad6d (Korea)"
+   "says": "한국 (Korea)"
   },
   "haruharu-bakuchiol-eye-cream": {
    "kind": "Skincare",
    "what": "An unscented eye cream with bakuchiol.",
-   "listed": "Bakuchiol Eye Cream / Unscented",
-   "facts": [["Size", "20 ml, the only size"], ["Scent", "Unscented"]],
-   "notes": [],
+   "listed": "Haruharu wonder Black Rice Bakuchiol Eye Cream 20ml",
+   "facts": [["Size", "20 ml"], ["Scent", "Unscented"]],
+   "notes": ["US$18.70 was a sale price. The shop gave US$22.00 as the regular one."],
    "proof": "https://www.musinsa.com/products/4640828",
-   "says": "\ub300\ud55c\ubbfc\uad6d (Republic of Korea)"
+   "says": "대한민국 (Republic of Korea)"
   },
   "haruharu-hyaluronic-toner": {
    "kind": "Skincare",
-   "what": "A toner that the shop sells as free of alcohol and fragrance.",
-   "listed": "Black Rice Hyaluronic Toner / Free of Alcohol & Fragrance",
-   "facts": [["Size", "150 ml"], ["Other sizes", "30 ml, US$6.00 and 300 ml, US$32.00"], ["Scent", "Fragrance free"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["The brand has another version of this toner that is not sold as fragrance free. Look for \u201cFree of Alcohol & Fragrance\u201d in the name.", "The shop allows one 30 ml bottle per order."],
+   "what": "A toner that the brand sells as free of alcohol and fragrance.",
+   "listed": "Haruharu wonder Black Rice Hyaluronic Toner Free of Alcohol Fragrance 150ml",
+   "facts": [["Size", "150 ml"], ["Scent", "Fragrance free"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["US$15.30 was a sale price. The shop gave US$18.00 as the regular one.", "The brand has another version of this toner that is not sold as fragrance free. Look for “Free of Alcohol Fragrance” in the name."],
    "proof": "https://www.musinsa.com/products/2015225",
-   "says": "\ud55c\uad6d (Korea)"
+   "says": "한국 (Korea)"
   },
   "haruharu-soft-cleansing-gel": {
    "kind": "Skincare",
    "what": "An unscented gel face wash.",
-   "listed": "Moisture 5.5 Soft Cleansing Gel / Unscented",
-   "facts": [["Size", "100 ml"], ["Other sizes", "20 ml, US$5.00"], ["Scent", "Unscented"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": [],
+   "listed": "Haruharu wonder Black Rice Moisture 5.5 Soft Cleansing Gel 100ml",
+   "facts": [["Size", "100 ml"], ["Scent", "Unscented"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["US$14.45 was a sale price. The shop gave US$17.00 as the regular one."],
    "proof": "https://www.musinsa.com/products/1729608",
-   "says": "\ud55c\uad6d (Korea)"
+   "says": "한국 (Korea)"
   },
   "torriden-dive-in-serum-set": {
    "kind": "Skincare set",
@@ -602,21 +573,12 @@
    "facts": [["Size", "20 g"], ["Brand", "LANEIGE"]],
    "notes": ["The shop lists 11 shades, alone or as a set, and some choices cost more than the price here."]
   },
-  "haruharu-hyaluronic-cream": {
-   "kind": "Skincare",
-   "what": "A face cream to use after a toner. It contains lavender oil.",
-   "listed": "10 Hyaluronic Cream",
-   "facts": [["Size", "50 ml"], ["Other sizes", "90 ml, US$30.00"], ["Scent", "Contains lavender oil"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["Its label lists lavender oil, linalool and limonene. The shop also sells an unscented version, for US$22.00. Look for “Unscented” in the name."],
-   "proof": "https://www.musinsa.com/products/1581212",
-   "says": "한국 (Korea)"
-  },
   "haruharu-hand-nail-cream": {
    "kind": "Hand care",
    "what": "A scented hand cream with bamboo extract and coconut oil.",
-   "listed": "Nourishing Calming Hand & Nail Cream",
-   "facts": [["Size", "50 ml, the only size"], ["Scent", "Contains fragrance"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["Its label lists fragrance, citronellol, geraniol, limonene, linalool and citral."],
+   "listed": "Haruharu wonder Black Bamboo Nourishing Calming Hand & Nail Cream 50mL",
+   "facts": [["Size", "50 ml"], ["Scent", "Contains fragrance"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
+   "notes": ["US$12.75 was a sale price. The shop gave US$15.00 as the regular one.", "Its label lists fragrance, citronellol, geraniol, limonene, linalool and citral."],
    "proof": "https://www.musinsa.com/products/3087711",
    "says": "한국 (Korea)"
   },
@@ -997,38 +959,10 @@
    "notes": ["This is a reduced price. The shop crossed out CA$70 and A$60. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
    "proof": "https://www.wconcept.com/product/alvinchlo-vislon-half-zip-plain-overfit-hoodie-avh623-/720438688.html",
    "says": "Country of Origin: Republic of Korea"
-  },
-  "hurom-h-aa-juicer": {
-   "kind": "Slow juicer",
-   "what": "A juicer that turns slowly and presses the juice out of fruit and vegetables.",
-   "listed": "Hurom H-AA Slow Juicer",
-   "facts": [["Colours", "Matte black, white, rose gold"], ["Size", "22 x 18 x 41 cm, 8.3 kg"], ["Holds", "500 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor 10 years, other parts 2 years"], ["Brand", "Hurom"]],
-   "notes": ["The country is from Williams Sonoma, a US shop that sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
-   "proof": "https://www.williams-sonoma.com/products/hurom-h-aa-slow-juicer/",
-   "says": "Made in South Korea"
-  },
-  "hurom-h310-juicer": {
-   "kind": "Slow juicer",
-   "what": "A small slow juicer without a separate strainer. Hurom says that this makes it easier to clean.",
-   "listed": "H310 Easy Clean Slow Juicer",
-   "facts": [["Colours", "White, lavender, oat, charcoal, kale"], ["Size", "16 x 17 x 40 cm, 3.6 kg"], ["Holds", "220 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor 10 years, other parts 2 years"], ["Brand", "Hurom"]],
-   "notes": ["The country is from Hurom's shop in Korea, which sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "Take big stones, such as peach stones, out of the fruit first.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
-   "proof": "https://www.hurom.co.kr/goods/goods_view.php?goodsNo=1000000497",
-   "says": "제조국 대한민국"
-  },
-  "hurom-h400-juicer": {
-   "kind": "Slow juicer",
-   "what": "The biggest of the three juicers on our list. It holds 550 ml.",
-   "listed": "H400 Easy Clean Slow Juicer",
-   "facts": [["Colours", "Matte black"], ["Size", "17 x 26 x 47 cm, 6.7 kg"], ["Holds", "550 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor and parts 15 years"], ["Brand", "Hurom"]],
-   "notes": ["The country is from Hurom's shop in Korea, which sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "Take big stones, such as peach stones, out of the fruit first.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
-   "proof": "https://www.hurom.co.kr/goods/goods_view.php?goodsNo=1000000573",
-   "says": "제조국 대한민국"
   }
  },
  "together": {
   "seen": "2026-12-25",
-  "albums": {"items": ["boynextdoor-home", "enhypen-sin-parallel-world"], "canada": 35.21, "australia": 31.42},
   "stick": {"items": ["bts-light-stick-4", "bts-light-stick-4-cradle"], "canada": 42.80, "australia": 36.99}
  }
 }
