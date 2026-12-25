@@ -27,14 +27,18 @@ from door import AUSTRALIA, CANADA, COUNTRIES, door, usd  # noqa: E402
 BASE = "https://all-k-in-one.pages.dev"  # 올린 뒤의 주소. 정해지면 고친다.
 MAIL = "anipage6212@gmail.com"
 MAKER = "nk_kim"
+ABF = "https://www.abf.gov.au/buying-online/buying-online"
 APP_PRIVACY = "https://github.com/knk6212-win/all-k-in-one-data/blob/main/PRIVACY.md"
 UPDATED = "2026-12-25"  # 개인정보 안내와 이용 안내를 고친 날
 
 SECTIONS = {
     "albums": ("Albums", "disc", "K-pop albums"),
-    "sticks": ("Light sticks", "stick", "Light sticks, cradles and keyrings"),
+    "sticks": ("Light sticks", "stick", "Light sticks and parts"),
+    "goods": ("K-pop goods", "calendar", "K-pop goods"),
     "beauty": ("Skincare and hair", "bride", "Skincare and hair care"),
+    "gifts": ("Korean gifts", "fan", "Korean gifts"),
 }
+SKIES = {"albums": "check", "sticks": "ask", "goods": "picks", "beauty": "home", "gifts": "check"}  # 상품 페이지의 하늘색
 E = html.escape
 
 
@@ -230,7 +234,7 @@ class Site:
         return f"{maker} {name}" + (f", {ver}" if ver else "")
 
     def plate(self, item, cls=""):
-        """그림과 그 뒤의 바탕: 조각보, 창살, 소반"""
+        """그림과 그 뒤의 바탕: 조각보, 창살, 구름, 소반, 칠보무늬"""
         s = item["section"]
         low = " low" if item.get("low") else ""
         table = self.img("soban", 170, 150, "table") if s == "beauty" else ""
@@ -283,8 +287,14 @@ class Site:
 </section>"""
 
     def seller(self, item):
-        """파는 곳이 왜 공식인지, 그 근거와 읽은 날. 브랜드가 자기 판매처로 적은 가게면 그 브랜드의 목록을 근거로 든다."""
+        """파는 곳이 어떤 곳인지, 그 근거와 읽은 날. 브랜드가 자기 판매처로 적은 가게면 그 브랜드의 목록을 근거로 든다.
+
+        한국 선물은 소속사도, 판매처를 적어 둔 브랜드도 없다. 공식이라고 하지 않고 어떤 가게인지만 적는다.
+        """
         shop = self.facts["shops"][item["shop"]]
+        if item["section"] == "gifts":
+            g = shop["gifts"]
+            return g["text"], self.ext(g["page"], E(g["name"])), self.facts["seen"]
         if item["maker"] in shop.get("named", []):
             b = next(b for b in self.sellers["brands"] if b["name"] == item["maker"])
             return f'{shop["text"]} {b["name"]} names it as a seller on its own website.', self.ext(b["page"], f'The list of {E(b["name"])}'), b["checked"]
@@ -303,8 +313,10 @@ class Site:
         checked = item.get("checked", self.data["checked"])
         korean_page = f.get("proof", "").startswith("https://www.musinsa.com")
         proof = (self.ext(f["proof"], E(item["checkedAt"]), lang="ko" if korean_page else "") if f.get("proof") else E(item["checkedAt"]))
-        says = f' The page says <q>{E(f["says"])}</q>.' if f.get("says") else ""
-        if korean_page:
+        korean = bool(re.search("[가-힣]", f.get("says", "")))
+        who = "A picture on the page" if f.get("picture") else "The page"
+        says = f' {who} says <q{" lang=ko" if korean else ""}>{E(f["says"])}</q>.' if f.get("says") else ""
+        if korean_page or korean:
             says += f' It is in Korean. {self.a("/guides/made-in-korea/", "How to read it")}.'
         saw = usd(item["price"])
         facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in f["facts"])
@@ -326,6 +338,11 @@ class Site:
             notes.append(f'Not sure which version to pick? {self.a("/guides/kpop-album-versions/", "What is in the box")}.')
         elif f["kind"] == "Official light stick":
             notes.append(f'{self.a("/guides/light-stick-checklist/", "Five things to look at")} before you buy a light stick.')
+        if f.get("natural"):  # 대나무, 자개처럼 식물이나 동물에서 온 것
+            notes.append(f'{E(f["natural"])} In Australia, the Department of Agriculture may have to inspect goods before you get them. '
+                         f'{self.ext(ABF, "What the Australian Border Force says")}')
+        more = SECTIONS[item["section"]][0]
+        more = more if more.startswith("K") else more.lower()  # K-pop goods와 Korean gifts는 대문자로 시작한다
         others = [i for i in self.data["items"] if i["section"] == item["section"] and i["id"] != item["id"]]
         k = [i["id"] for i in self.data["items"] if i["section"] == item["section"]].index(item["id"])
         others = (others[k:] + others[:k])[:4]
@@ -371,14 +388,14 @@ class Site:
 <h2>Delivery from {E(item["shop"])}</h2>
 <p class="measure">{E(shop["delivery"])}</p>
 <p>{self.a("/guides/problem-with-an-order/", "If the parcel is late, damaged or wrong", "more")}</p>
-<h2>More {E(SECTIONS[item["section"]][0].lower())}</h2>
+<h2>More {E(more)}</h2>
 <ul class="grid four">{"".join(self.card(i) for i in others)}</ul>
 <p class="measure small">Is something on this page wrong? Write to {self.mail()} and we will look into it.</p>
 </div>"""
         d = doors
         self.write(f"/items/{item['id']}/", name,
                    f"{name}, made in {made}. {usd(item['price'])} at {item['shop']}, or {d[0].total} {d[0].country.to} and {d[1].total} {d[1].country.to} with delivery and tax.",
-                   body, sky={"albums": "check", "sticks": "ask", "beauty": "home"}[item["section"]], kind="thing")
+                   body, sky=SKIES[item["section"]], kind="thing")
 
     # ───────────── 판매처
 

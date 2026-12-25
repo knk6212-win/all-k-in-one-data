@@ -18,15 +18,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIST = ROOT / "v1" / "products.json"
 GOODS = ROOT / "v1" / "goods"
 
-# 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처의 상품만 보여 주고 나머지는 건너뛴다.
-# Jolse는 그다음 앱 판부터 보인다. 홈페이지에는 모두 나온다.
+# 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처와 분류의 상품만 보여 주고 나머지는 건너뛴다.
+# Jolse와 분류 goods, gifts는 앱 0.5.0부터 보인다. 홈페이지에는 모두 나온다.
 SHOPS = {
     "COKODIVE": "cokodive.com",
     "haruharu wonder": "haruharuwonder.com",
     "OLIVE YOUNG Global": "global.oliveyoung.com",
     "Jolse": "jolse.com",
 }
-SECTIONS = {"albums", "sticks", "beauty"}
+SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts"}
+KOREAN_ONLY = {"beauty": "화장품", "gifts": "한국 선물"}  # 한국산만 넣는 분류. K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적는다.
 
 # 첫 앱에 그림까지 들어 있는 상품. 그 뒤에 더한 상품은 added와 그림이 있어야 한다.
 FIRST = set("""
@@ -164,8 +165,8 @@ def main():
             bad.append(f"{where}: id는 영어 소문자, 숫자, 붙임표만 씁니다")
         if p["section"] not in SECTIONS:
             bad.append(f"{where}: 모르는 분류 {p['section']}")
-        if p["section"] == "beauty" and p["madeIn"] != "Korea":
-            bad.append(f"{where}: 화장품은 한국산만 넣습니다({p['madeIn']})")
+        if p["section"] in KOREAN_ONLY and p["madeIn"] != "Korea":
+            bad.append(f"{where}: {KOREAN_ONLY[p['section']]}은 한국산만 넣습니다({p['madeIn']})")
         if not (isinstance(p["price"], (int, float)) and p["price"] > 0 and round(p["price"], 2) == p["price"]):
             bad.append(f"{where}: 값이 이상합니다: {p['price']}")
         for name in ("maker", "name", "note", "shop", "checkedAt", "madeIn"):
@@ -187,7 +188,7 @@ def main():
                 bad.append(f"{where}: {p['shop']}의 상품에는 세 나라까지의 배송비(send)를 적습니다: {send}")
         if "soldOut" in p and p["soldOut"] is not True:
             bad.append(f"{where}: 품절이 아니면 soldOut을 지웁니다")
-        if re.search(r"\bsun\b|sunscreen|\bspf\b|\bpa\+", f"{p['name']} {p['note']}".lower()):
+        if p["section"] == "beauty" and re.search(r"\bsun\b|sunscreen|\bspf\b|\bpa\+", f"{p['name']} {p['note']}".lower()):
             bad.append(f"{where}: 선크림은 나라마다 의약품일 수 있어 넣지 않습니다")
         if p["id"] not in FIRST:
             if "added" not in p:

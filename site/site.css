@@ -14,7 +14,7 @@
   --indigo: #2F4E96; --field: #6C86BE; --made: #1F6B58;
   --hanji: #FFFAEF; --plaster: #FFF3DC;
   --jade: #DDF1EB; --lilac: #EBE4F6;
-  --ramie: #FFF3D6; --door: #4C6AA6; --celadon: #CFEAE2;
+  --ramie: #FFF3D6; --door: #4C6AA6; --celadon: #CFEAE2; --cloud: #DDD3EF; --peach: #FCDFC2;
   --goods: #2F4E96; --delivery: #9DBDE8; --tax: #F3C95A;
   --round: 22px;
 }
@@ -119,6 +119,8 @@ h3 .count { font-size: .8em; }
 .plate { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: var(--round); aspect-ratio: 1.12; }
 .plate.albums { background: var(--ramie) url("art/cloth.svg") center / cover; }
 .plate.sticks { background: var(--door) url("art/door.svg") center / cover; }
+.plate.goods { background: var(--cloud) url("art/cloud.svg") center / cover; }
+.plate.gifts { background: var(--peach) url("art/chilbo.svg") center / cover; }
 .plate.beauty { background: var(--celadon); }
 .plate .goods { position: relative; width: 62%; }
 .plate.sticks .goods { width: 60%; }
@@ -174,14 +176,19 @@ h3 .count { font-size: .8em; }
 .bar span { flex: none; }
 .bar span + span { border-left: 2px solid var(--hanji); }
 
-/* 세 갈래 */
-.shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; margin-top: 22px; }
-.shelf { margin: 0; }
+/* 다섯 갈래: 위에 셋, 아래에 넓은 둘 */
+.shelves { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; margin-top: 22px; }
+.shelf { margin: 0; grid-column: span 2; }
+.shelf.broad { grid-column: span 3; }
 main .shelf { margin: 0; }
 .plate.wide { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1.55; padding: 0 5% 6%; }
 .plate.wide .goods, .plate.wide.sticks .goods, .plate.wide.beauty .goods { position: relative; left: 0; bottom: 0; width: 32%; margin: 0; }
+.broad .plate.wide { aspect-ratio: 2.6; }
+.broad .plate.wide .goods { width: 20%; }
 .plate.wide.albums .goods { width: 36%; margin-inline: -3%; }
 .plate.wide.beauty { background: linear-gradient(transparent 80%, #B98A6C 80% 84%, #A5735A 84% 87%, transparent 87%), var(--celadon); padding-bottom: 10.4%; }
+.broad .plate.wide.beauty { padding-bottom: 6.1%; }
+.plate.wide.gifts { align-items: center; padding-bottom: 0; }
 .shelf h3 { margin-top: 16px; font-size: 1.35rem; }
 .shelf ul { margin-top: 8px; list-style: none; padding: 0; }
 .shelf p { margin-top: 10px; }
@@ -352,6 +359,11 @@ span[lang="ko"] { white-space: nowrap; }
   .nav { display: none; }
   .menu { display: block; }
   .shelves { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .shelf, .shelf.broad { grid-column: auto; }
+  .broad .plate.wide { aspect-ratio: 1.55; }
+  .broad .plate.wide .goods { width: 32%; }
+  .broad .plate.wide .goods:nth-child(n + 4) { display: none; }
+  .broad .plate.wide.beauty { padding-bottom: 10.4%; }
   .guides, .agencies { grid-template-columns: minmax(0, 1fr); }
   .app { flex-direction: column; align-items: stretch; gap: 26px; }
   .phones { flex: none; max-width: 440px; }

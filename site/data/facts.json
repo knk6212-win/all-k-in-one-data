@@ -8,7 +8,8 @@
    "text": "COKODIVE is a Korean shop for K-pop albums and goods. The artists' agencies do not run it. It is on Hanteo Chart's list of certified stores, which means that its album sales count towards that chart.",
    "proof": "https://www.hanteochart.com/en/family/search",
    "proofName": "Hanteo Chart's list",
-   "delivery": "Delivery goes by weight, so we put each item in the shop's cart and wrote down the cheapest offer. The shop does not collect your country's tax."
+   "gifts": {"text": "COKODIVE is a shop in Korea that sells K-pop goods and Korean gifts. We have not asked the makers of the gifts whether they supply it.", "page": "https://cokodive.com/collections/koreanfolk", "name": "Its page of Korean gifts"},
+   "delivery": "Delivery goes by weight. We put items of different weights in the shop's cart and wrote down the cheapest offer for each. The shop does not collect your country's tax."
   },
   "haruharu wonder": {
    "site": "haruharuwonder.com",
@@ -156,6 +157,146 @@
    "proof": "https://en.smtownandstore.com/product/detail.html?product_no=29120",
    "says": "South Korea"
   },
+  "bts-proof-compact": {
+   "kind": "K-pop album",
+   "what": "The small edition of the anthology album from 2022, with three CDs.",
+   "listed": "BTS - ALBUM PROOF",
+   "facts": [["Format", "3 CDs"], ["In the box", "Booklet (80 pages), 3 CDs on a plate, photo card, postcard, folded mini poster, discography guide"], ["Released", "10 June 2022"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1.5 kg",
+   "notes": ["The page sells two editions. Pick the Compact Edition. The Standard Edition is a bigger box with four books, and it costs more."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/8598",
+   "says": "Korea"
+  },
+  "bts-butter": {
+   "kind": "K-pop album",
+   "what": "The single album from 2021 with Butter and Permission to Dance.",
+   "listed": "BTS - SINGLE ALBUM [BUTTER]",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, 2 lyric cards, instant photo card, photo stand, message card, sticker, photo card"], ["Released", "9 July 2021"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1 kg",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are two versions, Cream and Peaches. The photobook has 108 pages in Cream and 104 in Peaches."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/4465",
+   "says": "Korea"
+  },
+  "bts-love-yourself-her": {
+   "kind": "K-pop album",
+   "what": "The group's fifth mini album, from 2017. It comes in four versions: L, O, V and E.",
+   "listed": "BTS - LOVE YOURSELF ‘HER’ 5TH MINI ALBUM STANDARD VER",
+   "facts": [["Format", "CD"], ["In the box", "Book (100 pages), CD, mini book (20 pages), stickers, photo card, special photo card"], ["Released", "18 September 2017"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
+   "parcel": "650 g",
+   "notes": ["You pick the version on the page. The shop has another page for a random one. On 25 December 2026 both cost the same."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/5",
+   "says": "Korea"
+  },
+  "enhypen-border-day-one": {
+   "kind": "K-pop album",
+   "what": "The group's first mini album, from 2020.",
+   "listed": "ENHYPEN [BORDER : DAY ONE]",
+   "facts": [["Format", "CD"], ["In the box", "Photobook (136 pages), CD, 6 clear covers, bookmark, 2 photo cards, 8 postcards"], ["Released", "30 November 2020"], ["Label", "BELIFT LAB"]],
+   "parcel": "1 kg",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are two versions, DUSK and DAWN. If you order two random ones, the shop says that you can get the same one twice."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/3456",
+   "says": "Korea"
+  },
+  "enhypen-border-carnival": {
+   "kind": "K-pop album",
+   "what": "The group's second mini album, from 2021.",
+   "listed": "ENHYPEN - 2ND MINI ALBUM BORDER CARNIVAL",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric book, 2 photo cards, lenticular card, sticker, ticket, folded poster"], ["Released", "26 April 2021"], ["Label", "BELIFT LAB"]],
+   "parcel": "1 kg",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: UP, HYPE and DOWN. The photobook has 100 to 112 pages."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/3570",
+   "says": "Korea"
+  },
+  "enhypen-dimension-dilemma": {
+   "kind": "K-pop album",
+   "what": "The group's first full album, from 2021.",
+   "listed": "ENHYPEN - 1ST FULL ALBUM DIMENSION DILEMMA",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, lyric book, photo card, hologram photo card, folded mini poster, sticker"], ["Released", "12 October 2021"], ["Label", "BELIFT LAB"], ["Manufacturer", "Genie Music"]],
+   "parcel": "1 kg",
+   "notes": ["On 25 December 2026 the shop had ODYSSEUS and CHARYBDIS. SCYLLA and the random one were sold out.", "The photobook has 120 pages in ODYSSEUS and 112 in CHARYBDIS."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/5882",
+   "says": "KOREA"
+  },
+  "blackpink-born-pink": {
+   "kind": "K-pop album",
+   "what": "The box version of the group's second full album, from 2022.",
+   "listed": "BLACKPINK - 2ND FULL ALBUM BORN PINK BOX SET VER.",
+   "facts": [["Format", "CD"], ["In the box", "CD, photobook (80 pages), envelope, lyrics paper, large photo card, postcard, 2 instant films, selfie photo card"], ["Released", "16 September 2022"], ["Label", "YG ENTERTAINMENT"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1 kg",
+   "notes": ["The page has three versions. On 25 December 2026 only GRAY was in stock.", "The Weverse Shop page that we read is about the PINK version of the same box."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/32/sales/9976",
+   "says": "Korea"
+  },
+  "blackpink-deadline": {
+   "kind": "K-pop album",
+   "what": "The BLACK version of the group's third mini album.",
+   "listed": "BLACKPINK - DEADLINE 3RD MINI ALBUM STANDARD BLACK VER",
+   "facts": [["Format", "CD"], ["In the box", "Photobook, CD, selfie photo cards, photo stickers, graphic sticker, folded poster"], ["Released", "27 February 2026"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "700 g",
+   "notes": ["DEADLINE comes in other versions too. Look for STANDARD BLACK in the name."],
+   "proof": "https://shop.weverse.io/en/shop/KRW/artists/32/sales/54934",
+   "says": "KOREA"
+  },
+  "seventeen-fml": {
+   "kind": "K-pop album",
+   "what": "The group's tenth mini album, from 2023. FML stands for Fight for My Life.",
+   "listed": "SEVENTEEN - FML 10TH MINI ALBUM",
+   "facts": [["Format", "CD"], ["In the box", "Photobook (88 pages), lyric book, CD, sticker, 2 photo cards, bookmark"], ["Released", "24 April 2023"], ["Label", "PLEDIS Entertainment"]],
+   "parcel": "500 g",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: A, B and C."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/7/sales/15044",
+   "says": "KOREA"
+  },
+  "txt-dream-chapter-star": {
+   "kind": "K-pop album",
+   "what": "The first album by TOMORROW X TOGETHER, from 2019.",
+   "listed": "TXT - The Dream Chapter: STAR",
+   "facts": [["Format", "CD"], ["In the box", "Photobook (80 pages), CD, 2 photo cards, transparent photo card, stickers"], ["Released", "4 March 2019"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
+   "parcel": "1 kg",
+   "notes": ["This album has one version, so there is nothing to pick. The two photo cards are random."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/31",
+   "says": "Korea"
+  },
+  "txt-chaos-chapter-freeze": {
+   "kind": "K-pop album",
+   "what": "The group's second full album, from 2021.",
+   "listed": "TXT - ALBUM [THE CHAOS CHAPTER : FREEZE]",
+   "facts": [["Format", "CD"], ["In the box", "Photobook (88 pages), CD, 2 stickers, lyric book, behind book (32 pages), 2 photo cards, postcard"], ["Released", "31 May 2021"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1.4 kg",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: WORLD, YOU and BOY."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/4021",
+   "says": "Korea"
+  },
+  "txt-minisode1-blue-hour": {
+   "kind": "K-pop album",
+   "what": "The group's third mini album, from 2020.",
+   "listed": "TXT 3RD MINI ALBUM - MINISODE1 : Blue Hour",
+   "facts": [["Format", "CD"], ["In the box", "Photobook (128 pages), CD, 2 stickers, lyric paper, behind book (43 pages), photo card, postcard"], ["Released", "26 October 2020"], ["Label", "Big Hit Entertainment, now BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
+   "parcel": "1 kg",
+   "notes": ["“Random” means that the shop picks the version. You cannot choose it.", "There are three versions: R, AR and VR. On 25 December 2026 only the random one was in stock."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/3397",
+   "says": "Korea"
+  },
+  "plave-caligo-pt2": {
+   "kind": "K-pop album",
+   "what": "The photobook version of the fourth mini album by PLAVE, a virtual group.",
+   "listed": "PLAVE - CALIGO PT.2 4TH MINI ALBUM PHOTOBOOK VER",
+   "facts": [["Format", "Mini CD, 8 cm"], ["In the box", "Photobook (88 pages), mini CD, lyrics sticker book, folded poster, bookmark, photo strip, 2 photo cards, Starshard card, postcard, card sticker"], ["Released", "14 April 2026"], ["Label", "VLAST"], ["Manufacturer", "YG PLUS"]],
+   "parcel": "1 kg",
+   "notes": ["The CD is a small one, 8 cm across. A player with a slot may not take it.", "Caligo Pt.2 comes in other versions too. Look for PHOTOBOOK VER in the name."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/167/sales/55955",
+   "says": "KOREA"
+  },
+  "red-velvet-cosmic": {
+   "kind": "K-pop album",
+   "what": "A very small version of a mini album from 2024. You play the songs on your phone.",
+   "listed": "RED VELVET - COSMIC ALBUM SMINI RANDOM",
+   "facts": [["Format", "NFC chip, no CD"], ["Released", "24 June 2024"], ["Label", "SM ENTERTAINMENT"], ["Manufacturer", "Kakao Entertainment"]],
+   "parcel": "500 g",
+   "notes": ["There is no ordinary CD inside. Your phone reads a chip (NFC) and opens the songs.", "“Random” means that the shop picks the version. You cannot choose it.", "The Weverse Shop page that we read is about a set of the same version."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/129/sales/26204",
+   "says": "KOREA"
+  },
   "bts-light-stick-4": {
    "kind": "Official light stick",
    "what": "The fourth version of the group's official light stick.",
@@ -284,6 +425,66 @@
    "parcel": "650 g",
    "notes": ["Weverse Shop gives China as the country of the batteries.", "Keep button batteries away from small children."],
    "proof": "https://shop.weverse.io/en/shop/USD/artists/120/sales/61986",
+   "says": "KOREA"
+  },
+  "bts-light-stick-4-part-bts": {
+   "kind": "Light stick part",
+   "what": "A small part that changes the look of the BTS Official Light Stick Ver.4. This is the BTS version.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4 PARTS BTS VER",
+   "facts": [["Size", "3.2 x 2.8 x 3.2 cm"], ["Material", "ABS, PC"], ["Works with", "BTS Official Light Stick Ver.4 only"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "550 g",
+   "notes": ["The light stick is not included.", "Turn it gently and in the right direction. The shop says that force can damage it.", "The shop says that you may not be able to cancel once you have ordered.", "Weverse Shop, the shop of the agency's group, asked US$7.15 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/54196",
+   "says": "KOREA"
+  },
+  "bts-light-stick-4-part-army": {
+   "kind": "Light stick part",
+   "what": "A small part that changes the look of the BTS Official Light Stick Ver.4. This is the version for ARMY, the fans of the group.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4 PARTS ARMY VER",
+   "facts": [["Size", "4.3 x 2.8 x 3.2 cm"], ["Material", "ABS, PC"], ["Works with", "BTS Official Light Stick Ver.4 only"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "600 g",
+   "notes": ["The light stick is not included.", "Turn it gently and in the right direction. The shop says that force can damage it.", "The shop says that you may not be able to cancel once you have ordered.", "Weverse Shop, the shop of the agency's group, asked US$7.15 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/54197",
+   "says": "KOREA"
+  },
+  "bts-light-stick-4-part-korean": {
+   "kind": "Light stick part",
+   "what": "A small part that changes the look of the BTS Official Light Stick Ver.4. This is the Korean version from the group's tour.",
+   "listed": "BTS - OFFICIAL LIGHT STICK VER.4 PARTS TOUR KOREAN VER",
+   "facts": [["Size", "4 x 3 x 3.2 cm"], ["Material", "ABS, PC"], ["Works with", "BTS Official Light Stick Ver.4 only"], ["Manufacturer", "Elcomtec Co., Ltd"]],
+   "parcel": "150 g",
+   "notes": ["The light stick is not included.", "Turn it gently and in the right direction. The shop says that force can damage it.", "The shop says that you may not be able to cancel once you have ordered.", "Weverse Shop, the shop of the agency's group, asked US$7.15 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/2/sales/61659",
+   "says": "KOREA"
+  },
+  "txt-seasons-greetings-2027": {
+   "kind": "Season’s greetings set",
+   "what": "The group's box for 2027. The theme is a TV channel, and the outer box looks like a TV set.",
+   "listed": "TXT - 2027 SEASON'S GREETINGS",
+   "facts": [["In the box", "Photobook, desk calendar, diary, acrylic stands, photocards, photos, posters, stickers, programme booklet"], ["Video", "By digital code. Your phone reads a chip (NFC)"], ["Released", "10 December 2026"], ["Label", "BIGHIT MUSIC"], ["Manufacturer", "Dreamus"]],
+   "parcel": "2.3 kg",
+   "notes": ["The video comes as a digital code, not as a DVD.", "The shop also sells a bigger set with a second calendar. This is the one without it.", "Weverse Shop, the shop of the agency's group, asked US$35.05 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/3/sales/76320",
+   "says": "KOREA"
+  },
+  "enhypen-seasons-greetings-2027": {
+   "kind": "Season’s greetings set",
+   "what": "The group's box for 2027. The theme is a hotel with no rooms left.",
+   "listed": "ENHYPEN - 2027 SEASON'S GREETINGS",
+   "facts": [["In the box", "Photobook (172 pages), desk calendar (14 months), schedule pad, 12 photo message cards, 6 ID photos, 6 posters, stickers, pen"], ["Video", "About 40 minutes, by digital code. Your phone reads a chip (NFC)"], ["Size", "26 x 20 x 5 cm"], ["Label", "BELIFT LAB"], ["Manufacturer", "Dreamus"]],
+   "parcel": "2.1 kg",
+   "notes": ["The video comes as a digital code, not as a DVD.", "Weverse Shop, the shop of the agency's group, asked US$54.00 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/10/sales/75627",
+   "says": "KOREA"
+  },
+  "plave-seasons-greetings-2027": {
+   "kind": "Season’s greetings set",
+   "what": "The box for 2027 by PLAVE, a virtual group. The theme is a sewing room, with a tape measure and button magnets.",
+   "listed": "PLAVE - 2027 SEASON'S GREETINGS",
+   "facts": [["In the box", "Desk calendar, diary, 5 A4 posters, folded poster, photocards, ID cards, sticker pack, tape measure, 5 button magnets, cushion keyring, stamp"], ["Video", "By digital code"], ["Age", "14 and up"], ["Released", "18 December 2026"], ["Label", "VLAST"], ["Manufacturer", "FOREST FACTORY Inc."]],
+   "parcel": "2 kg",
+   "notes": ["Keep the button magnets away from small children. Magnets are dangerous when swallowed.", "Weverse Shop, which sells the group's official goods too, asked US$32.19 for it on 25 December 2026, before delivery and tax. You see only after you log in whether it sends to your address."],
+   "proof": "https://shop.weverse.io/en/shop/USD/artists/167/sales/76089",
    "says": "KOREA"
   },
   "haruharu-barrier-essence": {
@@ -516,6 +717,163 @@
    "notes": ["US$16.80 was a sale price. The shop gave US$24.00 as the regular one.", "Keep it away from your eyes and mouth."],
    "proof": "https://jolse.com/product/axis-y-mugwort-pore-clarifying-wash-off-pack-100ml/41111/",
    "says": "Made in Korea"
+  },
+  "gaanche-irworobongdo-silk-fan": {
+   "kind": "Folding fan",
+   "what": "A folding fan with the Sun, Moon and Five Peaks, the painting that stood behind the king’s throne in the Joseon era.",
+   "listed": "ILWOLOBONGDO SILK FOLDING FAN",
+   "facts": [["Size", "21 x 37 cm when open"], ["Material", "Bamboo, cotton-silk"], ["In the box", "Fan, fan case, postcard, gift box"], ["Made", "By hand. The page says that the maker has made fans for more than 30 years"], ["Brand", "Design Gaanche"]],
+   "parcel": "250 g",
+   "notes": ["The shop's name for it says silk. The page gives the material as cotton-silk.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/ilwolobongdo-silk-folding-fan",
+   "says": "제조국 대한민국",
+   "picture": true,
+   "natural": "The ribs are bamboo."
+  },
+  "gaanche-flower-butterfly-fan": {
+   "kind": "Folding fan",
+   "what": "A folding fan with flowers and a butterfly, in the style of old Korean paintings of flowers and birds.",
+   "listed": "FLOWERS AND BUTTERFLY FOLDING FAN (IVORY)",
+   "facts": [["Size", "21 x 37 cm when open"], ["Material", "Bamboo, polyester"], ["In the box", "Fan, fan pouch, case"], ["Made", "By hand. The page says that the maker has made fans for more than 30 years"], ["Brand", "Design Gaanche"]],
+   "parcel": "150 g",
+   "notes": ["Ivory is only the name of the colour. The fan is made of bamboo and polyester.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/flowers-and-butterfly-folding-fan-ivory",
+   "says": "제조국 대한민국",
+   "picture": true,
+   "natural": "The ribs are bamboo."
+  },
+  "changdeokgung-phoenix-silk-scarf": {
+   "kind": "Silk scarf",
+   "what": "A square scarf with phoenixes. They come from the ceiling of Injeongjeon, the throne hall of Changdeokgung palace in Seoul.",
+   "listed": "CHANGDEOKGUNG PALACE INJEONGJEON HALL PHOENIX MOTIF SILK SCARF",
+   "facts": [["Size", "63 x 63 cm"], ["Material", "Silk"], ["In the box", "Scarf in a paper box, 31 x 25 cm"], ["Brand", "Not given on the page"]],
+   "parcel": "450 g",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/changdeokgung-palace-injeongjeon-hall-phoenix-motif-silk-scarf",
+   "says": "제조국 대한민국",
+   "picture": true
+  },
+  "gaanche-folk-painting-umbrella": {
+   "kind": "Umbrella",
+   "what": "A folding umbrella for rain and sun with a Korean court painting on it. It opens and closes at the push of a button.",
+   "listed": "KOREAN PAINTING SUN & RAIN UMBRELLA",
+   "facts": [["Patterns", "Sun, Moon and Five Peaks in blue, flowers in pink or sky blue"], ["Size", "69 cm across when open, 29.5 cm long when folded"], ["Material", "Polyester"], ["Brand", "Design Gaanche"]],
+   "parcel": "400 g",
+   "notes": ["The page says that the cloth has a UV coating, but gives no number. Do not count on it to protect your skin.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/korean-painting-sun-rain-umbrella",
+   "says": "Made in Korea",
+   "picture": true
+  },
+  "gat-wind-chime": {
+   "kind": "Wind chime",
+   "what": "A wind chime with a gat on top, the black hat that gentlemen wore in old Korea. The hat is made of Korean charcoal.",
+   "listed": "GAT WIND CHIME",
+   "facts": [["Size", "Big bell: 6 cm across, 19.5 cm long. Small bell: 6 cm across, 27.5 cm long"], ["Material", "Korean charcoal, copper, metal, nylon, Korean paper"], ["Made", "By hand, so the size can differ by about 1 cm"], ["Brand", "Not given on the page"]],
+   "parcel": "700 g",
+   "notes": ["Both kinds cost the same.", "The page says that it won a prize in Korea's contest for tourist souvenirs in 2025.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/gat-wind-chime",
+   "says": "Made in Korea",
+   "picture": true,
+   "natural": "It has charcoal and paper in it."
+  },
+  "silla-gold-crown-pin-badge": {
+   "kind": "Pin badge",
+   "what": "A pin in the shape of a gold crown from Silla, a kingdom that ended in 935.",
+   "listed": "GOLDEN CROWN PIN BADGE",
+   "facts": [["Size", "1.8 x 3.6 cm"], ["Weight", "3 g"], ["Material", "Brass, plated with 18K gold"], ["Brand", "Not given on the page"]],
+   "parcel": "150 g",
+   "notes": ["It is brass with a thin layer of gold on it, not solid gold.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/golden-crown-pin-badge",
+   "says": "제조국 KOREA",
+   "picture": true
+  },
+  "dancheong-keycap-keyring": {
+   "kind": "Keyring",
+   "what": "A keyring with four keyboard keys that click when you press them. The colours are those of dancheong, the painted woodwork of Korean palaces.",
+   "listed": "DANCHEONG KEYCAP CLICKER KEYRING (4 DESIGNS)",
+   "facts": [["Designs", "Lotus Dancheong, Phoenix & Clouds, Traditional Patterns, Lotus Bloom"], ["Size", "8.8 x 2.5 x 2.5 cm, strap 6.5 cm"], ["Material", "PBT keys, 3D-printed PLA body, metal clasp"], ["Switches", "Brown"], ["Age", "14 and up"], ["Brand", "Not given on the page"]],
+   "parcel": "150 g",
+   "notes": ["It has small parts. Keep it away from small children.", "The keys have the DSA shape. The shop says that they may not fit every keyboard.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/dancheong-keycap-clicker-keyring-4-designs",
+   "says": "Made in Korea"
+  },
+  "lotus-mother-of-pearl-keyring": {
+   "kind": "Keyring",
+   "what": "A keyring with mother-of-pearl and a long tassel. The pattern is a lotus from dancheong, the painted woodwork of Korean palaces and temples.",
+   "listed": "LOTUS PATTERN KEYRING",
+   "facts": [["Material", "Mother-of-pearl, brass, tassel"], ["Brand", "Not given on the page"]],
+   "parcel": "200 g",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/lotus-pattern-keyring",
+   "says": "Made in korea",
+   "picture": true,
+   "natural": "Mother-of-pearl comes from the inside of shells."
+  },
+  "areum-celestial-maiden-door-bell": {
+   "kind": "Door bell",
+   "what": "A small fabric bell to hang on a door. The pattern is the flying maiden on the Bell of King Seongdeok, which was cast in 771.",
+   "listed": "SEONGDEOK BELL CELESTIAL MAIDEN FABRIC DOOR BELL",
+   "facts": [["Size", "6 x 8 cm"], ["Material", "Polyester satin, bell"], ["Made", "By hand, by the brand itself"], ["Brand", "AREUM"]],
+   "parcel": "250 g",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/seongdeok-bell-celestial-maiden-fabric-door-bell",
+   "says": "Handmade in Korea",
+   "picture": true
+  },
+  "areum-celestial-maiden-crossbody-bag": {
+   "kind": "Bag",
+   "what": "A soft black bag. The pattern is the flying maiden on the Bell of King Seongdeok, which was cast in 771.",
+   "listed": "SEONGDEOK BELL CELESTIAL MAIDEN CROSSBODY BAG",
+   "facts": [["Size", "About 44 x 33 x 5 cm"], ["Material", "Poly metal fabric, metal zip, Korean knot"], ["Made", "By the brand itself"], ["Brand", "AREUM"]],
+   "parcel": "1.6 kg",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/seongdeok-bell-celestial-maiden-crossbody-bag",
+   "says": "제조국 대한민국",
+   "picture": true
+  },
+  "gaanche-irworobongdo-eco-bag": {
+   "kind": "Tote bag",
+   "what": "A cotton bag with a shiny print of the Sun, Moon and Five Peaks, the painting that stood behind the king’s throne in the Joseon era.",
+   "listed": "KOREAN TRADITIONAL ILWOLOBONGDO HOLOGRAM ECO BAG",
+   "facts": [["Colours", "Gold, silver"], ["Size", "38 x 39 cm"], ["Material", "Cotton"], ["Brand", "Design Gaanche"]],
+   "parcel": "600 g",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/korean-traditional-irworobongdo-hologram-eco-bag",
+   "says": "Made in Korea",
+   "picture": true
+  },
+  "gaanche-irworobongdo-pouch": {
+   "kind": "Pouch",
+   "what": "A cotton pouch with a zip. The print shows the Sun, Moon and Five Peaks, the painting that stood behind the king’s throne in the Joseon era.",
+   "listed": "SUN AND MOON AND FIVE PEAKS ZIPPER POUCH",
+   "facts": [["Colours", "Gold, silver"], ["Size", "22 x 14 cm"], ["Material", "Cotton"], ["Brand", "Design Gaanche"]],
+   "parcel": "200 g",
+   "notes": ["The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/sun-and-moon-and-five-peaks-zipper-pouch",
+   "says": "Made in Korea",
+   "picture": true
+  },
+  "hachi-ttigori-pouch": {
+   "kind": "Pouch",
+   "what": "A pouch with a zip. The pattern comes from a painted beam in the main hall of Tongdosa, a temple in Yangsan.",
+   "listed": "DANCHEONG TTIGORI PATTERN POUCH",
+   "facts": [["Colours", "Blue, yellow"], ["Size", "20 x 15 cm"], ["Material", "Fabric made from recycled plastic (PET)"], ["Brand", "HACHI"]],
+   "parcel": "150 g",
+   "notes": ["The page also shows a bigger size, 35 x 25 cm. The shop has only the 20 x 15 cm one.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/dancheong-ttigori-pattern-pouch",
+   "says": "Made in Korea",
+   "picture": true
+  },
+  "hachi-dancheong-hand-mirror": {
+   "kind": "Hand mirror",
+   "what": "A small mirror with a pattern from dancheong, the painted woodwork of Korean palaces and temples.",
+   "listed": "DANCHEONG PATTERN HAND MIRROR",
+   "facts": [["Colours", "Orange, pink, green, blue"], ["Size", "7 x 7 cm"], ["Material", "Acrylic"], ["Brand", "HACHI"]],
+   "parcel": "550 g",
+   "notes": ["The page gives acrylic as the material, not glass.", "The shop says that it can take up to a week after you order before it sends this item."],
+   "proof": "https://cokodive.com/products/dancheong-pattern-hand-mirror",
+   "says": "Made in Korea",
+   "picture": true
   }
  },
  "together": {

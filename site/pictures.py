@@ -31,7 +31,7 @@ def main():
 h1{{font-weight:900;font-size:86px;line-height:1.02;letter-spacing:-.025em;margin-top:38px}}p{{font-weight:700;font-size:31px;line-height:1.4;margin-top:30px;color:#3B3F5C}}
 .s{{position:absolute;left:0;bottom:0;width:100%;height:26px;background:repeating-linear-gradient(90deg,{stripes})}}</style>
 <img class="e" src="{art}/eave.svg"><div class="t"><div class="l"><img src="{art}/brand.svg" width="84" height="84">All K in One</div>
-<h1>Korean goods, checked before you buy</h1><p>K-pop albums, light sticks and skincare</p></div><div class="s"></div>"""
+<h1>Korean goods, checked before you buy</h1><p>K-pop goods, skincare and gifts from Korea</p></div><div class="s"></div>"""
     page_file = OUT / "share.html"
     page_file.write_text(share, encoding="utf-8")
     with sync_playwright() as p:

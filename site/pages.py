@@ -4,7 +4,7 @@
 """
 import re
 
-from build import APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, when
+from build import ABF, APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, when
 from door import AUSTRALIA, CANADA, COUNTRIES, door, usd
 
 CBSA = "https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html"
@@ -12,7 +12,6 @@ CBSA_ORIGIN = "https://www.cbsa-asfc.gc.ca/publications/dm-md/d11/d11-4-13-eng.h
 CBSA_KOREA = "https://cbsa-asfc.gc.ca/publications/cn-ad/cn14-030-eng.html"
 CANADA_POST = "https://www.canadapost-postescanada.ca/cpc/en/support/articles/customs-requirements/customs-duty-taxes-and-exemptions.page"
 CRA = "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
-ABF = "https://www.abf.gov.au/buying-online/buying-online"
 ATO = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods"
 ATO_WHO = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/how-australian-gst-works"
 HANTEO = "https://www.hanteochart.com/en/family/search"
@@ -95,17 +94,20 @@ def home(s):
     shelves = ""
     for key, (short, face, name) in SECTIONS.items():
         mine = [i for i in s.data["items"] if i["section"] == key]
-        picks = {"albums": 3, "sticks": 3, "beauty": 3}[key]
-        row = {"beauty": ["haruharu-barrier-essence", "laneige-lip-sleeping-mask", "haruharu-cleansing-oil"],
-               "sticks": ["seventeen-light-stick-3", "bts-light-stick-4", "enhypen-light-stick-2"]}.get(key)
-        row = [s.items[i] for i in row if i in s.items] if row else mine[:picks]
+        # 위에 셋, 아래에 넓은 둘. 넓은 칸에는 그림이 다섯이고, 좁은 화면에서는 셋만 보인다.
+        broad = key in ("beauty", "gifts")
+        row = {"sticks": ["seventeen-light-stick-3", "bts-light-stick-4", "enhypen-light-stick-2"],
+               "goods": ["enhypen-seasons-greetings-2027", "txt-seasons-greetings-2027", "plave-seasons-greetings-2027"],
+               "beauty": ["haruharu-barrier-essence", "laneige-lip-sleeping-mask", "haruharu-cleansing-oil", "cosrx-propolis-toner", "aestura-atobarrier-365"],
+               "gifts": ["gaanche-irworobongdo-silk-fan", "gat-wind-chime", "areum-celestial-maiden-door-bell", "gaanche-folk-painting-umbrella", "lotus-mother-of-pearl-keyring"]}.get(key)
+        row = [s.items[i] for i in row if i in s.items] if row else mine[:3]
         pictures = "".join(s.img("goods/" + i["id"], 120, 120, "goods") for i in row)
         some = "".join(f'<li>{s.a("/items/" + i["id"] + "/", E(s.full(i)))}</li>' for i in mine[:4])
-        shelves += (f'<section class="shelf"><span class="plate {key} wide">{pictures}</span><h3>{name}</h3><ul>{some}</ul>'
+        shelves += (f'<section class="shelf{" broad" if broad else ""}"><span class="plate {key} wide">{pictures}</span><h3>{name}</h3><ul>{some}</ul>'
                     f'<p>{s.a("/items/#" + key, f"All {len(mine)} items" if len(mine) > 4 else "Prices and totals", "more")}</p></section>')
     head = f"""<div class="hero wrap">
 <h1>Korean goods, checked one\u00a0by\u00a0one</h1>
-<p class="lead">K-pop albums, light sticks and skincare made in Korea. For each item we look up where it was made and who sells it. Then we add delivery and tax, so you see the full price before you open the shop.</p>
+<p class="lead">K-pop albums and goods, skincare and gifts made in Korea. For each item we look up where it was made and who sells it. Then we add delivery and tax, so you see the full price before you open the shop.</p>
 <p class="acts">{s.a("/items/", f"See all {n} items", "button")} {s.a("/shops/", "Check a shop", "button line")}</p>
 <p class="small">We do not sell anything. You buy from the shop, and the shop handles payment, delivery and refunds.</p>
 </div>
@@ -120,7 +122,7 @@ def home(s):
 </section>
 <section>
 <h2>What is on the list</h2>
-<p class="measure">The list is short because we check every item by hand. All {n} were made in Korea.</p>
+<p class="measure">The list grows slowly because we check every item by hand. All {n} were made in Korea.</p>
 <div class="shelves">{shelves}</div>
 </section>
 </div>
@@ -150,8 +152,8 @@ def home(s):
 <p class="measure">No link on this website earns us money, and no shop, brand or agency pays us. We plan to join the affiliate programmes of shops that we link to. A paid link will then say \u201cAd\u201d next to it. It will not change what we list or in which order. {s.a("/how-we-check/#earn", "How we earn")}</p>
 </section>
 </div>"""
-    s.write("/", "All K in One: K-pop goods and skincare made in Korea",
-            "K-pop albums, light sticks and skincare made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
+    s.write("/", "All K in One: K-pop goods, skincare and gifts made in Korea",
+            "K-pop albums and goods, skincare and gifts made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
             body, head=head, sky="home", kind="home")
 
 
@@ -170,6 +172,12 @@ def guide_list(s, level=3):
 
 # ───────────────────────── 상품 목록
 
+INTRO = {
+    "goods": "A season\u2019s greetings set is a box that a group sells once a year. It holds a calendar for the new year, and photos and small goods.",
+    "gifts": "These are not K-pop goods, so no agency stands behind them. We list a gift only if its page at the shop says that it was made in Korea.",
+}
+
+
 def items(s):
     s.at = "/items/"
     n = len(s.data["items"])
@@ -179,7 +187,8 @@ def items(s):
         mine = [i for i in s.data["items"] if i["section"] == key]
         jump += f'<li><a href="#{key}">{s.img(face, 68, 68, lazy=False)}<span>{short}</span></a></li>'
         offers = "".join(f'<p class="measure offer">{s.offer(shop)}</p>' for shop in s.facts["shops"] if s.offer(shop) and any(i["shop"] == shop for i in mine))
-        lists += (f'<section id="{key}"><h2>{name} <span class="count">{len(mine)} items</span></h2>{offers}'
+        intro = f'<p class="measure">{INTRO[key]}</p>' if key in INTRO else ""
+        lists += (f'<section id="{key}"><h2>{name} <span class="count">{len(mine)} items</span></h2>{intro}{offers}'
                   f'<ul class="grid four">{"".join(s.card(i) for i in mine)}</ul></section>')
     bundle = s.data["bundle"]
     pair = [s.items[i] for i in bundle["items"]]
@@ -198,7 +207,7 @@ def items(s):
 <p class="measure">Send us a link to the item: {s.mail()}. We look for an official seller and for the country it was made in. We cannot promise to add everything. Sunscreen is not on the list, because Canada and Australia have {s.a("/guides/korean-skincare-sellers/#sunscreen", "stricter rules for it")}.</p></section>
 </div>"""
     s.write("/items/", f"{n} items made in Korea",
-            f"K-pop albums, light sticks, skincare and hair care: {n} items made in Korea, with the total to your door in Canada and Australia.",
+            f"K-pop albums, light sticks and goods, skincare and Korean gifts: {n} items made in Korea, with the total to your door in Canada and Australia.",
             body, head=head, sky="home", art=s.img("bundle", 168, 156, "art sit", lazy=False))
 
 
@@ -320,7 +329,7 @@ def cost(s):
 {table(AUSTRALIA)}
 <p class="small">Amounts are in US dollars, as the shops charge them. Where we cannot tell how much tax you will pay, we show the lowest and the highest total.</p>
 <h2 id="delivery">Delivery goes by weight, or it has one price</h2>
-<p>COKODIVE, which sells K-pop goods, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
+<p>COKODIVE, which sells K-pop goods and Korean gifts, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
 <p>The three beauty shops on our list have one price for a parcel. haruharu wonder asks US$5 by Korea Post, and nothing from US$50. OLIVE YOUNG Global asks US$25, and nothing from US$60. Jolse asked nothing for standard delivery when we looked, as a holiday offer that ends on {when(s.facts["shops"]["Jolse"]["offer"]["ends"])} (US Pacific time).</p>
 <h2 id="one-parcel">One parcel costs less than two</h2>
 <p>We put two albums in one cart: {E(s.full(a1))} and {E(s.full(a2))}. Then we compared that with sending them one by one. We did the same with a light stick and its cradle.</p>
@@ -415,6 +424,7 @@ def made(s):
     body = f"""<h2 id="word">The word to look for</h2>
 <p>The word is {ko("제조국")}. It is read \u201cje-jo-guk\u201d and means country of manufacture. Online shops in Korea have to show it. A notice of the Korea Fair Trade Commission lists what a shop must tell you about each kind of goods. For cosmetics, the country of manufacture is on that list. For goods that have no list of their own, it is the country of manufacture or origin.</p>
 <p>Look near the bottom of the product page for a table with the title {ko("상품정보 제공고시")}, the product information notice. If your browser can search a page, search for {ko("제조국")}.</p>
+<p>Often the words are part of a long picture. Then the search finds nothing, and you have to scroll down. {s.ext(f["changdeokgung-phoenix-silk-scarf"]["proof"], "The page of a silk scarf on our list")} is an example. Near its end, a table gives {ko("대한민국")} next to {ko("제조국")}.</p>
 <table class="rates words-table"><thead><tr><th scope="col">Korean</th><th scope="col">English</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Would you like to try it? {s.ext(f["haruharu-hyaluronic-toner"]["proof"], "This page of the Korean shop Musinsa", lang="ko")} is about a toner on our list. The table gives {ko("한국")} next to {ko("제조국")}.</p>
 <h2 id="pack">On the pack</h2>
@@ -430,7 +440,7 @@ def made(s):
 <li>A page can be wrong or out of date. If the country matters to you, ask the shop before you order.</li>
 </ul>
 <h2 id="ours">What we write on this website</h2>
-<p>Each item page gives the country, the shop page where we read it and the day. We add skincare only if it was made in Korea. K-pop goods can come from another country, and then we will name that country. Today all {len(s.data["items"])} items on the list were made in Korea.</p>"""
+<p>Each item page gives the country, the shop page where we read it and the day. We add skincare and Korean gifts only if they were made in Korea. K-pop goods can come from another country, and then we will name that country. Today all {len(s.data["items"])} items on the list were made in Korea.</p>"""
     article(s, "made-in-korea",
             "A Korean brand can have a product made in another country, and so can a K-pop agency. The country is written down, if you know the word for it.", body,
             [s.ext(KFTC, "Korea Fair Trade Commission notice on product information in online shops, in force since 1 January 2023", lang="ko") + " (in Korean)",
@@ -487,6 +497,7 @@ def versions(s):
             ("Deluxe Ver.", "A CD with a thicker book or a bigger box", f"{link('nct-wish-i-spy')}: a book of 184 pages, {price('nct-wish-i-spy')}"),
             ("Compact Ver.", "A CD in a smaller pack", f"{link('le-sserafim-made-my-night')}: {price('le-sserafim-made-my-night')}"),
             ("Weverse Albums Ver., SMART ALBUM", "A card with a code. You play the songs on your phone", f"{link('cortis-greengreen')}: {price('cortis-greengreen')}"),
+            ("SMini Ver.", "A very small case with a chip. You play the songs on your phone", f"{link('red-velvet-cosmic')}: {price('red-velvet-cosmic')}"),
             ("LP, Vinyl", "A record. You need a record player", s.ext(SMTOWN + "29299", "Red Velvet Velvet Summer, LP Ver.")),
             ("Set", "One of each cover", s.ext(COKO_SET, "NCT 127 BLINGY, both covers") + ": US$27.60")]
     table = "".join(f'<tr><th scope="row">{a}</th><td data-t="What you usually get">{b}</td><td data-t="For example">{c}</td></tr>' for a, b, c in rows)
@@ -513,6 +524,7 @@ def versions(s):
 <p>Some versions have a name of their own, such as DAREDEVIL or ACID. Then only the shop's page tells you what is inside.</p>
 <h2 id="cd">Look for the word CD</h2>
 <p>A version for an app has no CD. {link("cortis-greengreen")} holds a card with a code. SM calls its own kind SMART ALBUM. For {s.ext(SMTOWN + "26351", "one by RIIZE")}, SMTOWN &amp;STORE writes \u201cQR\u201d where it writes \u201cCD\u201d for other versions. If you want something for a CD player, look for that word.</p>
+<p>Some CDs are small. The one in {link("plave-caligo-pt2")} is 8 cm across, and a player with a slot may not take it.</p>
 <h2 id="random">Random, or a set</h2>
 <p>\u201cRandom\u201d means that the shop picks the cover. A set has one of each. The photobook version of {link("nct-127-blingy")} has two covers. On {when(READ)} COKODIVE asked {price("nct-127-blingy")} for a random one and US$27.60 for the set. That is just what two random ones cost, but with the set you know that you get both. It was the same with the four covers of {link("aespa-lemonade")}: {price("aespa-lemonade")} for one, US$60.00 for the set.</p>
 <p>So if you want every cover, buy the set. If any cover will do, one random album is enough.</p>
@@ -565,7 +577,7 @@ def sticks(s):
     stick = s.facts["together"]["stick"]
     apart = sum(i[k]["send"]["canada"] for k in stick["items"])
     body = f"""<h2 id="version">1. The version</h2>
-<p>The number is part of the name: Ver.2, Ver.3, Ver.4. What you buy for one version may not fit another. The {s.a("/items/bts-light-stick-4-cradle/", "charging cradle for the BTS Ver.4")}, for example, works with Ver.4 only.</p>
+<p>The number is part of the name: Ver.2, Ver.3, Ver.4. What you buy for one version may not fit another. The {s.a("/items/bts-light-stick-4-cradle/", "charging cradle for the BTS Ver.4")}, for example, works with Ver.4 only. So do {s.a("/items/bts-light-stick-4-part-bts/", "the small parts")} that change its look.</p>
 <p>A renewal or an anniversary edition is a separate item again, with its own price. These are the light sticks on our list. The totals are for one on its own, with delivery and tax:</p>
 <table class="stack sums-table"><thead><tr><th scope="col">Light stick</th><th scope="col">Price</th><th scope="col">Runs for</th><th scope="col">To Canada</th><th scope="col">To Australia</th></tr></thead><tbody>{rows}</tbody></table>
 <h2 id="country">2. The country</h2>
@@ -702,24 +714,25 @@ def how(s):
     where = {}
     for i in s.data["items"]:
         where.setdefault(i["checkedAt"], []).append(i)
-    about = {"Weverse Shop": "HYBE's own shop for its artists", "SMTOWN &STORE": "SM's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
+    about = {"Weverse Shop": "HYBE's own shop, which also sells the official goods of some other agencies", "SMTOWN &STORE": "SM's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
              "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of the same chain",
-             "Jolse": "a Korean online shop that the brands name as a seller"}
+             "Jolse": "a Korean online shop that the brands name as a seller",
+             "COKODIVE": "a K-pop shop in Korea. We read the country there only for the Korean gifts that it sells"}
     rows = "".join(f'<tr><th scope="row">{E(n)}</th><td data-t="What it is">{about[n][0].upper() + about[n][1:]}</td><td data-t="Items">{len(v)}</td></tr>'
                    for n, v in sorted(where.items(), key=lambda x: -len(x[1])))
     body = f"""<section id="list">
 <h2>What goes on the list</h2>
 <ul class="ticks">
-<li><b>Skincare</b> only if it was made in Korea.</li>
+<li><b>Skincare and Korean gifts</b> only if they were made in Korea.</li>
 <li><b>K-pop goods</b> only if they are official. They can come from another country, and then we name that country.</li>
 <li><b>No resold goods,</b> no private sellers and no unofficial goods.</li>
 <li><b>No sunscreen,</b> because Canada and Australia have {s.a("/guides/korean-skincare-sellers/#sunscreen", "stricter rules for it")}.</li>
-<li><b>No K-pop item that costs more than twice</b> what the agency's own shop asks.</li>
+<li><b>No K-pop item that costs more than twice</b> what the agency's own shop or Weverse Shop asks.</li>
 </ul>
 </section>
 <section id="made">
 <h2>Where we look up the country</h2>
-<p>We read it on the product page of an official shop or a large Korean shop, and write down the shop and the day. We do not open or test the goods.</p>
+<p>We read it on the product page of an official shop or a large Korean shop. For Korean gifts we read it on the page of the shop that sells them. We write down the shop and the day. We do not open or test the goods.</p>
 <table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">What it is</th><th scope="col">Items we checked there</th></tr></thead><tbody>{rows}</tbody></table>
 </section>
 <section id="official">
@@ -729,7 +742,8 @@ def how(s):
 <li>The brand's own shop.</li>
 <li>OLIVE YOUNG Global, the overseas shop of a Korean chain of beauty stores.</li>
 <li>A shop that a brand names as a seller on its own website. We link to it only for that brand's products, and we take the link away if the brand takes the shop off its list.</li>
-<li>For K-pop goods, a store on Hanteo Chart's list of certified stores. We then check the item against the agency's own shop.</li>
+<li>For K-pop goods, a store on Hanteo Chart's list of certified stores. We then check the item against the agency's own shop or Weverse Shop.</li>
+<li>For Korean gifts, the same K-pop store. These goods have no agency, and we have not asked their makers which shops they supply. So we do not call them official. We tell you what the shop's page says about the maker and the country.</li>
 </ol>
 <p>Today the {len(s.data["items"])} items lead to {len(s.facts["shops"])} shops: {listing(s.facts["shops"])}. This does not promise that every item in a shop is genuine.</p>
 </section>
@@ -737,7 +751,7 @@ def how(s):
 <h2>How we work out the total</h2>
 <ol>
 <li>We take the shop's price in US dollars.</li>
-<li>We add the delivery cost. We put the item in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer. For Jolse we use the {s.ext(s.facts["shops"]["Jolse"]["fees"], "delivery table")} on its website.</li>
+<li>We add the delivery cost. We put the item, or one that weighs about the same, in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer. For Jolse we use the {s.ext(s.facts["shops"]["Jolse"]["fees"], "delivery table")} on its website.</li>
 <li>We add the tax. In Canada it is {d.percent} of the price, depending on the province. In Australia it is {a.percent} of the price with delivery.</li>
 <li>If we cannot tell whether tax will be charged, or how much, we show the lowest and the highest total. We round the first down and the second up.</li>
 </ol>
@@ -798,7 +812,7 @@ def about(s):
 <h2>For shops, brands and affiliate programmes</h2>
 <p>We would like to link to more official sellers, and to work with their affiliate programmes. This is how we work:</p>
 <ul class="ticks">
-<li><b>Readers:</b> adults in Canada and Australia who look for K-pop goods and Korean skincare. The UK comes later.</li>
+<li><b>Readers:</b> adults in Canada and Australia who look for K-pop goods, Korean skincare and gifts. The UK comes later.</li>
 <li><b>Where links go:</b> on the page of an item, on the list of official shops and later in the app. A paid link is marked \u201cAd\u201d.</li>
 <li><b>What we write:</b> facts that we have checked, with the source and the day. We do not write reviews of goods that we have not tried, and we make no claims about what a product does for your skin.</li>
 <li><b>Pictures:</b> our own drawings. We use a shop's photos only if the shop allows it.</li>
