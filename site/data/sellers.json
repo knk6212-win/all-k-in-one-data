@@ -241,6 +241,51 @@
     {"name": "Stylevana", "at": ["stylevana.com"], "url": "https://www.stylevana.com/en_US/brands/axis-y.html"},
     {"name": "YesStyle", "at": ["yesstyle.com"], "url": "https://www.yesstyle.com/en/list.html?q=axis-y&bpt=48"}
    ]
+  },
+  {
+   "name": "Beauty of Joseon", "site": "beautyofjoseon.com", "page": "https://beautyofjoseon.com/pages/authorized-online-retailers", "says": "an authorised retailer", "checked": "2026-12-26", "also": ["BOJ"],
+   "shops": [
+    {"name": "T&T Supermarket", "in": "canada", "at": ["tntsupermarket.com"], "url": "https://www.tntsupermarket.com/eng/search.html?query=Beauty%20Of%20Joseon", "also": ["T&T", "TNT"]},
+    {"name": "Sukoshi Mart", "in": "canada", "at": ["sukoshimart.com"], "url": "https://sukoshimart.com/collections/beauty-of-joseon", "also": ["Sukoshi"]},
+    {"name": "Kiokii and…", "in": "canada", "at": ["kiokii.com"], "url": "https://kiokii.com/collections/beauty-of-joseon", "also": ["Kiokii"]},
+    {"name": "Unique Bunny", "in": "canada", "at": ["uniquebunny.com"], "url": "https://www.uniquebunny.com/collections/beauty-of-joseon"},
+    {"name": "Lamour", "in": "canada", "at": ["lamourlife.com"], "url": "https://lamourlife.com/collections/vendors?q=Beauty%20of%20Joseon"},
+    {"name": "So in", "in": "canada", "at": ["instagram.com/so_in_cosme"], "url": "https://www.instagram.com/so_in_cosme/"},
+    {"name": "Kiyoko", "in": "canada", "at": ["kiyoko.ca"], "url": "https://kiyoko.ca/collections/beauty-of-joseon"},
+    {"name": "The K Shop", "in": "canada", "at": ["thekshop.ca"], "url": "https://thekshop.ca/collections/vendors?q=Beauty%20of%20Joseon"},
+    {"name": "Galleria Supermarket", "in": "canada", "at": ["galleriasm.com"], "url": "https://www.galleriasm.com/"},
+    {"name": "H Mart", "in": "canada", "at": ["hmart.ca"], "url": "https://www.hmart.ca/"},
+    {"name": "K-beauty Outlet", "in": "canada", "at": ["kbeautyoutlet.ca"], "url": "https://kbeautyoutlet.ca/"},
+    {"name": "Pandora Box", "in": "canada", "at": ["pandorabeauty.com"], "url": "https://www.pandorabeauty.com/"},
+    {"name": "Moon Moon Cosmetics", "in": "canada", "at": ["moonmooncosmetics.ca"], "url": "https://moonmooncosmetics.ca/"},
+    {"name": "Inner Beauty", "in": "canada", "at": ["kbeautycanada.com"], "url": "https://www.kbeautycanada.com/"},
+    {"name": "OnesPlus", "in": "canada", "at": ["onesplus.ca"], "url": "https://www.onesplus.ca/"},
+    {"name": "C&C", "in": "canada", "at": ["cnccanada.com"], "url": "https://cnccanada.com/", "also": ["C&C Cosmetics", "C&C Korean Cosmetics"]},
+    {"name": "Healthy Planet", "in": "canada", "at": ["healthyplanetcanada.com"], "url": "https://www.healthyplanetcanada.com/"},
+    {"name": "Mievic", "in": "canada", "at": ["mieviccanada.com"], "url": "https://www.mieviccanada.com/"},
+    {"name": "Bestco Fresh Foods", "in": "canada", "at": ["bestco.shop"], "url": "https://www.bestco.shop/"},
+    {"name": "Btrust Supermarket", "in": "canada", "at": ["btrustsupermarket.com"]},
+    {"name": "Ethnic Supermarket", "in": "canada", "at": ["ethnicsupermarket.ca"], "url": "https://ethnicsupermarket.ca/"},
+    {"name": "Foody World", "in": "canada", "at": ["foodyworld.ca"], "url": "https://www.foodyworld.ca/"},
+    {"name": "Foody Mart", "in": "canada", "at": ["foodymart.com"], "url": "https://www.foodymart.com/"},
+    {"name": "Freshway Foodmart", "in": "canada", "at": ["freshwayfoodmart.com"], "url": "https://freshwayfoodmart.com/index.html"},
+    {"name": "Terra Foodmart", "in": "canada", "at": ["terrafoodmart.com"]},
+    {"name": "C&T Supermarket", "in": "canada", "at": ["marchect.ca"], "url": "https://marchect.ca/"},
+    {"name": "OOMOMO", "in": "canada", "at": ["oomomostore.com"], "url": "https://www.oomomostore.com/"},
+    {"name": "Boniik", "in": "australia", "at": ["boniik.com.au"], "url": "https://boniik.com.au/collections/beauty-of-joseon"},
+    {"name": "Adore Beauty", "in": "australia", "at": ["adorebeauty.com.au"], "url": "https://www.adorebeauty.com.au/b/beauty-of-joseon.html"},
+    {"name": "Woolworths", "in": "australia", "at": ["woolworths.com.au"], "url": "https://www.woolworths.com.au/shop/search/products?searchTerm=beauty%20of%20joseon"},
+    {"name": "Lila Beauty", "in": "australia", "at": ["lilabeauty.com.au"], "url": "https://ko.lilabeauty.com.au/collections/beauty-of-joseon"},
+    {"name": "Makeup2Beauty", "in": "australia", "at": ["makeup2beauty.com.au"], "url": "https://www.makeup2beauty.com.au/"},
+    {"name": "W Cosmetics", "in": "australia", "at": ["wcosmetics.com.au"], "url": "https://www.wcosmetics.com.au/"},
+    {"name": "Priceline Pharmacy", "in": "australia", "at": ["priceline.com.au"], "url": "https://www.priceline.com.au/brand/beauty-of-joseon", "also": ["Priceline"]},
+    {"name": "Chemist Warehouse", "in": "australia", "at": ["chemistwarehouse.com.au"], "url": "https://www.chemistwarehouse.com.au/search?query=beauty%20of%20joseon&contexts=default"},
+    {"name": "OLIVE YOUNG Global", "at": ["global.oliveyoung.com"], "url": "https://global.oliveyoung.com/display/page/brand-page?brandNo=B00664", "also": ["Olive Young"]},
+    {"name": "StyleKorean", "at": ["stylekorean.com"], "url": "https://www.stylekorean.com/brands/305/"},
+    {"name": "YesStyle", "at": ["yesstyle.com"], "url": "https://www.yesstyle.com/en/beauty-of-joseon/list.html/bpt.299_bid.320196"},
+    {"name": "Stylevana", "at": ["stylevana.com"], "url": "https://www.stylevana.com/en_US/brands/beauty-of-joseon.html"},
+    {"name": "iHerb", "at": ["iherb.com"], "url": "https://kr.iherb.com/c/k-beauty?bids=BOJ"}
+   ]
   }
  ]
 }

@@ -40,7 +40,9 @@ def same_as_app():
         "taxes": {"uk": uk, "canada": canada, "australia": australia},
         "shops": {"A": {"by": "FedEx"}, "B": {"by": "Korea Post", "steps": [[0, 5], [50, 0]]}, "C": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]}, "D": {"by": "Courier", "steps": [[0, 0]]},
                   "E": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "In your money."},
-                  "F": {"by": "Courier", "local": {"canada": [[70, 0]]}, "only": ["canada"], "adds": ["canada"]}}}}
+                  "F": {"by": "Courier", "local": {"canada": [[70, 0]]}, "only": ["canada"], "adds": ["canada"]},
+                  # 세금이 값에 든 나라와, 세금을 언제 내는지 모르는 나라
+                  "G": {"by": "Courier", "local": {"canada": [[0, 20], [95, 0]], "australia": [[0, 24]]}, "unsure": ["canada"], "includes": ["australia"], "notes": {"canada": "From the US or Korea."}}}}}
 
     def item(shop, price, **more):
         return {"shop": shop, "price": price, "madeIn": "Korea", **more}
@@ -68,6 +70,10 @@ def same_as_app():
         (own("E", canada=70, australia=70), sums.AUSTRALIA, "A$85\u201394", "", "up to A$8.50"),
         (own("E", canada=10, australia=10), sums.CANADA, "CA$25\u201327", "", "CA$0.50 to CA$1.50"),
         (own("F", canada=899), sums.CANADA, "CA$943\u20131,034", "", "CA$44.95 to CA$134.85"),
+        (own("G", canada=22.95, australia=102), sums.CANADA, "CA$42\u201347", "", "up to CA$3.44"),
+        (own("G", canada=22.95, australia=102), sums.AUSTRALIA, "A$126.00", "", "in the price"),
+        (own("G", canada=18.4), sums.CANADA, "CA$38\u201342", "", "up to CA$2.76"),
+        (own("G", canada=100), sums.CANADA, "CA$100\u2013115", "", "up to CA$15.00"),
     ):
         d = sums.door(data, [thing], country)
         got = (d.total, d.local, d.tax_text)
@@ -75,6 +81,8 @@ def same_as_app():
     two = sums.door(data, [item("B", 28), item("B", 25)], sums.UK)
     need((two.delivery, two.total) == (0, "US$53\u201364"), f"묶음의 총액이 앱과 다릅니다: {two.total}")
     need(sums.door(data, [album, album], sums.CANADA) is None, "무게로 보내는 상품 둘의 배송비를 지어냈습니다")
+    g = [sums.door(data, [own("G", canada=22.95, australia=1100)], c) for c in (sums.CANADA, sums.AUSTRALIA)]
+    need([d.note for d in g] == ["From the US or Korea.", ""] and not g[1].over_duty and "nothing more to pay" in g[1].tax_note and "We could not see" in g[0].tax_note, "값에 든 세금이나 모르는 세금의 글이 다릅니다")
     # 나라마다 값을 따로 매기는 가게: 보내지 않거나 배송비를 모르면 총액이 없다
     two = sums.door(data, [own("E", canada=110), own("E", canada=30)], sums.CANADA)
     need((two.delivery, two.total) == (0, "CA$147\u2013161"), f"함께 산 옷의 총액이 앱과 다릅니다: {two.total}")
@@ -221,7 +229,7 @@ def main():
 
     # 제조국의 근거가 적어 둔 곳의 주소인지, 상품이 정해 둔 판매처로 이어지는지
     hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr", "Jolse": "jolse.com", "COKODIVE": "cokodive.com",
-             "W Concept": "www.wconcept.com"}
+             "W Concept": "www.wconcept.com", "Boniik": "boniik.com.au", "SUSUMU": "thesusumu.com"}
     brands = {b["name"]: b for b in sellers["brands"]}
     for i in data["items"]:
         f = facts["items"].get(i["id"])

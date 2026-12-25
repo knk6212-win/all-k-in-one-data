@@ -109,6 +109,7 @@ class Site:
         for i in data["items"]:
             i.setdefault("priced", data["checked"])
         self.seen = max(i["priced"] for i in data["items"])
+        self.direct = data.get("direct", {})  # 브랜드의 본사가 직접 하는 가게: 회사, 도시, 근거
         self.pages, self.at = [], "/"
         self.stamp = {}
 
@@ -151,7 +152,7 @@ class Site:
         full = title if title.startswith("All K in One") else f"{title} | All K in One"
         nav = "".join(
             f'<li><a href="{self.to(p)}"{" aria-current=page" if path == p else " aria-current=true" if path.startswith(p) else ""}>{t}</a></li>'
-            for p, t in (("/items/", "Items"), ("/shops/", "Official shops"), ("/guides/", "Guides"), ("/how-we-check/", "How we check"), ("/about/", "About")))
+            for p, t in (("/items/", "Items"), ("/direct/", "Brand direct"), ("/shops/", "Official shops"), ("/guides/", "Guides"), ("/how-we-check/", "How we check"), ("/about/", "About")))
         meta = "" if index else '\n<meta name="robots" content="noindex">'
         canon = f'\n<link rel="canonical" href="{BASE}{path}">' if index and not self.preview else ""
         page = f"""<!DOCTYPE html>
@@ -207,7 +208,7 @@ class Site:
         return f'<div class="head wrap"><div>{above}<h1>{title}</h1>{lead}{more}</div><!--art--></div>'
 
     def footer(self):
-        links = [[("/items/", "Items"), ("/new/", "What is new"), ("/shops/", "Official shops"), ("/guides/", "Guides")],
+        links = [[("/items/", "Items"), ("/direct/", "Brand direct"), ("/new/", "What is new"), ("/shops/", "Official shops"), ("/guides/", "Guides")],
                  [("/how-we-check/", "How we check"), ("/how-we-check/#earn", "How we earn"), ("/about/", "About and contact")],
                  [("/privacy/", "Privacy"), ("/terms/", "Terms of use")]]
         cols = "".join("<ul>" + "".join(f"<li>{self.a(p, t)}</li>" for p, t in col) + "</ul>" for col in links)
@@ -249,10 +250,11 @@ class Site:
 
     def card(self, item):
         to = "".join(f'<span class="to">{x}</span>' for x in self.reach(item))
+        shop = '<span class="tag own">Straight from the brand</span>' if item["shop"] in self.direct else f'<span class="tag">at {E(item["shop"])}</span>'
         return (f'<li class="item">{self.plate(item)}<span class="maker">{E(item["maker"])}</span>'
                 f'<h3>{self.a("/items/" + item["id"] + "/", E(item["name"]))}</h3><span class="note">{E(item["note"])}</span>'
                 f'<span class="price">{"from " if item.get("from") else ""}{price_text(item)}</span>{to}{self.sold_out(item)}'
-                f'<span class="tag made">{TICK}Made in {E(item["madeIn"])}</span><span class="tag">at {E(item["shop"])}</span></li>')
+                f'<span class="tag made">{TICK}Made in {E(item["madeIn"])}</span>{shop}</li>')
 
     def sold_out(self, item):
         return f'<span class="tag out">Sold out on {when(item["priced"])}</span>' if item.get("soldOut") else ""
@@ -301,7 +303,7 @@ class Site:
 <h3>{to}</h3>
 <p class="total">{d.total}</p>
 {local}
-<dl><div><dt>Item</dt><dd>{"from " if d.starting else ""}{d.money(d.goods)}</dd></div><div><dt>Delivery{E(by)}</dt><dd>{d.money(d.delivery)}</dd></div><div><dt>{E(d.tax_name[0].upper() + d.tax_name[1:])}, {d.percent}</dt><dd>{d.tax_text}</dd></div></dl>
+<dl><div><dt>Item</dt><dd>{"from " if d.starting else ""}{d.money(d.goods)}</dd></div><div><dt>Delivery{E(by)}</dt><dd>{d.money(d.delivery)}</dd></div><div><dt>{E(d.tax_name[0].upper() + d.tax_name[1:])}{"" if d.included else ", " + d.percent}</dt><dd>{d.tax_text[0].upper() + d.tax_text[1:] if d.included else d.tax_text}</dd></div></dl>
 <p class="small">{E(note)}{E(self.fee_note(d))}</p>{more}
 </section>"""
 
@@ -318,7 +320,7 @@ class Site:
             b = next(b for b in self.sellers["brands"] if b["name"] == item["maker"])
             return f'{shop["text"]} {b["name"]} names it as a seller on its own website.', self.ext(b["page"], f'The list of {E(b["name"])}'), b["checked"]
         more = " " + shop["albums"] if item["section"] == "albums" and "albums" in shop else ""  # 음반 화면에 차트의 표시가 있는 가게
-        return shop["text"] + more, self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), self.facts["seen"]
+        return shop["text"] + more, self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), shop.get("seen", self.facts["seen"])
 
     def delivery_costs(self, item, doors):
         """'US$35.21 to Canada and US$31.42 to Australia.'처럼 나라마다의 배송비. 보내지 않는 나라도 적는다."""
@@ -356,6 +358,7 @@ class Site:
         facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in f["facts"])
         listed = f"<div><dt>Name at the shop</dt><dd>{E(f['listed'])}</dd></div>" if f.get("listed") else ""  # 가게에 적힌 이름을 그대로 옮겨 적은 것만
         seller, proven, read = self.seller(item)
+        own = " " + self.a("/direct/", "This is the brand's own shop") + "." if item["shop"] in self.direct else ""
         offer = self.offer(item["shop"])
         fees = (self.ext(shop["fees"], E(shop.get("feesName", "The delivery table of " + item["shop"]))) if shop.get("fees")
                 else E(shop.get("seenOn", f'The cart at {item["shop"]}')))
@@ -397,7 +400,7 @@ class Site:
 <p class="price">{"from " if item.get("from") else ""}{saw} <span>at {E(item["shop"])}, seen on {when(item["priced"])}</span></p>
 <ul class="both">{"".join(f'<li>{x}</li>' for x in self.reach(item))}</ul>{self.sold_out(item)}
 <p>{self.ext(item["url"], "See it at " + E(item["shop"]), "button")}</p>
-<p class="small">You buy from {E(item["shop"])}, not from us. This link does not earn us money.</p>
+<p class="small">You buy from {E(item["shop"])}, not from us. This link does not earn us money.{own}</p>
 </div>
 </div>
 <h2>What it costs at your door</h2>
@@ -410,7 +413,7 @@ class Site:
 <tr><th scope="row">Where was it made?</th><td data-t="What we found">{E(made)}.{says}</td><td data-t="Where and when">{proof}, {when(checked)}</td></tr>
 <tr><th scope="row">Who sells it?</th><td data-t="What we found">{E(seller)}</td><td data-t="Where and when">{proven}, {when(read)}</td></tr>
 <tr><th scope="row">What does it cost?</th><td data-t="What we found">{"From " if item.get("from") else ""}{saw}, before delivery and tax.{each}</td><td data-t="Where and when">{E(item["shop"])}, {when(item["priced"])}</td></tr>
-<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{self.delivery_costs(item, doors)}</td><td data-t="Where and when">{fees}, {when(self.data["door"]["seen"])}</td></tr>
+<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{self.delivery_costs(item, doors)}</td><td data-t="Where and when">{fees}, {when(known[0].seen if known else self.data["door"]["seen"])}</td></tr>
 </tbody>
 </table>
 <div class="sides">
@@ -468,6 +471,9 @@ class Site:
                 if url and url not in links:
                     front = not re.sub(r"^https://[^/]+/(en-ca)?", "", url).strip("/")
                     links[url] = "Its Instagram page" if "instagram.com/" in url else "Open the shop" if front else f"See {b['name']} there"
+            fronts = [u for u, t in links.items() if t == "Open the shop"]
+            if len(fronts) > 1:  # 브랜드마다 다른 주소를 적었으면 어느 주소인지 보인다
+                links.update({u: "Open " + re.sub(r"^https://(www\.)?", "", u).split("/")[0] for u in fronts})
             go = " ".join(self.ext(u, t) for u, t in links.items())
             note = SHOP_NOTES.get(name, "" if at else "The list gives no web address.")
             rows.append(f'<li><h4>{E(name)}</h4>{f" <span class=address>{E(at)}</span>" if at else ""}<p>Named by {listing(b["name"] for b, _ in by)}</p>'

@@ -38,6 +38,28 @@
    "proofName": "Its page about orders",
    "seenOn": "The item's page at W Concept",
    "delivery": "The parcel comes from Korea by UPS. The shop expects 4 to 12 business days. Delivery costs CA$15 to Canada and A$15 to Australia. The item pages say that it is free from CA$130 and A$99. The shop's page about delivery gives CA$150 and A$150, so look at the cost before you pay. The shop works out tax and duty when you pay. It does not send to PO boxes."
+  },
+  "Beauty of Joseon": {
+   "site": "beautyofjoseon.com",
+   "home": "https://beautyofjoseon.com/",
+   "kind": "The brand's own shop",
+   "seen": "2026-12-26",
+   "text": "This is the brand's own shop. The foot of its website names the company behind the brand: GOODAI GLOBAL INC. in Gangnam, Seoul.",
+   "proof": "https://beautyofjoseon.com/",
+   "proofName": "The foot of its website",
+   "fees": "https://beautyofjoseon.com/policies/shipping-policy",
+   "feesName": "Its shipping policy",
+   "delivery": "Delivery costs CA$20 to Canada and is free from CA$95. The shop expects 3 to 10 business days, from its warehouse in the US or in Korea. To Australia it costs A$27 and is free from A$100. DHL Express brings it from Korea in 2 to 7 business days. The shop says that duty, taxes and handling fees are not in its prices."
+  },
+  "SUSUMU": {
+   "site": "thesusumu.com",
+   "home": "https://thesusumu.com/",
+   "kind": "The brand's own shop",
+   "seen": "2026-12-26",
+   "text": "This is the brand's own shop for other countries. SUSUMU is a clothing brand in Seongdong, Seoul, and its Korean website leads to this shop.",
+   "proof": "https://susumuservice.com/index.html",
+   "proofName": "Its Korean website",
+   "delivery": "Delivery costs CA$22 to Canada and A$24 to Australia. The shop says that it takes 10 to 14 days, and that orders from US$150 go free. It checks each item at its studio in Seoul before it sends it. Customs duty is in the price. For Australia the tax is in the price too, and for Canada the shop adds it when you pay. A company called Global-e takes the payment."
   }
  },
  "items": {
@@ -699,6 +721,51 @@
    "proof": "https://jolse.com/product/axis-y-mugwort-pore-clarifying-wash-off-pack-100ml/41111/",
    "says": "Made in Korea"
   },
+  "beauty-of-joseon-glow-deep-serum": {
+   "kind": "Skincare",
+   "what": "A serum with rice bran water and alpha-arbutin.",
+   "listed": "Glow Deep Serum : Rice + Alpha-Arbutin",
+   "facts": [["Size", "30 ml"], ["Named on the page", "Rice bran water, alpha-arbutin"], ["Fragrance", "The page calls it fragrance-free"]],
+   "notes": ["These are sale prices. The shop crossed out CA$27.00 and A$30.00.", "The page has a bigger set too. Our price is for one bottle."],
+   "proof": "https://boniik.com.au/products/beauty-of-joseon-glow-deep-serum-rice-arbutin",
+   "says": "MADE IN KOREA"
+  },
+  "beauty-of-joseon-glow-serum": {
+   "kind": "Skincare",
+   "what": "A serum with niacinamide and an extract of propolis, which bees make.",
+   "listed": "Glow Serum : Propolis + Niacinamide",
+   "facts": [["Size", "30 ml"], ["Named on the page", "Propolis extract, niacinamide"]],
+   "notes": ["These are sale prices. The shop crossed out CA$27.00 and A$30.00.", "It contains propolis. Do not use it if you are allergic to anything that comes from bees."],
+   "proof": "https://boniik.com.au/products/beauty-of-joseon-glow-serum-proplis-niacinamide",
+   "says": "MADE IN KOREA"
+  },
+  "beauty-of-joseon-revive-serum": {
+   "kind": "Skincare",
+   "what": "A serum with ginseng and snail mucin.",
+   "listed": "Revive Serum : Ginseng + Snail Mucin",
+   "facts": [["Size", "30 ml"], ["Named on the page", "Ginseng, snail mucin"]],
+   "notes": ["These are sale prices. The shop crossed out CA$27.00 and A$30.00.", "Part of it comes from snails, so it is not vegan."],
+   "proof": "https://boniik.com.au/products/beauty-of-joseon-revive-serum-ginseng-snail-mucin",
+   "says": "MADE IN KOREA"
+  },
+  "beauty-of-joseon-dynasty-cream": {
+   "kind": "Skincare",
+   "what": "A face cream. The Australian shop that we looked at names rice bran water, ginseng root water and niacinamide.",
+   "listed": "Dynasty Cream",
+   "facts": [["Size", "50 ml. The page also has 30 ml and 100 ml"], ["Contains", "Honey, among other things"]],
+   "notes": ["The page has three sizes. Our price is for 50 ml, so pick that one before you compare.", "CA$30.40 is a sale price. The shop crossed out CA$38.00.", "It contains honey. Do not use it if you are allergic to anything that comes from bees."],
+   "proof": "https://boniik.com.au/products/beauty-of-joseon-dynasty-cream",
+   "says": "MADE IN KOREA"
+  },
+  "beauty-of-joseon-cleansing-balm": {
+   "kind": "Skincare",
+   "what": "A balm in a tub that takes off make-up. You rub it on and rinse it off.",
+   "listed": "Radiance Cleansing Balm",
+   "facts": [["Size", "100 ml"], ["Named on the page", "Rice and grain extracts"]],
+   "notes": ["These are sale prices. The shop crossed out CA$30.00 and A$33.00."],
+   "proof": "https://boniik.com.au/products/beauty-of-joseon-radiance-cleansing-balm",
+   "says": "MADE IN KOREA"
+  },
   "gaanche-irworobongdo-silk-fan": {
    "kind": "Folding fan",
    "what": "A folding fan with the Sun, Moon and Five Peaks, the painting that stood behind the king’s throne in the Joseon era.",
@@ -959,6 +1026,42 @@
    "notes": ["This is a reduced price. The shop crossed out CA$70 and A$60. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
    "proof": "https://www.wconcept.com/product/alvinchlo-vislon-half-zip-plain-overfit-hoodie-avh623-/720438688.html",
    "says": "Country of Origin: Republic of Korea"
+  },
+  "susumu-ghibon-tee": {
+   "kind": "T-shirt",
+   "what": "A wide cotton T-shirt with long sleeves, dropped shoulders and a round neck. A small logo is stitched on one sleeve.",
+   "listed": "GHIBON TEE",
+   "facts": [["Size", "One size. The page calls the fit oversized"], ["Colours", "Red, pink, blue, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
+   "notes": ["This is a sale price: the shop crossed out CA$107 and A$126. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "proof": "https://thesusumu.com/products/ghibon-tee-red",
+   "says": "Made in Korea"
+  },
+  "susumu-jasu-sweatshirt": {
+   "kind": "Sweatshirt",
+   "what": "A plain cotton sweatshirt with a round neck and ribbed cuffs and hem.",
+   "listed": "JASU SWEAT SHIRT",
+   "facts": [["Size", "One size. The page calls the fit relaxed"], ["Colours", "Navy, burgundy, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
+   "notes": ["This is a sale price: the shop crossed out CA$135 and A$159. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "proof": "https://thesusumu.com/products/jasu-sweat-shirt-navy",
+   "says": "Made in Korea"
+  },
+  "susumu-husband-shirt": {
+   "kind": "Shirt",
+   "what": "A wide cotton shirt with a collar, buttons at the front and a pocket on the chest.",
+   "listed": "HUSBAND SHIRT",
+   "facts": [["Size", "One size. The page calls the fit oversized"], ["Colours", "Charcoal, ecru, brown, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
+   "notes": ["This is a sale price: the shop crossed out CA$117 and A$138. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "proof": "https://thesusumu.com/products/husband-shirt-charcoal",
+   "says": "Made in Korea"
+  },
+  "susumu-juhl-tee": {
+   "kind": "T-shirt",
+   "what": "A wide T-shirt with thin stripes, long sleeves and dropped shoulders.",
+   "listed": "JUHL TEE",
+   "facts": [["Size", "S-M or M-L. The page calls the fit oversized"], ["Colours", "Grey, black, each on a page of its own"], ["Material", "92% cotton, 8% spandex"], ["Brand", "SUSUMU"]],
+   "notes": ["This is a sale price: the shop crossed out CA$193 and A$227. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "proof": "https://thesusumu.com/products/juhl-tee-grey",
+   "says": "Made in Korea"
   }
  },
  "together": {

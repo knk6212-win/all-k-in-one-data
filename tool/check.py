@@ -21,11 +21,14 @@ GOODS = ROOT / "v1" / "goods"
 # 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처와 분류의 상품만 보여 주고 나머지는 건너뛴다.
 # 제휴(수수료) 제도가 있는 가게만 넣는다. Jolse와 분류 goods, gifts는 앱 0.5.0부터, W Concept와 분류 clothes는 0.6.0부터 보인다. 홈페이지에는 모두 나온다.
 # 앱은 haruharu wonder와 Hurom Canada, 분류 kitchen도 알지만 제휴를 신청할 수 없어 2026-12-26에 뺐다.
+# Beauty of Joseon과 SUSUMU는 브랜드의 본사가 직접 하는 가게다(direct). 앱 0.8.0부터 보인다.
 SHOPS = {
     "COKODIVE": "cokodive.com",
     "OLIVE YOUNG Global": "global.oliveyoung.com",
     "Jolse": "jolse.com",
     "W Concept": "www.wconcept.com",
+    "Beauty of Joseon": "beautyofjoseon.com",
+    "SUSUMU": "thesusumu.com",
 }
 SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts", "clothes"}
 # 한국산만 넣는 분류. K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적는다.
@@ -46,6 +49,8 @@ MAY = {"price", "local", "from", "unscented", "low", "added", "priced", "checked
 
 # 총액을 보여 주는 나라. 상품값이 나오는 곳에 배송비와 세금을 더한 값도 함께 보여야 해서, 세 나라가 모두 있어야 한다.
 COUNTRIES = {"uk", "canada", "australia"}
+# 판매처마다 적는 것. 세금은 결제할 때 받거나(adds), 값에 들어 있거나(includes), 언제 내는지 확인하지 못했을(unsure) 수 있다.
+DOOR = {"by", "steps", "local", "only", "adds", "includes", "unsure", "note", "notes", "seen"}
 
 bad = []
 
@@ -97,21 +102,40 @@ def door(d):
                 and number(steps[0][0], 0, 1000) and all(number(x[1], 0, 100) for x in steps))
 
     for shop, s in d["shops"].items():
-        if set(s) - {"by", "steps", "local", "only", "adds", "note"}:
-            bad.append(f"{shop}: 모르는 칸 {sorted(set(s) - {'by', 'steps', 'local', 'only', 'adds', 'note'})}")
+        if set(s) - DOOR:
+            bad.append(f"{shop}: 모르는 칸 {sorted(set(s) - DOOR)}")
         if not s.get("by"):
             bad.append(f"{shop}: 무엇으로 보내는지(by)를 적습니다")
         if "steps" in s and ("local" in s or not rising(s["steps"]) or s["steps"][0][0] != 0):
             bad.append(f"{shop}: steps는 미국 달러로 [상품값, 배송비]를 0부터 차례로 적습니다: {s['steps']}")
         if "local" in s and (not isinstance(s["local"], dict) or not s["local"] or set(s["local"]) - COUNTRIES or not all(rising(x) for x in s["local"].values())):
             bad.append(f"{shop}: local은 나라마다 그 나라 돈으로 [상품값, 배송비]를 차례로 적습니다. 첫 줄이 0보다 크면 그 아래의 배송비는 모른다는 뜻입니다: {s['local']}")
-        for name in ("adds", "only"):
+        for name in ("adds", "includes", "unsure", "only"):
             if name in s and (not s[name] or set(s[name]) - COUNTRIES):
                 bad.append(f"{shop}: {name}에 모르는 나라가 있습니다: {s[name]}")
+        ways = [c for name in ("adds", "includes", "unsure") for c in s.get(name, [])]
+        if len(ways) != len(set(ways)):
+            bad.append(f"{shop}: 한 나라의 세금은 adds, includes, unsure 가운데 하나에만 적습니다: {ways}")
+        if "seen" in s:
+            day(s["seen"], f"{shop}의 배송비를 본 날")
         if "only" in s and "local" in s and set(s["local"]) - set(s["only"]):
             bad.append(f"{shop}: 보내지 않는 나라의 배송비가 적혀 있습니다")
-        if "note" in s and not re.fullmatch(r"[A-Z][^\n]{20,200}\.", s["note"]):
-            bad.append(f"{shop}: note에는 짧은 영어 문장을 적습니다: {s['note']!r}")
+        if "note" in s and "notes" in s or set(s.get("notes", {})) - COUNTRIES:
+            bad.append(f"{shop}: 덧붙이는 말은 note 하나나, 나라마다 다르면 notes에 적습니다")
+        for text in [s["note"]] if "note" in s else s.get("notes", {}).values():
+            if not isinstance(text, str) or not re.fullmatch(r"[A-Z][^\n]{20,200}\.", text):
+                bad.append(f"{shop}: note에는 짧은 영어 문장을 적습니다: {text!r}")
+
+
+def direct(d):
+    """브랜드의 본사가 직접 하는 가게. 회사의 이름과 도시, 그것을 읽은 쪽과 날을 적는다. 그런 가게의 상품은 그 브랜드의 것뿐이다."""
+    for shop, x in d.items():
+        if shop not in SHOPS or set(x) != {"company", "city", "page", "checked"} or not all(isinstance(v, str) and v.strip() for v in x.values()):
+            bad.append(f"direct: {shop}에는 company, city, page, checked를 적습니다: {x}")
+            continue
+        if urlsplit(x["page"]).scheme != "https":
+            bad.append(f"direct: {shop}의 page가 https 주소가 아닙니다")
+        day(x["checked"], f"direct {shop}")
 
 
 def delivery(d, shop, total):
@@ -147,7 +171,7 @@ def picture(path, where):
 def main():
     now = LIST.read_text(encoding="utf-8")
     d = json.loads(now)
-    if set(d) - {"sellers"} != {"rev", "checked", "delivery", "door", "bundle", "items"}:
+    if set(d) - {"sellers", "direct"} != {"rev", "checked", "delivery", "door", "bundle", "items"}:
         bad.append(f"맨 바깥 칸이 다릅니다: {sorted(d)}")
     if "sellers" in d:
         # 앱에 든 공식 판매처 목록을 통째로 대신한다. 처음 쓸 때 앱의 check_test.dart로도 맞춰 본다.
@@ -156,6 +180,7 @@ def main():
     day(d["checked"], "checked")
     if "door" in d:
         door(d["door"])
+    direct(d.get("direct", {}))
     if bad:
         return finish(d)
 
@@ -199,6 +224,8 @@ def main():
         for name in ("added", "priced", "checked"):
             if name in p:
                 day(p[name], f"{where} {name}")
+        if p["shop"] in d.get("direct", {}) and (p["maker"] != p["shop"] or p["madeIn"] != "Korea"):
+            bad.append(f"{where}: 본사가 직접 하는 가게에는 그 브랜드의 한국산만 넣습니다({p['maker']}, {p['madeIn']})")
         url = urlsplit(p["url"])
         if url.scheme != "https" or url.netloc != SHOPS.get(p["shop"]):
             bad.append(f"{where}: {p['shop']}의 주소가 아닙니다: {p['url']}")

@@ -70,7 +70,7 @@ const ONWARD = [
 
 const NAMES = [
   ['Boots', 'boots.com'], ['look fantastic', 'lookfantastic.com'], ['M&S', 'marksandspencer.com'],
-  ['marks and spencer', 'marksandspencer.com'], ['T & T', 'tntsupermarket.com'], ['h mart', 'hmart.com'],
+  ['marks and spencer', 'marksandspencer.com'], ['T & T', 'tntsupermarket.com'], ['holt renfrew', 'holtrenfrew.com'],
   ['is Olive Young ok?', 'global.oliveyoung.com'], ['Miin Cosmetic', 'miin-cosmetics.com'], ['kiokii', 'kiokii.com'],
 ];
 
@@ -200,6 +200,9 @@ for (const [text, known, how] of [
   ['hurom-sale.com', 'We know Hurom Canada as hurom.ca.', 'has the name in it'],
   ['w-concept.com', 'We know W Concept as wconcept.com.', 'spelled differently'],
   ['wconceptoutlet.com', 'We know W Concept as wconcept.com.', 'has the name in it'],
+  ['thesusumu.shop', 'We know SUSUMU as thesusumu.com.', 'ends differently'],
+  ['beautyofjoseon.shop', "Beauty of Joseon's own website is beautyofjoseon.com.", 'ends differently'],
+  ['beautyofjosoen.com', "Beauty of Joseon's own website is beautyofjoseon.com.", 'spelled differently'],
 ]) {
   const v = see(text);
   assert.deepEqual([v.mark, v.title], ['careful', 'Not the address we know'], text);
@@ -228,14 +231,22 @@ for (const host of Object.values(SHOPS)) assert.notEqual(see(host).mark, 'carefu
 {
   const v = see('https://www.wconcept.com/product/x/1.html');
   assert.equal(v.mark, 'linked');
-  assert.ok(said(v).startsWith('The clothes on this site open at W Concept. We chose it ourselves'));
+  assert.ok(said(v).startsWith('Most of the clothes on this site open at W Concept. We chose it ourselves'));
   for (const text of ['https://hurom.ca/products/x', 'Hurom', 'hurom canada']) {
     assert.deepEqual([see(text).title, see(text).address], ["Hurom's own shop for Canada", 'hurom.ca'], text);
   }
   assert.equal(see('is W Concept ok?').address, 'wconcept.com');
 }
+/* 브랜드의 본사가 직접 하는 가게 */
+for (const [text, title, address] of [
+  ['https://thesusumu.com/products/x', "SUSUMU's own shop", 'thesusumu.com'], ['susumu', "SUSUMU's own shop", 'thesusumu.com'],
+  ['https://ca.beautyofjoseon.com/products/x', "Beauty of Joseon's own website", 'ca.beautyofjoseon.com'],
+  ['Beauty of Joseon', "Beauty of Joseon's own shop", 'beautyofjoseon.com'], ['boj', "Beauty of Joseon's own website is beautyofjoseon.com", 'beautyofjoseon.com'],
+]) {
+  assert.deepEqual([see(text).mark, see(text).title, see(text).address], ['named', title, address], text);
+}
 /* 같은 회사의 다른 나라 가게는 이상한 주소라고 하지 않는다 */
-for (const [text, title] of [['https://www.hurom.com/x', "Hurom's own shop for the US"], ['hurom.co.kr', "Hurom's own shop in Korea"], ['www.wconcept.co.kr', "W Concept's shop for Korea"]]) {
+for (const [text, title] of [['https://www.hurom.com/x', "Hurom's own shop for the US"], ['hurom.co.kr', "Hurom's own shop in Korea"], ['www.wconcept.co.kr', "W Concept's shop for Korea"], ['https://susumuservice.com/index.html', "SUSUMU's own shop in Korea"]]) {
   assert.equal(see(text).title, title);
 }
 assert.equal(see('https://www.sephora.com/product/x').title, 'Not the page on the list');
@@ -251,6 +262,7 @@ for (const [text, address] of NAMES) {
   const v = see('Sephora');
   assert.equal(v.address, null);
   assert.ok(said(v).includes('The addresses are sephora.co.uk and sephora.com/ca.'));
+  assert.ok(said(see('h mart')).includes('The addresses are hmart.com and hmart.ca.'));
   assert.ok(said(see('Miniso')).includes('The list gives no web address for it.'));
   assert.equal(see('TK Maxx').address, 'tkmaxx.com/uk');
   assert.equal(see('cosrx').title, "COSRX's own website is cosrx.com");

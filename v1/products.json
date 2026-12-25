@@ -1,11 +1,13 @@
 {
- "rev": 11,
+ "rev": 12,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
   "OLIVE YOUNG Global": "US$25, free from US$60 (UK, Canada, Australia)",
   "Jolse": "Free as a holiday offer until 30 December 2026, US Pacific time (UK, Canada, Australia)",
-  "W Concept": "By UPS from Korea in 4 to 12 business days. CA$15, free from CA$130, or A$15, free from A$99 (Canada, Australia)"
+  "W Concept": "By UPS from Korea in 4 to 12 business days. CA$15, free from CA$130, or A$15, free from A$99 (Canada, Australia)",
+  "Beauty of Joseon": "CA$20, free from CA$95, or A$27, free from A$100 (Canada, Australia)",
+  "SUSUMU": "From Seoul in 10 to 14 days. CA$22 or A$24, free from US$150 (Canada, Australia)"
  },
  "door": {
   "seen": "2026-12-25",
@@ -19,8 +21,14 @@
    "COKODIVE": {"by": "FedEx"},
    "OLIVE YOUNG Global": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]},
    "Jolse": {"by": "Courier", "steps": [[0, 0]]},
-   "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."}
+   "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."},
+   "Beauty of Joseon": {"by": "Courier", "local": {"canada": [[0, 20], [95, 0]], "australia": [[0, 27], [100, 0]]}, "unsure": ["canada"], "seen": "2026-12-26", "notes": {"canada": "The parcel comes from the brand's warehouse in the US or in Korea.", "australia": "The parcel comes from Korea by DHL Express."}},
+   "SUSUMU": {"by": "Courier", "local": {"canada": [[0, 22]], "australia": [[0, 24]]}, "adds": ["canada"], "includes": ["australia"], "seen": "2026-12-26", "notes": {"canada": "Customs duty is already in the price. A company called Global-e takes the payment. The shop says that delivery is free from US$150.", "australia": "A company called Global-e takes the payment. The shop says that delivery is free from US$150."}}
   }
+ },
+ "direct": {
+  "Beauty of Joseon": {"company": "GOODAI GLOBAL INC.", "city": "Seoul", "page": "https://beautyofjoseon.com/", "checked": "2026-12-26"},
+  "SUSUMU": {"company": "SUSUMU", "city": "Seoul", "page": "https://susumuservice.com/index.html", "checked": "2026-12-26"}
  },
  "bundle": {
   "title": "Buy two and delivery is free",
@@ -1146,6 +1154,84 @@
    "added": "2026-12-25"
   },
   {
+   "id": "beauty-of-joseon-glow-deep-serum",
+   "section": "beauty",
+   "maker": "Beauty of Joseon",
+   "name": "Glow Deep Serum",
+   "note": "Rice + Alpha-Arbutin, 30 ml",
+   "local": {"canada": 22.95, "australia": 25.5},
+   "shop": "Beauty of Joseon",
+   "checkedAt": "Boniik",
+   "madeIn": "Korea",
+   "url": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26",
+   "unscented": true
+  },
+  {
+   "id": "beauty-of-joseon-glow-serum",
+   "section": "beauty",
+   "maker": "Beauty of Joseon",
+   "name": "Glow Serum",
+   "note": "Propolis + Niacinamide, 30 ml",
+   "local": {"canada": 24.3, "australia": 27.0},
+   "shop": "Beauty of Joseon",
+   "checkedAt": "Boniik",
+   "madeIn": "Korea",
+   "url": "https://beautyofjoseon.com/products/glow-serum-propolis-niacinamide",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "beauty-of-joseon-revive-serum",
+   "section": "beauty",
+   "maker": "Beauty of Joseon",
+   "name": "Revive Serum",
+   "note": "Ginseng + Snail Mucin, 30 ml",
+   "local": {"canada": 22.95, "australia": 25.5},
+   "shop": "Beauty of Joseon",
+   "checkedAt": "Boniik",
+   "madeIn": "Korea",
+   "url": "https://beautyofjoseon.com/products/revive-serum-ginseng-snail-mucin",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "beauty-of-joseon-dynasty-cream",
+   "section": "beauty",
+   "maker": "Beauty of Joseon",
+   "name": "Dynasty Cream",
+   "note": "50 ml",
+   "local": {"canada": 30.4, "australia": 33.6},
+   "shop": "Beauty of Joseon",
+   "checkedAt": "Boniik",
+   "madeIn": "Korea",
+   "url": "https://beautyofjoseon.com/products/dynasty-cream",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26",
+   "low": true
+  },
+  {
+   "id": "beauty-of-joseon-cleansing-balm",
+   "section": "beauty",
+   "maker": "Beauty of Joseon",
+   "name": "Radiance Cleansing Balm",
+   "note": "100 ml",
+   "local": {"canada": 18.5, "australia": 28.05},
+   "shop": "Beauty of Joseon",
+   "checkedAt": "Boniik",
+   "madeIn": "Korea",
+   "url": "https://beautyofjoseon.com/products/radiance-cleansing-balm",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26",
+   "low": true
+  },
+  {
    "id": "gaanche-irworobongdo-silk-fan",
    "section": "gifts",
    "maker": "Design Gaanche",
@@ -1552,6 +1638,66 @@
    "priced": "2026-12-25",
    "checked": "2026-12-25",
    "added": "2026-12-25"
+  },
+  {
+   "id": "susumu-ghibon-tee",
+   "section": "clothes",
+   "maker": "SUSUMU",
+   "name": "Ghibon Tee",
+   "note": "Long sleeves, 3 colours, one size",
+   "local": {"canada": 86, "australia": 102},
+   "shop": "SUSUMU",
+   "checkedAt": "SUSUMU",
+   "madeIn": "Korea",
+   "url": "https://thesusumu.com/products/ghibon-tee-red",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "susumu-jasu-sweatshirt",
+   "section": "clothes",
+   "maker": "SUSUMU",
+   "name": "Jasu Sweatshirt",
+   "note": "Navy or burgundy, one size",
+   "local": {"canada": 108, "australia": 128},
+   "shop": "SUSUMU",
+   "checkedAt": "SUSUMU",
+   "madeIn": "Korea",
+   "url": "https://thesusumu.com/products/jasu-sweat-shirt-navy",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "susumu-husband-shirt",
+   "section": "clothes",
+   "maker": "SUSUMU",
+   "name": "Husband Shirt",
+   "note": "3 colours, one size",
+   "local": {"canada": 94, "australia": 110},
+   "shop": "SUSUMU",
+   "checkedAt": "SUSUMU",
+   "madeIn": "Korea",
+   "url": "https://thesusumu.com/products/husband-shirt-charcoal",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "susumu-juhl-tee",
+   "section": "clothes",
+   "maker": "SUSUMU",
+   "name": "Juhl Striped Tee",
+   "note": "Long sleeves, grey or black, 2 sizes",
+   "local": {"canada": 154, "australia": 182},
+   "shop": "SUSUMU",
+   "checkedAt": "SUSUMU",
+   "madeIn": "Korea",
+   "url": "https://thesusumu.com/products/juhl-tee-grey",
+   "priced": "2026-12-26",
+   "checked": "2026-12-26",
+   "added": "2026-12-26"
   }
  ]
 }

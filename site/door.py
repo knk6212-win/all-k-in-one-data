@@ -62,12 +62,15 @@ class Door:
     free: float | None
     duty: float | None
     added: bool
+    included: bool
+    unsure: bool
     over_duty: bool
     korean: bool
     starting: bool
     free_from: float | None
     rate: float
     note: str
+    seen: str
 
     @property
     def low(self):
@@ -91,6 +94,8 @@ class Door:
 
     @property
     def tax_text(self):
+        if self.included:
+            return "in the price"
         if self.tax_high - self.tax_low < 0.005:
             return self.money(self.tax_high)
         return f"up to {self.money(self.tax_high)}" if self.tax_low == 0 else f"{self.money(self.tax_low)} to {self.money(self.tax_high)}"
@@ -99,6 +104,8 @@ class Door:
     def tax_note(self):
         """세금을 언제 누구에게 내는지"""
         what = f"{self.percent} {self.tax_name}"
+        if self.included:
+            return f"The price at {self.shop} already has {self.tax_name} and customs duty in it. There is nothing more to pay when it arrives."
         line = "" if self.duty is None else f"{self.country.sign}{round(self.duty):,}"
         if self.added:
             where = ", depending on your province" if self.country.key == "canada" else ""
@@ -106,6 +113,10 @@ class Door:
         if self.country.key == "uk":
             return (f"{self.shop} leaves tax out of its prices. You may get a bill for {what} when it arrives, and the courier can add "
                     f"a fee of its own." + (f" Customs duty can be added above {line}." if self.over_duty else ""))
+        if self.unsure:
+            place = ", depending on your province" if self.country.key == "canada" else ""
+            return (f"{self.country.title} charges {what}{place}, and the carrier can add a handling fee. We could not see "
+                    "whether you pay this tax at the checkout or when the parcel arrives. Customs duty can be added.")
         if self.country.key == "canada":
             if self.tax_high == 0:
                 return f"No tax or duty on orders up to {self.country.sign}{round(self.free)}."
@@ -138,18 +149,18 @@ def door(data, items, country):
     tax, rate = d["taxes"][c], 1 if own else d["rates"][c]
     low, high = tax["percent"]
     base, local = goods + delivery if tax["withDelivery"] else goods, goods * rate
-    added = c in shop.get("adds", [])
-    # 얼마까지는 세금이 없다는 규칙은 배달 때 세금을 낼 때의 것이다
-    free = not added and tax.get("free") is not None and local <= tax["free"]
+    added, included, unsure = (c in shop.get(name, []) for name in ("adds", "includes", "unsure"))
+    # 얼마까지는 세금이 없다는 규칙은 배달 때 세금을 낼 때의 것이다. 값에 세금이 들어 있으면 더 낼 것이 없다
+    free = included or not added and not unsure and tax.get("free") is not None and local <= tax["free"]
     return Door(
         country=country, shop=name, by=shop["by"], sign=country.sign if own else "US$", goods=goods, delivery=delivery,
-        tax_low=0 if free or not added and tax.get("free") is None else base * low / 100,
+        tax_low=0 if free or unsure or not added and tax.get("free") is None else base * low / 100,
         tax_high=0 if free else base * high / 100,
         tax_name=tax["name"], percent=f"{short(low)}%" if low == high else f"{short(low)}% to {short(high)}%",
-        free=tax.get("free"), duty=tax.get("duty"), added=added,
-        over_duty=tax.get("duty") is not None and local > tax["duty"],
+        free=tax.get("free"), duty=tax.get("duty"), added=added, included=included, unsure=unsure,
+        over_duty=not included and tax.get("duty") is not None and local > tax["duty"],
         korean=all(i["madeIn"] == "Korea" for i in items), starting=any(i.get("from") for i in items),
-        free_from=next((s[0] for s in steps if s[1] == 0 and s[0] > goods), None), rate=rate, note=shop.get("note", ""),
+        free_from=next((s[0] for s in steps if s[1] == 0 and s[0] > goods), None), rate=rate, note=shop.get("notes", {}).get(c) or shop.get("note", ""), seen=shop.get("seen", d.get("seen", "")),
     )
 
 
