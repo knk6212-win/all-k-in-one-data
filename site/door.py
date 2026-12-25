@@ -158,7 +158,7 @@ def no_door(data, item, country):
     shop = data["door"]["shops"].get(item["shop"], {})
     if country.key not in shop.get("only", [country.key]):
         return f"Not sent {country.to}"
-    return f"Not checked for {country.to.removeprefix('to ')} yet"
+    return f"Not checked for {country.to.removeprefix('to ')}"
 
 
 def price_text(item):

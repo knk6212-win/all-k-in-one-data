@@ -78,7 +78,7 @@ def same_as_app():
     # 나라마다 값을 따로 매기는 가게: 보내지 않거나 배송비를 모르면 총액이 없다
     two = sums.door(data, [own("E", canada=110), own("E", canada=30)], sums.CANADA)
     need((two.delivery, two.total) == (0, "CA$147\u2013161"), f"함께 산 옷의 총액이 앱과 다릅니다: {two.total}")
-    for thing, country, why in ((own("F", canada=899), sums.AUSTRALIA, "Not sent to Australia"), (own("E", canada=110), sums.UK, "Not checked for the UK yet"), (own("F", canada=40), sums.CANADA, "Not checked for Canada yet")):
+    for thing, country, why in ((own("F", canada=899), sums.AUSTRALIA, "Not sent to Australia"), (own("E", canada=110), sums.UK, "Not checked for the UK"), (own("F", canada=40), sums.CANADA, "Not checked for Canada")):
         need(sums.door(data, [thing], country) is None, f"모르는 총액을 지어냈습니다: {country.title}")
         need(sums.no_door(data, thing, country) == why, f"총액이 없는 까닭이 앱과 다릅니다: {sums.no_door(data, thing, country)}")
 
