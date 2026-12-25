@@ -20,7 +20,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 | `section` | `albums`, `sticks`, `beauty` |
 | `maker`, `name`, `note` | 그룹 또는 브랜드, 상품 이름, 덧붙이는 말 |
 | `price`, `from` | 미국 달러 값. 고르는 것에 따라 달라지면 `from: true` |
-| `shop`, `url` | 공식 판매처와 그 주소. 앱이 정해 둔 세 곳만 되고, 수수료 꼬리표는 받지 않습니다. |
+| `shop`, `url` | 공식 판매처와 그 주소. `tool/check.py`의 `SHOPS`에 있는 곳만 되고, 수수료 꼬리표는 받지 않습니다. 앱은 자기가 아는 판매처의 상품만 보여 줍니다. 앱 0.4.1은 Jolse를 몰라서, 그곳의 상품은 홈페이지에만 나옵니다. |
 | `madeIn`, `checkedAt` | 제조국과 그것을 확인한 곳. 화장품은 한국산(`Korea`)만 넣고, K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적습니다. |
 | `priced`, `checked` | 값을 본 날, 제조국을 확인한 날. 없으면 맨 위의 `checked` 날짜로 봅니다. |
 | `added` | 올린 날. 앱에서 2주 동안 New로 보입니다. |
@@ -37,7 +37,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 | `seen` | 배송비를 판매처의 장바구니에서 본 날 |
 | `rates` | 1달러가 그 나라 돈으로 얼마인지, 환율의 날과 출처 |
 | `taxes` | 나라마다 세금의 이름과 비율 `[가장 낮은 %, 가장 높은 %]`. `withDelivery`는 배송비에도 붙는지, `free`는 그 나라 돈으로 세금이 없는 금액, `duty`는 관세가 붙을 수 있는 금액입니다. |
-| `shops` | 판매처마다 보내는 방법(`by`)과 배송비 단계(`steps`: 상품값이 얼마부터 배송비가 얼마인지), 결제할 때 세금을 함께 받는 나라(`adds`) |
+| `shops` | 판매처마다 보내는 방법(`by`)과 배송비 단계(`steps`: 상품값이 얼마부터 배송비가 얼마인지), 결제할 때 세금을 함께 받는 나라(`adds`). 행사로 배송비가 없으면 `[[0, 0]]`으로 적고, 행사가 끝나는 날을 `site/data/facts.json`의 `offer`에 함께 적습니다. |
 
 COKODIVE의 배송비는 장바구니에 상품 하나를 담고, 배송비 계산 칸에 나라를 넣어 나온 가장 싼 값(FedEx)입니다. 택배사의 그때 요금이라 조금씩 바뀝니다.
 

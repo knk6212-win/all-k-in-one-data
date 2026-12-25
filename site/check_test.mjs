@@ -149,14 +149,15 @@ for (const b of DATA.brands) {
 /* 같은 주소를 어떻게 적어도 알아본다 */
 for (const text of SAME) {
   const v = see(text);
-  assert.equal(v.title, 'Named by COSRX and SKIN1004', text);
+  assert.equal(v.title, 'Named by COSRX, SKIN1004 and AXIS-Y', text);
   assert.equal(v.address, 'boots.com', text);
 }
 assert.equal(see('https://m.boots.com/x').address, 'm.boots.com');
 {
   const v = see('boots.com');
   assert.ok(said(v).startsWith('COSRX lists Boots as an authorised seller in the UK. SKIN1004 also lists it as one of its stores.'));
-  assert.deepEqual(v.sources.map(([t]) => t), ["COSRX's list, read on 24 Dec 2026", "SKIN1004's list, read on 24 Dec 2026"]);
+  assert.ok(said(v).includes('AXIS-Y also lists it as an authorised retail partner.'));
+  assert.deepEqual(v.sources.map(([t]) => t), ["COSRX's list, read on 24 Dec 2026", "SKIN1004's list, read on 24 Dec 2026", "AXIS-Y's list, read on 25 Dec 2026"]);
   assert.equal(see('fenwick.co.uk').title, 'Named by SKIN1004');
   assert.ok(said(see('https://uk.iherb.com/pr/x')).includes('as an authorised seller for international orders.'));
   const tiktok = see('https://www.tiktok.com/@cosrx_uk/video/7123?lang=en');
@@ -232,8 +233,12 @@ for (const [text, address] of NAMES) {
   const v = see('Sephora');
   assert.equal(v.address, null);
   assert.ok(said(v).includes('The addresses are sephora.co.uk and sephora.com/ca.'));
-  assert.ok(said(see('TK Maxx')).includes('The list gives no web address for it.'));
+  assert.ok(said(see('Miniso')).includes('The list gives no web address for it.'));
+  assert.equal(see('TK Maxx').address, 'tkmaxx.com/uk');
   assert.equal(see('cosrx').title, "COSRX's own website is cosrx.com");
+  assert.equal(see('purito').title, "Purito Seoul's own website is purito.com");
+  assert.equal(see('axis-y').title, "AXIS-Y's own website is axis-y.com");
+  assert.equal(see('jolse').title, 'Named by COSRX, SKIN1004, Purito Seoul and AXIS-Y');
 }
 for (const text of NOTHING) assert.equal(see(text).title, "We need the shop's address", text);
 

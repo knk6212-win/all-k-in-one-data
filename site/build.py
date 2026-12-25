@@ -282,6 +282,20 @@ class Site:
 <p class="small">{E(note)}{E(self.fee_note(d))}</p>
 </section>"""
 
+    def seller(self, item):
+        """파는 곳이 왜 공식인지, 그 근거와 읽은 날. 브랜드가 자기 판매처로 적은 가게면 그 브랜드의 목록을 근거로 든다."""
+        shop = self.facts["shops"][item["shop"]]
+        if item["maker"] in shop.get("named", []):
+            b = next(b for b in self.sellers["brands"] if b["name"] == item["maker"])
+            return f'{shop["text"]} {b["name"]} names it as a seller on its own website.', self.ext(b["page"], f'The list of {E(b["name"])}'), b["checked"]
+        return shop["text"], self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), self.facts["seen"]
+
+    def offer(self, shop):
+        """가게의 행사 덕분에 배송비가 없을 때, 그 행사가 끝나는 날"""
+        o = self.facts["shops"][shop].get("offer")
+        return o and (f'{self.ext(o["page"], E(shop) + " calls its free delivery a holiday offer")}. '
+                      f'It ends on {when(o["ends"])}, US Pacific time. After that the total can be higher.')
+
     def item_page(self, item):
         f, shop = self.facts["items"][item["id"]], self.facts["shops"][item["shop"]]
         name, made = self.full(item), item["madeIn"]
@@ -294,6 +308,12 @@ class Site:
             says += f' It is in Korean. {self.a("/guides/made-in-korea/", "How to read it")}.'
         saw = usd(item["price"])
         facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in f["facts"])
+        seller, proven, read = self.seller(item)
+        offer = self.offer(item["shop"])
+        ends = shop.get("offer", {}).get("ends")
+        sent = (listing(f"{usd(d.delivery)} {d.country.to}" for d in doors) if any(d.delivery for d in doors)
+                else "Nothing " + listing((d.country.to for d in doors), "or") + (f", as a holiday offer until {when(ends)}" if ends else ""))
+        fees = f'{self.ext(shop["fees"], "The delivery table of " + E(item["shop"]))}' if shop.get("fees") else f'The cart at {E(item["shop"])}'
         notes = [E(n) for n in f["notes"]]
         if f.get("parcel"):
             notes.append(f'{E(item["shop"])} counts this item as {f["parcel"]} for delivery. Two items in one order usually cost less to send than two orders. '
@@ -326,16 +346,16 @@ class Site:
 </div>
 </div>
 <h2>What it costs at your door</h2>
-<p class="measure">This is our estimate for one item on its own. The shop shows its own price and delivery cost before you pay.</p>
+<p class="measure">This is our estimate for one item on its own. The shop shows its own price and delivery cost before you pay.</p>{f'<p class="measure offer">{offer}</p>' if offer else ""}
 <div class="two">{"".join(self.door_panel(item, d) for d in doors)}</div>
 <h2>What we checked</h2>
 <table class="stack checked">
 <thead><tr><th scope="col">Question</th><th scope="col">What we found</th><th scope="col">Where and when</th></tr></thead>
 <tbody>
 <tr><th scope="row">Where was it made?</th><td data-t="What we found">{E(made)}.{says}</td><td data-t="Where and when">{proof}, {when(checked)}</td></tr>
-<tr><th scope="row">Who sells it?</th><td data-t="What we found">{E(shop["text"])}</td><td data-t="Where and when">{self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"])))}, {when(self.facts["seen"])}</td></tr>
+<tr><th scope="row">Who sells it?</th><td data-t="What we found">{E(seller)}</td><td data-t="Where and when">{proven}, {when(read)}</td></tr>
 <tr><th scope="row">What does it cost?</th><td data-t="What we found">{"From " if item.get("from") else ""}{saw}, before delivery and tax.</td><td data-t="Where and when">{E(item["shop"])}, {when(item["priced"])}</td></tr>
-<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{listing(f"{usd(d.delivery)} {d.country.to}" for d in doors)}.</td><td data-t="Where and when">The cart at {E(item["shop"])}, {when(self.data["door"]["seen"])}</td></tr>
+<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{sent}.</td><td data-t="Where and when">{fees}, {when(self.data["door"]["seen"])}</td></tr>
 </tbody>
 </table>
 <div class="sides">
@@ -412,6 +432,7 @@ SKY = {"home": "#CFE7EC", "check": "#F8E3B4", "ask": "#DAD3F0", "picks": "#F8DAD
 # 브랜드의 명단에는 있지만 우리가 봤을 때 알려 둘 것이 있는 가게
 SHOP_NOTES = {
     "Socialite Beauty": "Its web shop was not open when we looked on 25 December 2026.",
+    "Jolse": "Its pages say that SKIN1004 cannot be bought from Australia. We read that on 25 December 2026.",
 }
 
 

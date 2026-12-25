@@ -26,12 +26,16 @@ def usd(v):
     return f"US${v:.2f}"
 
 
-def span(sign, low, high, digits):
-    """'US$41–50'이나 'US$74.22'. 어림한 값은 넉넉하게, 낮은 쪽은 내리고 높은 쪽은 올린다."""
+def span(sign, low, high, digits, least=0):
+    """'US$41–50'이나 'US$74.22'. 어림한 값은 넉넉하게, 낮은 쪽은 내리고 높은 쪽은 올린다.
+
+    [least]보다 내려 적지는 않는다. 배송비가 없을 때 총액이 상품값보다 싸 보이지 않게 'US$13.50–15'로 적는다.
+    """
     if high - low < 0.005:
         return f"{sign}{high:.{digits}f}"
     a, b = math.floor(low + 1e-6), math.ceil(high - 1e-6)
-    return f"{sign}{a}" if a == b else f"{sign}{a}\u2013{b}"
+    first = f"{least:.{digits}f}" if a < least - 1e-6 else str(a)
+    return f"{sign}{first}" if first == str(b) else f"{sign}{first}\u2013{b}"
 
 
 def short(v):
@@ -68,7 +72,7 @@ class Door:
 
     @property
     def total(self):
-        return ("from " if self.starting else "") + span("US$", self.low, self.high, 2)
+        return ("from " if self.starting else "") + span("US$", self.low, self.high, 2, self.goods)
 
     @property
     def local(self):

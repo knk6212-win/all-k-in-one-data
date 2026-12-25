@@ -23,6 +23,16 @@
    "kind": "Korean beauty store",
    "text": "OLIVE YOUNG Global is the overseas shop of OLIVE YOUNG, a Korean chain of health and beauty stores. It sells many brands.",
    "delivery": "Delivery costs US$25 and is free from US$60. The shop expects a parcel to take 8 to 11 days to Canada and 7 to 9 days to Australia. It adds Australian GST when you pay. For Canada, tax is due on delivery."
+  },
+  "Jolse": {
+   "site": "jolse.com",
+   "home": "https://jolse.com/",
+   "kind": "Korean online beauty shop",
+   "text": "Jolse is an online shop in Suwon, Korea, that sends Korean skincare and make-up abroad. It sells many brands.",
+   "named": ["COSRX", "Purito Seoul", "AXIS-Y"],
+   "fees": "https://jolse.com/shipping_notice.html",
+   "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html"},
+   "delivery": "Standard delivery was free when we looked. That is a holiday offer, and it ends on 30 December 2026 (US Pacific time). We do not know the usual cost yet, so look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
   }
  },
  "items": {
@@ -398,6 +408,114 @@
    "notes": ["US$18.70 was a sale price. The shop gave US$22.00 as the regular one.", "“Madagascar” is about the plant. The product was made in Korea."],
    "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA250127893",
    "says": "South Korea"
+  },
+  "cosrx-snail-96-essence": {
+   "kind": "Skincare",
+   "what": "An essence made mostly of snail secretion filtrate.",
+   "listed": "COSRX Advanced Snail 96 Mucin Power Essence 100ml",
+   "facts": [["Size", "100 ml"], ["First ingredients", "Snail secretion filtrate, betaine, butylene glycol"], ["Fragrance", "Not on the ingredient list"]],
+   "notes": ["US$20.00 was a sale price. The shop gave US$25.00 as the regular one.", "The main ingredient comes from snails, so it is not vegan."],
+   "proof": "https://jolse.com/product/cosrx-advanced-snail-96-mucin-power-essence-100ml/3368/",
+   "says": "Made in Korea"
+  },
+  "cosrx-snail-92-cream": {
+   "kind": "Skincare",
+   "what": "A face cream made mostly of snail secretion filtrate. This one comes in a tube.",
+   "listed": "COSRX Advanced Snail 92 All In One Cream Tube Type 100g",
+   "facts": [["Size", "100 g"], ["First ingredients", "Snail secretion filtrate, betaine, caprylic/capric triglyceride"]],
+   "notes": ["US$20.80 was a sale price. The shop gave US$26.00 as the regular one.", "The main ingredient comes from snails, so it is not vegan."],
+   "proof": "https://jolse.com/product/cosrx-advanced-snail-92-all-in-one-cream-tube-type-100g/70090/",
+   "says": "Made in Korea"
+  },
+  "cosrx-low-ph-cleanser": {
+   "kind": "Skincare",
+   "what": "A gel to wash your face with.",
+   "listed": "COSRX Low pH Good Morning Gel Cleanser 150ml",
+   "facts": [["Size", "150 ml"], ["First ingredients", "Water, cocamidopropyl betaine, sodium lauroyl methyl isethionate"]],
+   "notes": ["US$13.50 was a sale price. The shop gave US$18.00 as the regular one.", "It contains tea tree leaf oil and betaine salicylate. Leave it out if your skin has reacted to one of them."],
+   "proof": "https://jolse.com/product/cosrx-low-ph-good-morning-gel-cleanser-150ml/59065/",
+   "says": "Made in Korea"
+  },
+  "cosrx-hyaluronic-cream": {
+   "kind": "Skincare",
+   "what": "A face cream with hyaluronic acid. Its first ingredient is water from sea buckthorn, a plant with orange berries.",
+   "listed": "COSRX HYALURONIC ACID INTENSIVE CREAM 100ml",
+   "facts": [["Size", "100 ml"], ["First ingredients", "Sea buckthorn water, glycerin, butylene glycol"]],
+   "notes": ["US$17.50 was a sale price. The shop gave US$25.00 as the regular one."],
+   "proof": "https://jolse.com/product/cosrx-hyaluronic-acid-intensive-cream-100ml/3393/",
+   "says": "Made in Korea"
+  },
+  "cosrx-propolis-toner": {
+   "kind": "Skincare",
+   "what": "A toner whose first ingredient is an extract of propolis, which bees make.",
+   "listed": "COSRX Full Fit Propolis Synergy Toner 150ml",
+   "facts": [["Size", "150 ml"], ["First ingredients", "Propolis extract, butylene glycol, betaine"]],
+   "notes": ["US$19.55 was a sale price. The shop gave US$23.00 as the regular one.", "It contains propolis and honey extract. Do not use it if you are allergic to anything that comes from bees."],
+   "proof": "https://jolse.com/product/cosrx-full-fit-propolis-synergy-toner-150ml/30828/",
+   "says": "Made in Korea"
+  },
+  "cosrx-6-peptide-serum": {
+   "kind": "Skincare",
+   "what": "A serum with peptides and niacinamide.",
+   "listed": "COSRX The 6 Peptide Skin Booster Serum 150ml",
+   "facts": [["Size", "150 ml"], ["First ingredients", "Water, dipropylene glycol, glycerin"]],
+   "notes": ["US$20.30 was a sale price. The shop gave US$29.00 as the regular one."],
+   "proof": "https://jolse.com/product/cosrx-the-6-peptide-skin-booster-serum-150ml/70087/",
+   "says": "Made in Korea"
+  },
+  "cosrx-rice-sleeping-mask": {
+   "kind": "Skincare",
+   "what": "A face mask to leave on overnight and wash off in the morning. Its first ingredient is rice extract.",
+   "listed": "COSRX Ultimate Nourishing Rice Overnight Spa Mask 60ml",
+   "facts": [["Size", "60 ml"], ["First ingredients", "Rice extract, butylene glycol, glycerin"], ["Fragrance", "Not on the ingredient list"]],
+   "notes": ["US$15.30 was a sale price. The shop gave US$18.00 as the regular one."],
+   "proof": "https://jolse.com/product/cosrx-ultimate-nourishing-rice-overnight-spa-mask-60ml/6133/",
+   "says": "Made in Korea"
+  },
+  "purito-bamboo-panthenol-cream": {
+   "kind": "Skincare",
+   "what": "A face cream with 10% panthenol.",
+   "listed": "PURITO Seoul Mighty Bamboo Panthenol Cream 100ml",
+   "facts": [["Size", "100 ml"], ["First ingredients", "Water, panthenol (10%), squalane"], ["Fragrance", "Not on the ingredient list"]],
+   "notes": ["US$15.99 was a sale price. The shop gave US$23.00 as the regular one.", "Some packs say “Skin barrier” and others “Moisture barrier”. According to the shop's page, Purito Seoul confirms that they are the same product."],
+   "proof": "https://jolse.com/product/purito-seoul-mighty-bamboo-panthenol-cream-100ml/78071/",
+   "says": "Made in Korea"
+  },
+  "purito-centella-serum-unscented": {
+   "kind": "Skincare",
+   "what": "The unscented version of a serum with an extract of centella, a plant that is also called cica.",
+   "listed": "Purito SEOUL Wonder Releaf Centella Serum Unscented 60ml",
+   "facts": [["Size", "60 ml"], ["First ingredients", "Water, glycerin, dipropylene glycol"], ["Fragrance", "Not on the ingredient list"]],
+   "notes": ["US$15.99 was a sale price. The shop gave US$23.00 as the regular one.", "The shop also sells a serum with nearly the same name that is not marked as unscented. Read the whole name before you order."],
+   "proof": "https://jolse.com/product/purito-seoul-wonder-releaf-centella-serum-unscented-60ml/45192/",
+   "says": "Made in Korea"
+  },
+  "purito-oat-gel-cream": {
+   "kind": "Skincare",
+   "what": "A gel cream for the face. 77% of it is water from oat seeds.",
+   "listed": "PURITO Oat-in Calming Gel Cream 100ml",
+   "facts": [["Size", "100 ml"], ["First ingredients", "Oat seed water (77%), butylene glycol, glycerin"], ["Fragrance", "Not on the ingredient list"]],
+   "notes": ["US$14.99 was a sale price. The shop gave US$23.00 as the regular one.", "Do not use it if you are allergic to oats.", "The shop's page says to keep it away from the eyes and lips."],
+   "proof": "https://jolse.com/product/purito-oat-in-calming-gel-cream-100ml/44414/",
+   "says": "Made in Korea"
+  },
+  "axis-y-dark-spot-serum": {
+   "kind": "Skincare",
+   "what": "A serum with 5% niacinamide and squalane.",
+   "listed": "AXIS-Y Dark Spot Correcting Glow Serum 50ml",
+   "facts": [["Size", "50 ml"], ["Named on the tube", "Niacinamide 5%, squalane, sea buckthorn fruit extract"]],
+   "notes": ["US$16.80 was a sale price. The shop gave US$24.00 as the regular one.", "The name is the brand's. We cannot tell you what the serum will do for your skin.", "The shop's page has no ingredient list. If you avoid certain ingredients, ask the shop or look on the brand's own website before you order."],
+   "proof": "https://jolse.com/product/axis-y-dark-spot-correcting-glow-serum-50ml/41109/",
+   "says": "Made in Korea"
+  },
+  "axis-y-mugwort-pack": {
+   "kind": "Skincare",
+   "what": "A clay mask with mugwort. You leave it on for about 15 minutes and wash it off with lukewarm water.",
+   "listed": "AXIS-Y Mugwort Pore Clarifying Wash Off Pack 100ml",
+   "facts": [["Size", "100 ml"], ["First ingredients", "Mugwort extract, kaolin, dipropylene glycol"], ["Also in it", "Adzuki bean powder, rosemary leaf oil"], ["Other sizes", "50 ml, US$11.20"]],
+   "notes": ["US$16.80 was a sale price. The shop gave US$24.00 as the regular one.", "Keep it away from your eyes and mouth."],
+   "proof": "https://jolse.com/product/axis-y-mugwort-pore-clarifying-wash-off-pack-100ml/41111/",
+   "says": "Made in Korea"
   }
  },
  "together": {

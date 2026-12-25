@@ -176,6 +176,71 @@
     {"name": "Stylevana", "at": ["stylevana.com"], "url": "https://www.stylevana.com/en_US/brands/skin1004.html"},
     {"name": "YesStyle", "at": ["yesstyle.com"], "url": "https://www.yesstyle.com/en/skin1004/list.html/bpt.299_bid.321173"}
    ]
+  },
+  {
+   "name": "Purito Seoul", "site": "purito.com", "page": "https://purito.com/help/stores/online/", "says": "one of its international partners", "checked": "2026-12-25", "also": ["Purito"],
+   "shops": [
+    {"name": "ASOS", "in": "uk", "at": ["asos.com"], "url": "https://www.asos.com/search/?q=purito"},
+    {"name": "GlowySkin", "in": "uk", "at": ["glowyskinshop.com"], "url": "https://glowyskinshop.com/collections/purito"},
+    {"name": "PURESEOUL", "in": "uk", "at": ["pureseoul.co.uk"], "url": "https://pureseoul.co.uk/pages/search-results-page?q=purito"},
+    {"name": "Sephora", "in": "uk", "at": ["sephora.co.uk"], "url": "https://www.sephora.co.uk/brands/Purito"},
+    {"name": "Skin Cupid", "in": "uk", "at": ["skincupid.co.uk"], "url": "https://www.skincupid.co.uk/search?type=product&q=purito"},
+    {"name": "Skinsider", "in": "uk", "at": ["skinsider.co.uk"], "url": "https://skinsider.co.uk/brands/purito/"},
+    {"name": "Kiokii and…", "in": "canada", "at": ["kiokii.com"], "url": "https://kiokii.com/search?q=purito", "also": ["Kiokii"]},
+    {"name": "Kiyoko", "in": "canada", "at": ["kiyoko.ca"], "url": "https://kiyoko.ca/search?q=purito"},
+    {"name": "Sukoshi Mart", "in": "canada", "at": ["sukoshimart.com"], "url": "https://sukoshimart.com/search?q=purito", "also": ["Sukoshi"]},
+    {"name": "Boniik", "in": "australia", "at": ["boniik.com.au"], "url": "https://boniik.com.au/search?q=purito"},
+    {"name": "Lila Beauty", "in": "australia", "at": ["lilabeauty.com.au"], "url": "https://lilabeauty.com.au/collections/purito"},
+    {"name": "Jolse", "at": ["jolse.com"], "url": "https://jolse.com/product/search.html?keyword=purito"},
+    {"name": "OLIVE YOUNG Global", "at": ["global.oliveyoung.com"], "url": "https://global.oliveyoung.com/display/page/brand-page?brandNo=B01347", "also": ["Olive Young"]},
+    {"name": "StyleKorean", "at": ["stylekorean.com"], "url": "https://www.stylekorean.com/brands/604/Purito%20Seoul"},
+    {"name": "Stylevana", "at": ["stylevana.com"], "url": "https://www.stylevana.com/en_US/catalogsearch/result/?q=purito"},
+    {"name": "YesStyle", "at": ["yesstyle.com"], "url": "https://www.yesstyle.com/en/list.html?q=purito&bpt=48"}
+   ]
+  },
+  {
+   "name": "AXIS-Y", "site": "axis-y.com", "page": "https://www.axis-y.com/pages/retailers", "says": "an authorised retail partner", "checked": "2026-12-25",
+   "shops": [
+    {"name": "ASOS", "in": "uk", "at": ["asos.com"], "url": "https://www.asos.com/search/?q=axis-y"},
+    {"name": "Beauty & Seoul", "in": "uk", "at": ["beautyandseoul.co.uk"], "url": "https://beautyandseoul.co.uk/collections/axis-y"},
+    {"name": "Boots", "in": "uk", "at": ["boots.com"], "url": "https://www.boots.com/axis-y"},
+    {"name": "Glam Touch", "in": "uk"},
+    {"name": "Justmylook", "in": "uk", "at": ["justmylook.com"], "url": "https://www.justmylook.com/axis-y-m811", "also": ["Just My Look"]},
+    {"name": "K-Miso", "in": "uk", "at": ["kmisobeauty.co.uk"], "url": "https://www.kmisobeauty.co.uk/collections/axis-y"},
+    {"name": "Notino", "in": "uk", "at": ["notino.co.uk"], "url": "https://www.notino.co.uk/axis-y/"},
+    {"name": "PURESEOUL", "in": "uk", "at": ["pureseoul.co.uk"], "url": "https://pureseoul.co.uk/collections/axis-y"},
+    {"name": "Sainsbury's", "in": "uk", "at": ["sainsburys.co.uk"], "url": "https://www.sainsburys.co.uk/gol-ui/groceries"},
+    {"name": "Selfridges", "in": "uk", "at": ["selfridges.com"]},
+    {"name": "Sephora", "in": "uk", "at": ["sephora.co.uk"], "url": "https://www.sephora.co.uk/brands/Axis-Y"},
+    {"name": "Skin Cupid", "in": "uk", "at": ["skincupid.co.uk"], "url": "https://www.skincupid.co.uk/collections/axis-y"},
+    {"name": "Skinsider", "in": "uk", "at": ["skinsider.co.uk"], "url": "https://skinsider.co.uk/brands/axis-y/", "also": ["Likeskin"]},
+    {"name": "Space NK", "in": "uk", "at": ["spacenk.com"], "url": "https://www.spacenk.com/uk/home"},
+    {"name": "TK Maxx", "in": "uk", "at": ["tkmaxx.com/uk"], "url": "https://www.tkmaxx.com/uk/en/", "also": ["TJ Maxx"]},
+    {"name": "Costco", "in": "canada"},
+    {"name": "Kiokii and…", "in": "canada", "at": ["kiokii.com"], "url": "https://kiokii.com/collections/axis-y", "also": ["Kiokii"]},
+    {"name": "Kiyoko", "in": "canada", "at": ["kiyoko.com"], "url": "https://www.kiyoko.com/collections/axis-y", "also": ["Kiyoko Beauty"]},
+    {"name": "Mikaela Beauty", "in": "canada", "at": ["mikaela-beauty.com"], "url": "https://www.mikaela-beauty.com/collections/axis-y"},
+    {"name": "Miniso", "in": "canada"},
+    {"name": "Shoppers Drug Mart", "in": "canada"},
+    {"name": "Sukoshi Mart", "in": "canada", "at": ["sukoshimart.com"], "url": "https://sukoshimart.com/collections/axis-y", "also": ["Sukoshi"]},
+    {"name": "Adore Beauty", "in": "australia", "at": ["adorebeauty.com.au"]},
+    {"name": "Beauty Amora", "in": "australia", "at": ["beautyamora.com.au"], "url": "https://www.beautyamora.com.au/brands/axis-y.html"},
+    {"name": "Boniik", "in": "australia", "at": ["boniik.com.au"], "url": "https://boniik.com.au/search?q=axis-y"},
+    {"name": "Chemist Warehouse", "in": "australia", "at": ["chemistwarehouse.com.au"]},
+    {"name": "Kanvas Beauty", "in": "australia", "at": ["kanvasbeauty.com.au"], "url": "https://www.kanvasbeauty.com.au/collections/axis-y"},
+    {"name": "Kbeauty Australia", "in": "australia", "at": ["kbeautyaustralia.com.au"], "url": "https://kbeautyaustralia.com.au/brands/a-c/axis-y/"},
+    {"name": "La Cosmetique", "in": "australia", "at": ["lacosmetique.com.au"], "url": "https://lacosmetique.com.au/collections/axis-y"},
+    {"name": "Lila Beauty", "in": "australia", "at": ["lilabeauty.com.au"], "url": "https://lilabeauty.com.au/collections/axis-y"},
+    {"name": "MYER", "in": "australia", "at": ["myer.com.au"], "url": "https://www.myer.com.au/b/AXIS-Y"},
+    {"name": "Nudie Glow", "in": "australia", "at": ["nudieglow.com"], "url": "https://nudieglow.com/collections/axis-y"},
+    {"name": "W Cosmetics", "in": "australia", "at": ["wcosmetics.com.au"], "url": "https://wcosmetics.com.au/collections/axis-y"},
+    {"name": "iHerb", "at": ["iherb.com"]},
+    {"name": "Jolse", "at": ["jolse.com"], "url": "https://jolse.com/category/axis-y/2379/"},
+    {"name": "OLIVE YOUNG Global", "at": ["global.oliveyoung.com"], "url": "https://global.oliveyoung.com/display/page/brand-page?brandNo=B00999", "also": ["Olive Young"]},
+    {"name": "StyleKorean", "at": ["stylekorean.com"], "url": "https://www.stylekorean.com/brands/395/axis-y"},
+    {"name": "Stylevana", "at": ["stylevana.com"], "url": "https://www.stylevana.com/en_US/brands/axis-y.html"},
+    {"name": "YesStyle", "at": ["yesstyle.com"], "url": "https://www.yesstyle.com/en/list.html?q=axis-y&bpt=48"}
+   ]
   }
  ]
 }

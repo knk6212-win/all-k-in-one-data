@@ -585,7 +585,7 @@
     if (other) return other();
     if (by.length) return ofNames(by);
     for (const b of data.brands) {
-      if (longestIn([b.name], said) === 0) continue;
+      if (longestIn([b.name, ...(b.also || [])], said) === 0) continue;
       return {
         mark: 'named',
         title: b.name + '\'s own website is ' + b.site,

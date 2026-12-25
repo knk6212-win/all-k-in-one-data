@@ -294,6 +294,7 @@ table + table { margin-top: 30px; }
 .agency { margin: 0; padding: 22px; border-radius: 24px; background: var(--hanji); }
 .agency p, .agency details { margin-top: 8px; }
 .agency .address { margin-top: 2px; }
+.offer { padding: 10px 16px; border-left: 5px solid #F0A95B; border-radius: 0 10px 10px 0; background: #FDF1DF; }
 .flag { display: inline-block; margin: 0 0 8px; padding: 4px 12px; border-radius: 10px; background: #FCDFC2; color: var(--ink); font-weight: 700; font-size: .94rem; }
 summary { cursor: pointer; font-weight: 700; }
 .sellers { list-style: none; padding: 0; margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }

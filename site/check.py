@@ -38,7 +38,7 @@ def same_as_app():
     data = {"door": {
         "rates": {"uk": 0.7845, "canada": 1.4377, "australia": 1.5396},
         "taxes": {"uk": uk, "canada": canada, "australia": australia},
-        "shops": {"A": {"by": "FedEx"}, "B": {"by": "Korea Post", "steps": [[0, 5], [50, 0]]}, "C": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]}}}}
+        "shops": {"A": {"by": "FedEx"}, "B": {"by": "Korea Post", "steps": [[0, 5], [50, 0]]}, "C": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]}, "D": {"by": "Courier", "steps": [[0, 0]]}}}}
 
     def item(shop, price, **more):
         return {"shop": shop, "price": price, "madeIn": "Korea", **more}
@@ -55,6 +55,8 @@ def same_as_app():
         (item("C", 17.59, **{"from": True}), sums.CANADA, "from US$43\u201346", "CA$62\u201366", "US$0.88 to US$2.64"),
         (item("B", 18), sums.UK, "US$23\u201328", "\u00a318\u201322", "up to US$4.60"),
         (item("A", 13.9, send=ten), sums.CANADA, "US$23.90", "CA$34", "US$0.00"),
+        (item("D", 13.5), sums.AUSTRALIA, "US$13.50\u201315", "A$20\u201323", "up to US$1.35"),
+        (item("D", 20.8), sums.CANADA, "US$21\u201324", "CA$31\u201335", "US$1.04 to US$3.12"),
     ):
         d = sums.door(data, [thing], country)
         got = (d.total, d.local, d.tax_text)
@@ -201,7 +203,8 @@ def main():
         need(json.loads((a.app / "assets/data/sellers.json").read_text(encoding="utf-8")) == sellers, "판매처 명단이 앱의 것과 다릅니다")
 
     # 제조국의 근거가 적어 둔 곳의 주소인지, 상품이 정해 둔 판매처로 이어지는지
-    hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr"}
+    hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr", "Jolse": "jolse.com"}
+    brands = {b["name"]: b for b in sellers["brands"]}
     for i in data["items"]:
         f = facts["items"].get(i["id"])
         if not f:
@@ -214,6 +217,10 @@ def main():
         host = urllib.parse.urlparse(i["url"]).hostname or ""
         need(host == site or host.endswith("." + site), f"{i['id']}: 상품 주소({host})가 {site}의 것이 아닙니다")
         need(i["section"] != "beauty" or i["madeIn"] == "Korea", f"{i['id']}: 한국산이 아닌 화장품")
+        # 브랜드가 적어 둔 가게는 그 브랜드의 상품만 이어 준다
+        if "named" in facts["shops"][i["shop"]]:
+            b = brands.get(i["maker"], {"shops": []})
+            need(i["maker"] in facts["shops"][i["shop"]]["named"] and any(x["name"] == i["shop"] for x in b["shops"]), f"{i['id']}: {i['maker']}이(가) {i['shop']}을(를) 판매처로 적었는지 확인하지 않았습니다")
 
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t).resolve()
@@ -245,6 +252,10 @@ def main():
     old = (datetime.date.today() - datetime.date.fromisoformat(site.seen)).days
     if old > 10:
         print(f"값을 본 지 {old}일이 지났습니다. 값과 배송비, 환율을 다시 보세요.")
+    for name, shop in facts["shops"].items():
+        ends = shop.get("offer", {}).get("ends")
+        if ends and datetime.date.today() > datetime.date.fromisoformat(ends):
+            print(f"{name}의 배송비 행사가 {ends}에 끝났습니다. 배송비(products.json의 door와 delivery, facts.json의 delivery와 offer)를 다시 보세요.")
     if wrong:
         print("\n".join(f"- {w}" for w in dict.fromkeys(wrong)))
         sys.exit(1)

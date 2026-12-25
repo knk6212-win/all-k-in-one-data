@@ -26,6 +26,10 @@ ACCC = "https://www.accc.gov.au/consumers/buying-products-and-services/buying-on
 COKO_REFUND = "https://cokodive.com/policies/refund-policy"
 HARU_REFUND = "https://haruharuwonder.com/policies/refund-policy"
 OLIVE_REFUND = "https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=12"
+JOLSE_REFUND = "https://jolse.com/article/faq/3/130701/"
+JOLSE_CANCEL = "https://jolse.com/article/faq/3/133957/"
+JOLSE_HELP = "https://jolse.com/shopinfo/guide.html"
+JOLSE_CUSTOMS = "https://jolse.com/article/faq/3/130700/"
 ALLERGENS = "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%ED%99%94%EC%9E%A5%ED%92%88%EC%82%AC%EC%9A%A9%ED%95%A0%EB%95%8C%EC%9D%98%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD%EB%B0%8F%EC%95%8C%EB%A0%88%EB%A5%B4%EA%B8%B0%EC%9C%A0%EB%B0%9C%EC%84%B1%EB%B6%84%ED%91%9C%EC%8B%9C%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%A0%95"
 WEVERSE = "https://shop.weverse.io/en/shop/USD/artists/"
 SMTOWN = "https://en.smtownandstore.com/product/detail.html?product_no="
@@ -49,7 +53,7 @@ GUIDES = [
     ("korean-skincare-sellers", "How to check a seller of Korean skincare",
      "Use the list that the brand itself publishes.", "bride"),
     ("problem-with-an-order", "When a parcel is late, damaged or wrong",
-     "What three Korean shops ask for, and how long you have.", "hurt"),
+     "What four Korean shops ask for, and how long you have.", "hurt"),
 ]
 
 
@@ -135,7 +139,7 @@ def home(s):
 <section class="app">
 <div>
 <h2>There is an Android app too</h2>
-<p class="measure">The app has the same list and the same shop check. It can also tell you when a group you picked gets a new item, and when an item you saved gets cheaper or is back in stock.</p>
+<p class="measure">The app has most of this list and the same kind of shop check. It can also tell you when a group you picked gets a new item, and when an item you saved gets cheaper or is back in stock.</p>
 <p class="measure">It is in private testing now, so you cannot download it yet. It will open first in Canada and Australia.</p>
 <p class="small">The screens show sample items.</p>
 </div>
@@ -149,6 +153,14 @@ def home(s):
     s.write("/", "All K in One: K-pop goods and skincare made in Korea",
             "K-pop albums, light sticks and skincare made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
             body, head=head, sky="home", kind="home")
+
+
+def read_on(brands):
+    """브랜드의 목록을 읽은 날. 이틀에 걸쳐 읽었으면 '24 and 25 December 2026'"""
+    days = sorted({b["checked"] for b in brands})
+    if len(days) == 2 and days[0][:7] == days[1][:7]:
+        return f'<time datetime="{days[0]}">{int(days[0][8:])}</time> and {when(days[1])}'
+    return listing(when(d) for d in days)
 
 
 def guide_list(s, level=3):
@@ -166,7 +178,8 @@ def items(s):
     for key, (short, face, name) in SECTIONS.items():
         mine = [i for i in s.data["items"] if i["section"] == key]
         jump += f'<li><a href="#{key}">{s.img(face, 68, 68, lazy=False)}<span>{short}</span></a></li>'
-        lists += (f'<section id="{key}"><h2>{name} <span class="count">{len(mine)} items</span></h2>'
+        offers = "".join(f'<p class="measure offer">{s.offer(shop)}</p>' for shop in s.facts["shops"] if s.offer(shop) and any(i["shop"] == shop for i in mine))
+        lists += (f'<section id="{key}"><h2>{name} <span class="count">{len(mine)} items</span></h2>{offers}'
                   f'<ul class="grid four">{"".join(s.card(i) for i in mine)}</ul></section>')
     bundle = s.data["bundle"]
     pair = [s.items[i] for i in bundle["items"]]
@@ -225,15 +238,15 @@ def shops(s):
 </section>
 <section id="skincare">
 <h2>Shops that skincare brands name</h2>
-<p class="measure">{listing(b["name"] for b in brands)} each publish the shops that sell their products: {pages}. We read both pages on {when(brands[0]["checked"])}. COSRX calls these shops authorised sellers. SKIN1004 calls them its stores. The links are the ones that the brands give.</p>
-<p class="measure">A brand speaks only for its own products. If COSRX names a shop, that says nothing about other brands there. Some of these shops also host other sellers, so check who sells the item. {s.a("/guides/korean-skincare-sellers/", "How to check a seller")}</p>
+<p class="measure">These brands publish the shops that sell their products: {pages}. We read their lists on {read_on(brands)}. COSRX calls the shops authorised sellers, and AXIS-Y calls them authorised retail partners. Purito Seoul speaks of its international partners, and SKIN1004 of its stores. The links are the ones that the brands give.</p>
+<p class="measure">A brand speaks only for its own products. If COSRX names a shop, that says nothing about other brands there. Some of these shops also host other sellers, so check who sells the item. We left Amazon out for that reason. {s.a("/guides/korean-skincare-sellers/", "How to check a seller")}</p>
 <h3 id="canada">Canada <span class="count">{n["canada"]} shops</span></h3>
 {s.shop_rows("canada")}
 <h3 id="australia">Australia <span class="count">{n["australia"]} shops</span></h3>
 {s.shop_rows("australia")}
 <h3 id="international">Shops that send to many countries <span class="count">{n[None]} shops</span></h3>
 {s.shop_rows(None)}
-<p class="measure small">Both brands also name shops in the UK and in other countries. You can see them on the brands' own pages.</p>
+<p class="measure small">The brands also name shops in the UK and in other countries. You can see them on the brands' own pages.</p>
 </section>
 <section class="plain" id="meaning">
 <h2>What this page can and cannot tell you</h2>
@@ -308,7 +321,7 @@ def cost(s):
 <p class="small">Amounts are in US dollars, as the shops charge them. Where we cannot tell how much tax you will pay, we show the lowest and the highest total.</p>
 <h2 id="delivery">Delivery goes by weight, or it has one price</h2>
 <p>COKODIVE, which sells K-pop goods, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
-<p>The two beauty shops on our list charge one price for a parcel. haruharu wonder asks US$5 by Korea Post, and nothing from US$50. OLIVE YOUNG Global asks US$25, and nothing from US$60.</p>
+<p>The three beauty shops on our list have one price for a parcel. haruharu wonder asks US$5 by Korea Post, and nothing from US$50. OLIVE YOUNG Global asks US$25, and nothing from US$60. Jolse asked nothing for standard delivery when we looked, as a holiday offer that ends on {when(s.facts["shops"]["Jolse"]["offer"]["ends"])} (US Pacific time).</p>
 <h2 id="one-parcel">One parcel costs less than two</h2>
 <p>We put two albums in one cart: {E(s.full(a1))} and {E(s.full(a2))}. Then we compared that with sending them one by one. We did the same with a light stick and its cradle.</p>
 <table class="stack"><thead><tr><th scope="col">Delivery by COKODIVE</th><th scope="col">In one parcel</th><th scope="col">In two parcels</th><th scope="col">You save</th></tr></thead><tbody>
@@ -326,13 +339,13 @@ def cost(s):
 <p><b>Handling fee:</b> Canada Post adds CA$9.95 to each parcel that it collects tax for. Couriers set their own fees. These fees are not in our totals.</p>
 <h2 id="australia">Tax in Australia</h2>
 <p><b>Up to A$1,000:</b> there is generally nothing to pay at the border. The shop may add 10% GST when you pay. A shop that sells A$75,000 or more a year to Australia has to do that, and the 10% is on the price with delivery.</p>
-<p>Of the shops on our list, OLIVE YOUNG Global says that it adds GST. COKODIVE and haruharu wonder say that tax is not in their prices. That is why some of our totals for Australia have a lowest and a highest amount.</p>
+<p>Of the shops on our list, OLIVE YOUNG Global says that it adds GST. COKODIVE, haruharu wonder and Jolse say that tax is not in their prices. That is why some of our totals for Australia have a lowest and a highest amount.</p>
 <p><b>Above A$1,000:</b> you need an import declaration, and you pay duty, GST and charges at the border.</p>
 <h2 id="before">Before you pay</h2>
 <ul class="ticks">
 <li>Put the item in the cart and enter your own address. The delivery cost you see there is the real one.</li>
 <li>Look at who delivers it. In Canada that decides which handling fee you may get.</li>
-<li>Check the currency. All three shops show prices in US dollars, and your bank uses its own rate and may add a fee. We use the daily rates of the {E(fx["from"])}: US$1 was CA${fx["canada"]} and A${fx["australia"]} on {when(fx["day"])}.</li>
+<li>Check the currency. All four shops show prices in US dollars, and your bank uses its own rate and may add a fee. We use the daily rates of the {E(fx["from"])}: US$1 was CA${fx["canada"]} and A${fx["australia"]} on {when(fx["day"])}.</li>
 <li>Keep the order confirmation. It shows what you paid if customs asks.</li>
 </ul>
 <p class="small">This is general information, not tax advice.</p>"""
@@ -441,9 +454,9 @@ def skincare(s):
     both = [n for c in ("canada", "australia", None) for n, by in s.brand_shops(c) if len(by) > 1]
     some = [n for n in ("T&T Supermarket", "Adore Beauty", "Chemist Warehouse", "YesStyle") if n in both]
     body = f"""<h2 id="list">Use the brand's own list</h2>
-<p>Some brands publish the shops that sell their products, country by country. That list is the best evidence you can get without asking the brand. Two brands that do this are COSRX and SKIN1004. On {when(brands[0]["checked"])} their pages named this many shops:</p>
+<p>Some brands publish the shops that sell their products, country by country. That list is the best evidence you can get without asking the brand. Four brands that do this are {listing(b["name"] for b in brands)}. On {read_on(brands)} their pages named this many shops, not counting Amazon:</p>
 <table class="stack"><thead><tr><th scope="col">Brand</th><th scope="col">Canada</th><th scope="col">Australia</th><th scope="col">Sends to many countries</th></tr></thead><tbody>{rows}</tbody></table>
-<p>You can see every one of these shops on our {s.a("/shops/#skincare", "Official shops")} page. {len(both)} of them are on both lists, for example {E(listing(some))}.</p>
+<p>You can see every one of these shops on our {s.a("/shops/#skincare", "Official shops")} page. {len(both)} of them are on more than one list, for example {E(listing(some))}.</p>
 <p>For another brand, look at the bottom of its website for a link such as \u201cStores\u201d, \u201cStockists\u201d or \u201cWhere to buy\u201d. If there is none, write to the brand and ask.</p>
 <h2 id="one-brand">A list covers one brand</h2>
 <p>If COSRX names a shop, you know something about COSRX in that shop. You do not know anything about the other brands on its shelves. We follow the same rule: when we link to a shop because a brand names it, we do so only for that brand's products.</p>
@@ -638,24 +651,25 @@ def trouble(s):
     body = f"""<h2 id="film">Film it while you open it</h2>
 <p>{s.ext(COKO_REFUND, "COKODIVE")} asks for a video of you opening the parcel. Without one it may not look into your claim. A video helps with any other shop too. Show the label on the closed parcel first, and then each item as you take it out.</p>
 <h2 id="rules">What the shops say</h2>
-<p>These are the three shops on our list, as we read their pages on {when(READ)}:</p>
+<p>These are the four shops on our list, as we read their pages on {when(READ)}:</p>
 <table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">Damaged, wrong or missing</th><th scope="col">What it wants from you</th><th scope="col">You changed your mind</th></tr></thead><tbody>
 <tr><th scope="row">{s.ext(COKO_REFUND, "COKODIVE")}</th><td data-t="Damaged, wrong or missing">Tell it within 10 days of delivery</td><td data-t="What it wants from you">An email with the order number, the items and the reason, and the video</td><td data-t="You changed your mind">Tell it within 10 days. The cost of the way back comes off your refund, and the first delivery cost is lost</td></tr>
 <tr><th scope="row">{s.ext(HARU_REFUND, "haruharu wonder")}</th><td data-t="Damaged, wrong or missing">Tell it at once</td><td data-t="What it wants from you">An email. Do not send anything back before it agrees</td><td data-t="You changed your mind">It does not take back beauty products</td></tr>
 <tr><th scope="row">{s.ext(OLIVE_REFUND, "OLIVE YOUNG Global")}</th><td data-t="Damaged, wrong or missing">Tell it as soon as you can, and within 30 days</td><td data-t="What it wants from you">A 1:1 inquiry on its website, with the order number and photos. If the item is a wrong one, a photo of the label on the parcel too</td><td data-t="You changed your mind">No returns and no exchanges</td></tr>
+<tr><th scope="row">{s.ext(JOLSE_REFUND, "Jolse")}</th><td data-t="Damaged, wrong or missing">Tell it within 7 days of delivery</td><td data-t="What it wants from you">An email or a 1:1 inquiry with the order number, photos of everything that came, a photo or video of the damage, and the label on the parcel</td><td data-t="You changed your mind">No returns. That is also the rule if you ordered the wrong item</td></tr>
 </tbody></table>
-<p>If COKODIVE finds that you are right, you get a new one or your money back. OLIVE YOUNG Global pays for the return if it accepts your request. The money goes back the way you paid. Depending on the shop, that can take up to 15 business days.</p>
+<p>If COKODIVE finds that you are right, you get a new one or your money back. OLIVE YOUNG Global pays for the return if it accepts your request. Jolse pays you back once the item is in Korea again, and it does not take back anything that has been opened. The money goes back the way you paid. Depending on the shop, that can take up to 15 business days.</p>
 <p>Have you changed your mind about a cheap album? COKODIVE does not take back an item that costs less than half of the return fee.</p>
 <h2 id="cancel">If you want to cancel</h2>
-<p>Write at once. COKODIVE pays back the full amount as long as it has not packed or sent the order. At haruharu wonder you can cancel a pre-order until it is sent. After that, the rules for returns apply.</p>
+<p>Write at once. COKODIVE pays back the full amount as long as it has not packed or sent the order. At haruharu wonder you can cancel a pre-order until it is sent. After that, the rules for returns apply. {s.ext(JOLSE_CANCEL, "Jolse")} sends most orders after about one business day, so there it can soon be too late. If one of your items is sold out, Jolse pays back that item and sends the rest.</p>
 <h2 id="late">If it is late</h2>
 <ul class="ticks">
 <li><b>Look at the tracking first.</b> Go to the courier's website yourself and type in the number. Do not follow a link in a text message about a parcel, because many of those are scams.</li>
-<li><b>Look at how long it should take.</b> haruharu wonder says 1 to 3 weeks by Korea Post. OLIVE YOUNG Global expects 8 to 11 days to Canada and 7 to 9 days to Australia.</li>
+<li><b>Look at how long it should take.</b> haruharu wonder says 1 to 3 weeks by Korea Post. OLIVE YOUNG Global expects 8 to 11 days to Canada and 7 to 9 days to Australia. {s.ext(JOLSE_HELP, "Jolse")} says 7 to 50 business days for standard delivery, not counting customs.</li>
 <li><b>Was it a pre-order?</b> Then count from the day that the shop gives for sending it, not from the day you paid.</li>
 <li><b>Is there tax to pay?</b> A parcel can wait until you have paid it. {s.a("/guides/cost-to-your-door/#canada", "Tax in Canada")}</li>
 </ul>
-<p>Do not leave it too long. If nobody pays the tax or takes the parcel, it can go back to Korea or be destroyed. COKODIVE asks you for the cost of the return, and pays nothing back for a parcel that customs has destroyed. Neither COKODIVE nor OLIVE YOUNG Global pays you back if the address was wrong.</p>
+<p>Do not leave it too long. If nobody pays the tax or takes the parcel, it can go back to Korea or be destroyed. COKODIVE asks you for the cost of the return, and pays nothing back for a parcel that customs has destroyed. Neither COKODIVE nor OLIVE YOUNG Global pays you back if the address was wrong. {s.ext(JOLSE_CUSTOMS, "Jolse")} keeps the cost of sending the parcel both ways, even if delivery was free for you. That can be all you paid.</p>
 <h2 id="write">What to write</h2>
 <p>Keep it short. Give the order number, say what is wrong, add your proof and say what you want. For example:</p>
 <blockquote><p>Order 12345 arrived on 3 January. One of the two albums has a broken cover. I add a video of the opening and two photos. Please send a new one, or pay me back for that album. Thank you.</p></blockquote>
@@ -674,6 +688,7 @@ def trouble(s):
     article(s, "problem-with-an-order",
             "Every shop has its own rules, and one of them wants proof that you can make only once. Read this before you open the parcel.", body,
             [s.ext(COKO_REFUND, "COKODIVE: refund policy"), s.ext(HARU_REFUND, "haruharu wonder: refund policy"), s.ext(OLIVE_REFUND, "OLIVE YOUNG Global: returns and exchanges"),
+             s.ext(JOLSE_REFUND, "Jolse: returns"), s.ext(JOLSE_CANCEL, "Jolse: cancelling"), s.ext(JOLSE_CUSTOMS, "Jolse: customs and shipping"), s.ext(JOLSE_HELP, "Jolse: help"),
              s.ext(ACCC, "Australian Competition and Consumer Commission: buying online")], sky="picks")
 
 
@@ -688,7 +703,8 @@ def how(s):
     for i in s.data["items"]:
         where.setdefault(i["checkedAt"], []).append(i)
     about = {"Weverse Shop": "HYBE's own shop for its artists", "SMTOWN &STORE": "SM's own shop for its artists", "OLIVE YOUNG Korea": "the Korean shop of a chain of health and beauty stores",
-             "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of the same chain"}
+             "Musinsa": "a large Korean online shop", "OLIVE YOUNG Global": "the overseas shop of the same chain",
+             "Jolse": "a Korean online shop that the brands name as a seller"}
     rows = "".join(f'<tr><th scope="row">{E(n)}</th><td data-t="What it is">{about[n][0].upper() + about[n][1:]}</td><td data-t="Items">{len(v)}</td></tr>'
                    for n, v in sorted(where.items(), key=lambda x: -len(x[1])))
     body = f"""<section id="list">
@@ -721,7 +737,7 @@ def how(s):
 <h2>How we work out the total</h2>
 <ol>
 <li>We take the shop's price in US dollars.</li>
-<li>We add the delivery cost. We put the item in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer.</li>
+<li>We add the delivery cost. We put the item in the shop's cart with an address in Canada and one in Australia, and take the cheapest offer. For Jolse we use the {s.ext(s.facts["shops"]["Jolse"]["fees"], "delivery table")} on its website.</li>
 <li>We add the tax. In Canada it is {d.percent} of the price, depending on the province. In Australia it is {a.percent} of the price with delivery.</li>
 <li>If we cannot tell whether tax will be charged, or how much, we show the lowest and the highest total. We round the first down and the second up.</li>
 </ol>

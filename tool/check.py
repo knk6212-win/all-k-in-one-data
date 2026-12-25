@@ -18,11 +18,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIST = ROOT / "v1" / "products.json"
 GOODS = ROOT / "v1" / "goods"
 
-# 앱(products.dart의 shops)이 열어 주는 공식 판매처. 앱은 이 밖의 주소를 받지 않는다.
+# 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처의 상품만 보여 주고 나머지는 건너뛴다.
+# Jolse는 그다음 앱 판부터 보인다. 홈페이지에는 모두 나온다.
 SHOPS = {
     "COKODIVE": "cokodive.com",
     "haruharu wonder": "haruharuwonder.com",
     "OLIVE YOUNG Global": "global.oliveyoung.com",
+    "Jolse": "jolse.com",
 }
 SECTIONS = {"albums", "sticks", "beauty"}
 
