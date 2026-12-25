@@ -141,7 +141,7 @@ def home(s):
 <section class="app">
 <div>
 <h2>There is an Android app too</h2>
-<p class="measure">The app has most of this list and the same kind of shop check. It can also tell you when a group you picked gets a new item, and when an item you saved gets cheaper or is back in stock.</p>
+<p class="measure">The app has the same list and the same kind of shop check. It can also tell you when a group you picked gets a new item, and when an item you saved gets cheaper or is back in stock.</p>
 <p class="measure">It is in private testing now, so you cannot download it yet. It will open first in Canada and Australia.</p>
 <p class="small">The screens show sample items.</p>
 </div>

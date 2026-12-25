@@ -346,7 +346,7 @@
       return {
         mark: 'linked',
         title: 'A shop this site links to',
-        text: ['The ' + (name === 'COKODIVE' ? 'K-pop' : 'beauty') + ' items on this site open at ' + name + '. We chose it ourselves: ' +
+        text: [(name === 'COKODIVE' ? 'The K-pop items and Korean gifts' : 'Some of the beauty items') + ' on this site open at ' + name + '. We chose it ourselves: ' +
           (name === 'COKODIVE' ? 'it is not one of the agencies\' own shops' : 'we have no list from their brands yet') + '.' + same],
         address: at,
       };

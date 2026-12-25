@@ -21,10 +21,11 @@ The app is for your own use. Please do not use it to break the law, do not try t
 
 ## How we choose and order items
 
-- We list items from a few shops that sell official goods. Each item names its shop.
-- We look up where each item is made, on an official shop or a large Korean shop, and write down that shop and the date.
+- We list official K-pop goods, Korean skincare and Korean gifts from a few shops. Each item names its shop.
+- We do not call the gifts official. They have no agency, and we have not asked their makers which shops they supply.
+- We look up where each item is made, on an official shop, a large Korean shop or the page of the shop that sells it, and write down that shop and the date.
 - The list is short. It does not cover every shop or every item, so a lower price may exist somewhere else.
-- Items are grouped by type and keep the order of our list. The price does not decide the order, and nobody can pay to change it.
+- Items are grouped by type and keep the order of our list. The app first shows a few of each type, one from each group or brand. The price does not decide the order, and nobody can pay to change it.
 
 ## How we earn money
 
