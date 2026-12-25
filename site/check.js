@@ -18,6 +18,29 @@
     'COKODIVE': 'cokodive.com',
     'haruharu wonder': 'haruharuwonder.com',
     'OLIVE YOUNG Global': 'global.oliveyoung.com',
+    'Hurom Canada': 'hurom.ca',
+    'W Concept': 'wconcept.com',
+  };
+  const ALSO = { 'Hurom Canada': ['Hurom'] };
+
+  /* 브랜드가 직접 하는 가게: 제목과 글 */
+  const OWN = {
+    'haruharu wonder': ['haruharu wonder\'s own shop', 'The brand runs this shop itself. Our haruharu wonder items open here.'],
+    'Hurom Canada': ['Hurom\'s own shop for Canada', 'This is the brand\'s official shop for Canada. Our juicers open here.'],
+  };
+
+  /* 우리가 고른 가게: 이 홈페이지의 무엇이 열리는지, 아직 모르는 것은 무엇인지 */
+  const CHOSEN = {
+    'COKODIVE': ['The K-pop items and Korean gifts', 'it is not one of the agencies\' own shops'],
+    'OLIVE YOUNG Global': ['Some of the beauty items', 'we have no list from their brands yet'],
+    'W Concept': ['The clothes', 'we have not asked their brands whether they supply it'],
+  };
+
+  /* 같은 회사의 다른 나라 가게 */
+  const SISTERS = {
+    'hurom.com': ['named', 'Hurom\'s own shop for the US', 'It belongs to the same company as hurom.ca, where our juicers open.'],
+    'hurom.co.kr': ['named', 'Hurom\'s own shop in Korea', 'It belongs to the same company as hurom.ca, where our juicers open.'],
+    'wconcept.co.kr': ['unsure', 'W Concept\'s shop for Korea', 'It sends only within Korea. Our clothes open at wconcept.com, its shop for other countries.'],
   };
 
   const where = (s) => (s.in ? COUNTRY[s.in].where : 'for international orders');
@@ -335,21 +358,17 @@
     for (const [name, at] of Object.entries(SHOPS)) {
       if (!under(host, at)) continue;
       const same = typedName ? ' Check that your page has this address.' : '';
-      if (name === 'haruharu wonder') {
-        return {
-          mark: 'named',
-          title: name + '\'s own shop',
-          text: ['The brand runs this shop itself. Our ' + name + ' items open here.' + same],
-          address: at,
-        };
-      }
+      if (OWN[name]) return { mark: 'named', title: OWN[name][0], text: [OWN[name][1] + same], address: at };
+      const [what, but] = CHOSEN[name];
       return {
         mark: 'linked',
         title: 'A shop this site links to',
-        text: [(name === 'COKODIVE' ? 'The K-pop items and Korean gifts' : 'Some of the beauty items') + ' on this site open at ' + name + '. We chose it ourselves: ' +
-          (name === 'COKODIVE' ? 'it is not one of the agencies\' own shops' : 'we have no list from their brands yet') + '.' + same],
+        text: [what + ' on this site open at ' + name + '. We chose it ourselves: ' + but + '.' + same],
         address: at,
       };
+    }
+    for (const [at, [mark, title, text]] of Object.entries(SISTERS)) {
+      if (under(host, at)) return { mark, title, text: [text], address: at };
     }
     return null;
   }
@@ -511,7 +530,8 @@
     ];
     const main = label(link.host);
     const plain = main.replaceAll('-', '');
-    if (main === 'reverse') return null;
+    /* 우리가 아는 이름과 한 글자 다른 흔한 낱말 */
+    if (/^(?:reverse|[a-vx-z]?-?concept)$/.test(main)) return null;
     const parts = link.host.split('.').slice(0, -1);
     const words = new Set(parts.flatMap((p) => p.split('-')));
     const say = (k, how) => ({
@@ -578,7 +598,7 @@
       if (n > most) [most, other] = [n, say];
     };
     for (const o of data.official) consider([o.name, ...(o.also || [])], () => ofOfficial(o, data, null, true));
-    for (const [name, at] of Object.entries(SHOPS)) consider([name], () => ours(at, true));
+    for (const [name, at] of Object.entries(SHOPS)) consider([name, ...(ALSO[name] || [])], () => ours(at, true));
     for (const name of Object.keys(CROWDS)) {
       if (name.length > 3 && name !== 'Shop') consider([name], () => ofCrowd(name, data));
     }

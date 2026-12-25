@@ -34,6 +34,25 @@
    "fees": "https://jolse.com/shipping_notice.html",
    "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html"},
    "delivery": "Standard delivery was free when we looked. That is a holiday offer, and it ends on 30 December 2026 (US Pacific time). We do not know the usual cost yet, so look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
+  },
+  "Hurom Canada": {
+   "site": "hurom.ca",
+   "home": "https://hurom.ca/",
+   "kind": "The brand's own shop",
+   "text": "Hurom is a Korean brand of juicers. This is its official shop for Canada.",
+   "fees": "https://hurom.ca/pages/shipping-and-returns",
+   "feesName": "The delivery page of Hurom Canada",
+   "delivery": "Delivery is free for orders over CA$70. The shop sends only within Canada. It sends most orders on the next business day, and adds sales tax when you pay."
+  },
+  "W Concept": {
+   "site": "wconcept.com",
+   "home": "https://www.wconcept.com/",
+   "kind": "Korean fashion shop",
+   "text": "W Concept is a Korean online shop for clothes by many designers. This is its shop for other countries. Each brand sends the item to W Concept, which checks it and sends it on to you. We have not asked the brands whether they supply it.",
+   "proof": "https://www.wconcept.com/mypage/customer-service/order-shipping.html",
+   "proofName": "Its page about orders",
+   "seenOn": "The item's page at W Concept",
+   "delivery": "The parcel comes from Korea by UPS. The shop expects 4 to 12 business days. Delivery costs CA$15 to Canada and A$15 to Australia. The item pages say that it is free from CA$130 and A$99. The shop's page about delivery gives CA$150 and A$150, so look at the cost before you pay. The shop works out tax and duty when you pay. It does not send to PO boxes."
   }
  },
  "items": {
@@ -870,6 +889,87 @@
    "proof": "https://cokodive.com/products/dancheong-pattern-hand-mirror",
    "says": "Made in Korea",
    "picture": true
+  },
+  "nutoffe-essential-v-neck-knit": {
+   "kind": "Sweater",
+   "what": "A brown V-neck sweater with ribbed edges, mostly wool.",
+   "listed": "Essential Knit SWEATERS [Brown]",
+   "facts": [["Size", "One size. Chest 57 cm laid flat, length 64.5 cm, sleeve 58 cm"], ["Material", "80% extra fine wool"], ["Department", "Women"], ["Brand", "NUTOFFE"]],
+   "notes": ["It comes in grey too, on a page of its own. The ivory one was sold out.", "This is a reduced price. The shop crossed out CA$130 and A$130. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "proof": "https://www.wconcept.com/product/essential-knit-sweaters-brown-/720762896.html",
+   "says": "Country of Origin: Korea"
+  },
+  "nothing-written-carrel-collar-knit": {
+   "kind": "Sweater",
+   "what": "A black sweater with a collar and a short opening at the neck.",
+   "listed": "Carrel collar knit sweater (Black)",
+   "facts": [["Size", "One size. Chest 52 cm laid flat, length 57 cm, sleeve 58 cm"], ["Material", "70% linen, 30% acrylic"], ["Care", "Dry clean only"], ["Department", "Women"], ["Brand", "NOTHING WRITTEN"]],
+   "notes": ["The page said “Low Stock” when we looked. The white one was sold out.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "proof": "https://www.wconcept.com/product/carrel-collar-knit-sweater-black-/720453285.html",
+   "says": "Country of Origin: Korea"
+  },
+  "unalloyed-argyle-wool-knit": {
+   "kind": "Sweater",
+   "what": "A light brown sweater with a round neck and a diamond pattern.",
+   "listed": "ARGYLE WOOL KNIT SWEATER [light brown]",
+   "facts": [["Size", "M or L. Chest 56 or 60 cm laid flat, length 64 or 67 cm, sleeve 60 or 62 cm"], ["Material", "A blend with lambswool"], ["Brand", "UNALLOYED"]],
+   "notes": ["The burgundy one was sold out.", "This is a reduced price. The shop crossed out CA$160 and A$160. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "proof": "https://www.wconcept.com/product/argyle-wool-knit-sweater-light-brown-/720691384.html",
+   "says": "Country of Origin: Korea"
+  },
+  "royal-we-oversized-knit": {
+   "kind": "Sweater",
+   "what": "A black sweater with a round neck and a wide cut.",
+   "listed": "OVERSIZED KNIT SWEATER [BLACK]",
+   "facts": [["Size", "M or L. Chest 58 or 62 cm laid flat, length 70 or 72 cm, sleeve 48 or 49 cm"], ["Material", "55% acrylic, 22% nylon, 20% wool, 3% spandex"], ["Department", "Men"], ["Brand", "ROYAL ‘WE"]],
+   "notes": ["W Concept does not take back items under US$50. This one costs about that much, so ask before you order whether you could return it."],
+   "proof": "https://www.wconcept.com/product/oversized-knit-sweater-black-/720576653.html",
+   "says": "Country of Origin: Korea"
+  },
+  "cet-blin-wool-long-skirt": {
+   "kind": "Skirt",
+   "what": "A long black skirt, slightly flared, with side pockets and a partly elastic waistband.",
+   "listed": "BLIN Wool Blend Long Skirt (BLACK)",
+   "facts": [["Size", "S or M. Waist 35 or 37 cm laid flat, hips 46 or 48 cm, length 88 or 89 cm"], ["Material", "54% polyester, 18% rayon, 17% wool, 8% Tencel, 2% spandex"], ["Department", "Women"], ["Brand", "CET"]],
+   "notes": ["It comes in charcoal too, on a page of its own.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "proof": "https://www.wconcept.com/product/blin-wool-blend-long-skirt-black-/721083413.html",
+   "says": "Country of Origin: Korea"
+  },
+  "dankedir-wool-bandana-scarf": {
+   "kind": "Scarf for the hair",
+   "what": "A small knitted scarf to tie over your hair.",
+   "listed": "Wool Hair Bandana Knit Scarf Hair Accessories [3color]",
+   "facts": [["Colours", "3, you pick one"], ["Material", "70% nylon, 30% lamb’s wool"], ["Brand", "dankedir"]],
+   "notes": ["The page says “Non-returnable”. You cannot send it back if you change your mind."],
+   "proof": "https://www.wconcept.com/product/wool-hair-bandana-knit-scarf-hair-accessories-3color-/720620515.html",
+   "says": "Country of Origin: Korea"
+  },
+  "hurom-h-aa-juicer": {
+   "kind": "Slow juicer",
+   "what": "A juicer that turns slowly and presses the juice out of fruit and vegetables.",
+   "listed": "Hurom H-AA Slow Juicer",
+   "facts": [["Colours", "Matte black, white, rose gold"], ["Size", "22 x 18 x 41 cm, 8.3 kg"], ["Holds", "500 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor 10 years, other parts 2 years"], ["Brand", "Hurom"]],
+   "notes": ["The country is from Williams Sonoma, a US shop that sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
+   "proof": "https://www.williams-sonoma.com/products/hurom-h-aa-slow-juicer/",
+   "says": "Made in South Korea"
+  },
+  "hurom-h310-juicer": {
+   "kind": "Slow juicer",
+   "what": "A small slow juicer without a separate strainer. Hurom says that this makes it easier to clean.",
+   "listed": "H310 Easy Clean Slow Juicer",
+   "facts": [["Colours", "White, lavender, oat, charcoal, kale"], ["Size", "16 x 17 x 40 cm, 3.6 kg"], ["Holds", "220 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor 10 years, other parts 2 years"], ["Brand", "Hurom"]],
+   "notes": ["The country is from Hurom's shop in Korea, which sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "Take big stones, such as peach stones, out of the fruit first.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
+   "proof": "https://www.hurom.co.kr/goods/goods_view.php?goodsNo=1000000497",
+   "says": "제조국 대한민국"
+  },
+  "hurom-h400-juicer": {
+   "kind": "Slow juicer",
+   "what": "The biggest of the three juicers on our list. It holds 550 ml.",
+   "listed": "H400 Easy Clean Slow Juicer",
+   "facts": [["Colours", "Matte black"], ["Size", "17 x 26 x 47 cm, 6.7 kg"], ["Holds", "550 ml"], ["Power", "120 V, 60 Hz, 150 W"], ["Runs for", "Up to 30 minutes at a time"], ["Warranty", "Motor and parts 15 years"], ["Brand", "Hurom"]],
+   "notes": ["The country is from Hurom's shop in Korea, which sells the same model. The page at Hurom Canada does not give it.", "The shop shows this as a reduced price, so it may go up again.", "Take big stones, such as peach stones, out of the fruit first.", "It runs on 120 V, as in Canada.", "If you have opened it, you can still return it. Tell the shop within 30 days of delivery. It can keep up to 30% if something is damaged or missing."],
+   "proof": "https://www.hurom.co.kr/goods/goods_view.php?goodsNo=1000000573",
+   "says": "제조국 대한민국"
   }
  },
  "together": {

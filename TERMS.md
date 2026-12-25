@@ -21,15 +21,15 @@ The app is for your own use. Please do not use it to break the law, do not try t
 
 ## How we choose and order items
 
-- We list official K-pop goods, Korean skincare and Korean gifts from a few shops. Each item names its shop.
-- We do not call the gifts official. They have no agency, and we have not asked their makers which shops they supply.
-- We look up where each item is made, on an official shop, a large Korean shop or the page of the shop that sells it, and write down that shop and the date.
+- We list official K-pop goods, and skincare, gifts, clothes and kitchen appliances made in Korea, from a few shops. Each item names its shop.
+- We do not call the gifts and the clothes official. We have not asked their makers which shops they supply.
+- We look up where each item is made, and write down the shop where we read it and the date. That is an official shop, a large Korean shop or the shop that sells the item. For an appliance it can be another shop that sells the same model.
 - The list is short. It does not cover every shop or every item, so a lower price may exist somewhere else.
 - Items are grouped by type and keep the order of our list. The app first shows a few of each type, one from each group or brand. The price does not decide the order, and nobody can pay to change it.
 
 ## How we earn money
 
-The app earns nothing today. It has no ads, and no shop, brand or agency pays us. The shops that sell the items on our list have affiliate programmes, which pay when a visitor buys something. We may join them later. If we do, we will mark each paid link "Ad" and say so next to it, before you tap.
+The app earns nothing today. It has no ads, and no shop, brand or agency pays us. Some of the shops on our list have affiliate programmes, which pay when a visitor buys something. We may join them later. If we do, we will mark each paid link "Ad" and say so next to it, before you tap.
 
 ## What "official" means on Check
 
@@ -53,7 +53,7 @@ The names of groups, agencies, brands and shops belong to their owners. We use t
 
 ## Not advice
 
-The app does not give medical, skin, tax or legal advice. Read the label before you use a product, and ask a doctor or a pharmacist if you are not sure.
+The app does not give medical, skin, tax or legal advice. Read the label or the manual before you use a product. If you are not sure about your skin or your health, ask a doctor or a pharmacist.
 
 ## What we are responsible for
 

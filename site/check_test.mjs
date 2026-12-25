@@ -51,7 +51,7 @@ const TRICKS = [
 
 const COMMON = [
   'asus.com', 'books.com', 'roots.com', 'cowboyboots.com', 'ktown4u.com', 'example.com', 'reverse.com', 'myapp.fans',
-  'fans.shop', 'gumtreegifts.com.au', 'www.dr.jart', 'dr.jart/shop', 'kpop.deals',
+  'fans.shop', 'gumtreegifts.com.au', 'www.dr.jart', 'dr.jart/shop', 'kpop.deals', 'concept.com', 'i-concept.com', 'huron.com',
 ];
 
 const AMAZON = [
@@ -195,6 +195,11 @@ for (const [text, known, how] of [
   ['oliveyoungoutlet.com', 'We know OLIVE YOUNG Global as global.oliveyoung.com.', 'has the name in it'],
   ['https://boots.com.sale.example/x', 'We know Boots as boots.com.', 'has the name in it'],
   ['amazon-uk-sale.shop', 'We know Amazon as amazon.com.', 'has the name in it'],
+  ['hurom.shop', 'We know Hurom Canada as hurom.ca.', 'ends differently'],
+  ['hurorn.com', 'We know Hurom Canada as hurom.ca.', 'spelled differently'],
+  ['hurom-sale.com', 'We know Hurom Canada as hurom.ca.', 'has the name in it'],
+  ['w-concept.com', 'We know W Concept as wconcept.com.', 'spelled differently'],
+  ['wconceptoutlet.com', 'We know W Concept as wconcept.com.', 'has the name in it'],
 ]) {
   const v = see(text);
   assert.deepEqual([v.mark, v.title], ['careful', 'Not the address we know'], text);
@@ -220,6 +225,19 @@ for (const text of ONWARD) assert.equal(see(text).title, 'This link hides the sh
 assert.equal(see('https://cokodive.com/products/x').mark, 'linked');
 assert.equal(see('https://www.haruharuwonder.com/').title, "haruharu wonder's own shop");
 for (const host of Object.values(SHOPS)) assert.notEqual(see(host).mark, 'careful');
+{
+  const v = see('https://www.wconcept.com/product/x/1.html');
+  assert.equal(v.mark, 'linked');
+  assert.ok(said(v).startsWith('The clothes on this site open at W Concept. We chose it ourselves'));
+  for (const text of ['https://hurom.ca/products/x', 'Hurom', 'hurom canada']) {
+    assert.deepEqual([see(text).title, see(text).address], ["Hurom's own shop for Canada", 'hurom.ca'], text);
+  }
+  assert.equal(see('is W Concept ok?').address, 'wconcept.com');
+}
+/* 같은 회사의 다른 나라 가게는 이상한 주소라고 하지 않는다 */
+for (const [text, title] of [['https://www.hurom.com/x', "Hurom's own shop for the US"], ['hurom.co.kr', "Hurom's own shop in Korea"], ['www.wconcept.co.kr', "W Concept's shop for Korea"]]) {
+  assert.equal(see(text).title, title);
+}
 assert.equal(see('https://www.sephora.com/product/x').title, 'Not the page on the list');
 
 /* 이름만 쓴 것 */

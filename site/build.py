@@ -22,7 +22,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from door import AUSTRALIA, CANADA, COUNTRIES, door, usd  # noqa: E402
+from door import AUSTRALIA, CANADA, COUNTRIES, door, no_door, price_text, usd  # noqa: E402
 
 BASE = "https://all-k-in-one.pages.dev"  # 올린 뒤의 주소. 정해지면 고친다.
 MAIL = "anipage6212@gmail.com"
@@ -37,8 +37,11 @@ SECTIONS = {
     "goods": ("K-pop goods", "calendar", "K-pop goods"),
     "beauty": ("Skincare and hair", "bride", "Skincare and hair care"),
     "gifts": ("Korean gifts", "fan", "Korean gifts"),
+    "clothes": ("Clothes", "jeogori", "Clothes"),
+    "kitchen": ("Kitchen", "millstone", "For the kitchen"),
 }
-SKIES = {"albums": "check", "sticks": "ask", "goods": "picks", "beauty": "home", "gifts": "check"}  # 상품 페이지의 하늘색
+KOREAN_ONLY = ("beauty", "gifts", "clothes", "kitchen")  # 한국산만 넣는 갈래. 나머지는 K팝 공식 상품이다
+SKIES = {"albums": "check", "sticks": "ask", "goods": "picks", "beauty": "home", "gifts": "check", "clothes": "picks", "kitchen": "check"}  # 상품 페이지의 하늘색
 E = html.escape
 
 
@@ -225,7 +228,12 @@ class Site:
     # ───────────── 상품
 
     def doors(self, item):
+        """나라마다의 총액. 가게가 보내지 않거나 아직 보지 않은 나라는 None"""
         return [door(self.data, [item], c) for c in COUNTRIES]
+
+    def reach(self, item):
+        """상품값 아래에 나라마다 한 줄씩 적는 것"""
+        return [f"<b>{d.total}</b> <span>{c.to}</span>" if d else f"<span>{no_door(self.data, item, c)}</span>" for c, d in zip(COUNTRIES, self.doors(item))]
 
     def full(self, item):
         """'BTS ARIRANG, Living Legend Ver.'처럼 한 줄로 쓴 이름"""
@@ -241,10 +249,10 @@ class Site:
         return f'<span class="plate {s}{low}{" " + cls if cls else ""}">{table}{self.img("goods/" + item["id"], 120, 120, "goods")}</span>'
 
     def card(self, item):
-        to = "".join(f'<span class="to"><b>{d.total}</b> <span>{d.country.to}</span></span>' for d in self.doors(item))
+        to = "".join(f'<span class="to">{x}</span>' for x in self.reach(item))
         return (f'<li class="item">{self.plate(item)}<span class="maker">{E(item["maker"])}</span>'
                 f'<h3>{self.a("/items/" + item["id"] + "/", E(item["name"]))}</h3><span class="note">{E(item["note"])}</span>'
-                f'<span class="price">{"from " if item.get("from") else ""}{usd(item["price"])}</span>{to}{self.sold_out(item)}'
+                f'<span class="price">{"from " if item.get("from") else ""}{price_text(item)}</span>{to}{self.sold_out(item)}'
                 f'<span class="tag made">{TICK}Made in {E(item["madeIn"])}</span><span class="tag">at {E(item["shop"])}</span></li>')
 
     def sold_out(self, item):
@@ -268,22 +276,34 @@ class Site:
         """총액에 넣지 않은 것. 캐나다에서는 세금을 대신 받는 곳이 자기 몫을 더 받는다."""
         if near_free(d):
             return f" This one is just below that, at about CA${d.goods * d.rate:.2f}. The exchange rate on the day decides."
-        if d.country is not CANADA or d.tax_high == 0:
+        if d.country is not CANADA or d.tax_high == 0 or d.added:  # 가게가 세금을 함께 받으면 문 앞에서 낼 것이 없다
             return ""
         if d.by.startswith("Korea Post"):
             return " Canada Post adds CA$9.95 when it collects the tax. That fee is not in our total."
         return " The courier can add a fee for paying the tax at the border. That fee is not in our total."
 
-    def door_panel(self, item, d):
+    def door_panel(self, item, c, d):
+        to = c.to[0].upper() + c.to[1:]
+        if d is None:
+            only = self.data["door"]["shops"][item["shop"]].get("only", [])
+            why = (f'{item["shop"]} sends only to addresses in {listing(x.title for x in COUNTRIES if x.key in only)}.' if only and c.key not in only
+                   else f'We have not checked the price and the delivery cost {c.to} yet.')
+            return f"""<section class="to-door {c.key}" aria-label="Cost {c.to}">
+<h3>{to}</h3>
+<p class="total none">{no_door(self.data, item, c)}</p>
+<p class="small">{E(why)}</p>
+</section>"""
         note = d.tax_note.replace(", and the carrier can add a handling fee", "")
         by = d.by.split(",")[0]
         by = "" if by == "Courier" else f" by {by}"
-        return f"""<section class="to-door {d.country.key}" aria-label="Cost {d.country.to}">
-<h3>{d.country.to[0].upper() + d.country.to[1:]}</h3>
+        local = f'<p class="local">about {d.local}</p>' if d.local else ""
+        more = f'<p class="small">{E(d.note)}</p>' if d.note else ""
+        return f"""<section class="to-door {c.key}" aria-label="Cost {c.to}">
+<h3>{to}</h3>
 <p class="total">{d.total}</p>
-<p class="local">about {d.local}</p>
-<dl><div><dt>Item</dt><dd>{"from " if d.starting else ""}{usd(d.goods)}</dd></div><div><dt>Delivery{E(by)}</dt><dd>{usd(d.delivery)}</dd></div><div><dt>{E(d.tax_name[0].upper() + d.tax_name[1:])}, {d.percent}</dt><dd>{d.tax_text}</dd></div></dl>
-<p class="small">{E(note)}{E(self.fee_note(d))}</p>
+{local}
+<dl><div><dt>Item</dt><dd>{"from " if d.starting else ""}{d.money(d.goods)}</dd></div><div><dt>Delivery{E(by)}</dt><dd>{d.money(d.delivery)}</dd></div><div><dt>{E(d.tax_name[0].upper() + d.tax_name[1:])}, {d.percent}</dt><dd>{d.tax_text}</dd></div></dl>
+<p class="small">{E(note)}{E(self.fee_note(d))}</p>{more}
 </section>"""
 
     def seller(self, item):
@@ -300,6 +320,18 @@ class Site:
             return f'{shop["text"]} {b["name"]} names it as a seller on its own website.', self.ext(b["page"], f'The list of {E(b["name"])}'), b["checked"]
         return shop["text"], self.ext(shop.get("proof", shop["home"]), E(shop.get("proofName", shop["site"]))), self.facts["seen"]
 
+    def delivery_costs(self, item, doors):
+        """'US$35.21 to Canada and US$31.42 to Australia.'처럼 나라마다의 배송비. 보내지 않는 나라도 적는다."""
+        known, shop = [d for d in doors if d], item["shop"]
+        ends = self.facts["shops"][shop].get("offer", {}).get("ends")
+        if any(d.delivery for d in known):
+            sent = listing((d.money(d.delivery) if d.delivery else "nothing") + " " + d.country.to for d in known)
+        else:
+            sent = "nothing " + listing((d.country.to for d in known), "or") + (f", as a holiday offer until {when(ends)}" if ends else "")
+        only = self.data["door"]["shops"][shop].get("only")
+        away = [c.to for c in COUNTRIES if only and c.key not in only]
+        return sent[0].upper() + sent[1:] + "." + (f" The shop does not send {listing(away, 'or')}." if away else "")
+
     def offer(self, shop):
         """가게의 행사 덕분에 배송비가 없을 때, 그 행사가 끝나는 날"""
         o = self.facts["shops"][shop].get("offer")
@@ -310,6 +342,7 @@ class Site:
         f, shop = self.facts["items"][item["id"]], self.facts["shops"][item["shop"]]
         name, made = self.full(item), item["madeIn"]
         doors = self.doors(item)
+        known = [d for d in doors if d]
         checked = item.get("checked", self.data["checked"])
         korean_page = f.get("proof", "").startswith("https://www.musinsa.com")
         proof = (self.ext(f["proof"], E(item["checkedAt"]), lang="ko" if korean_page else "") if f.get("proof") else E(item["checkedAt"]))
@@ -318,31 +351,36 @@ class Site:
         says = f' {who} says <q{" lang=ko" if korean else ""}>{E(f["says"])}</q>.' if f.get("says") else ""
         if korean_page or korean:
             says += f' It is in Korean. {self.a("/guides/made-in-korea/", "How to read it")}.'
-        saw = usd(item["price"])
+        saw = price_text(item)
+        each = " The shop has its own price for each country." if len(item.get("local", {})) > 1 else ""
         facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in f["facts"])
         seller, proven, read = self.seller(item)
         offer = self.offer(item["shop"])
-        ends = shop.get("offer", {}).get("ends")
-        sent = (listing(f"{usd(d.delivery)} {d.country.to}" for d in doors) if any(d.delivery for d in doors)
-                else "Nothing " + listing((d.country.to for d in doors), "or") + (f", as a holiday offer until {when(ends)}" if ends else ""))
-        fees = f'{self.ext(shop["fees"], "The delivery table of " + E(item["shop"]))}' if shop.get("fees") else f'The cart at {E(item["shop"])}'
+        fees = (self.ext(shop["fees"], E(shop.get("feesName", "The delivery table of " + item["shop"]))) if shop.get("fees")
+                else E(shop.get("seenOn", f'The cart at {item["shop"]}')))
         notes = [E(n) for n in f["notes"]]
+        free = {d.country.to: d.money(d.free_from).removesuffix(".00") for d in known if d.free_from}
         if f.get("parcel"):
             notes.append(f'{E(item["shop"])} counts this item as {f["parcel"]} for delivery. Two items in one order usually cost less to send than two orders. '
                          f'{self.a("/guides/cost-to-your-door/#one-parcel", "See the difference")}.')
-        elif doors[0].free_from:
-            notes.append(f'Delivery is free from {usd(doors[0].free_from).removesuffix(".00")}, so a second item can cost less than it seems.')
+        elif free and "local" in item:
+            notes.append(f'Delivery is free {listing(f"{to} from {v}" for to, v in free.items())}, so a second item can cost less than it seems.')
+        elif free:
+            notes.append(f'Delivery is free from {next(iter(free.values()))}, so a second item can cost less than it seems.')
         if item["section"] == "beauty":
             notes.append(f'Read the label before you use it. We have not tried it and cannot tell you whether it suits your skin. {self.a("/guides/korean-skincare-label/", "How to read the label")}.')
         elif item["section"] == "albums":
             notes.append(f'Not sure which version to pick? {self.a("/guides/kpop-album-versions/", "What is in the box")}.')
         elif f["kind"] == "Official light stick":
             notes.append(f'{self.a("/guides/light-stick-checklist/", "Five things to look at")} before you buy a light stick.')
+        elif item["section"] == "clothes" and any(k == "Size" for k, _ in f["facts"]):
+            notes.append("Compare the measurements with clothes that fit you.")
         if item.get("natural"):  # 대나무, 자개처럼 식물이나 동물에서 온 것
             notes.append(f'{E(item["natural"])} In Australia, the Department of Agriculture may have to inspect goods before you get them. '
                          f'{self.ext(ABF, "What the Australian Border Force says")}')
         more = SECTIONS[item["section"]][0]
-        more = more if more.startswith("K") else more.lower()  # K-pop goods와 Korean gifts는 대문자로 시작한다
+        more = more if more.startswith("K-pop") or more.startswith("Korean") else more.lower()
+        more = "for the kitchen" if item["section"] == "kitchen" else more
         others = [i for i in self.data["items"] if i["section"] == item["section"] and i["id"] != item["id"]]
         k = [i["id"] for i in self.data["items"] if i["section"] == item["section"]].index(item["id"])
         others = (others[k:] + others[:k])[:4]
@@ -357,22 +395,22 @@ class Site:
 <p class="lead">{E(f["what"])}</p>
 <p class="tag made">{TICK}Made in {E(made)}</p>
 <p class="price">{"from " if item.get("from") else ""}{saw} <span>at {E(item["shop"])}, seen on {when(item["priced"])}</span></p>
-<ul class="both">{"".join(f'<li><b>{d.total}</b> <span>{d.country.to}</span></li>' for d in doors)}</ul>{self.sold_out(item)}
+<ul class="both">{"".join(f'<li>{x}</li>' for x in self.reach(item))}</ul>{self.sold_out(item)}
 <p>{self.ext(item["url"], "See it at " + E(item["shop"]), "button")}</p>
 <p class="small">You buy from {E(item["shop"])}, not from us. This link does not earn us money.</p>
 </div>
 </div>
 <h2>What it costs at your door</h2>
 <p class="measure">This is our estimate for one item on its own. The shop shows its own price and delivery cost before you pay.</p>{f'<p class="measure offer">{offer}</p>' if offer else ""}
-<div class="two">{"".join(self.door_panel(item, d) for d in doors)}</div>
+<div class="two">{"".join(self.door_panel(item, c, d) for c, d in zip(COUNTRIES, doors))}</div>
 <h2>What we checked</h2>
 <table class="stack checked">
 <thead><tr><th scope="col">Question</th><th scope="col">What we found</th><th scope="col">Where and when</th></tr></thead>
 <tbody>
 <tr><th scope="row">Where was it made?</th><td data-t="What we found">{E(made)}.{says}</td><td data-t="Where and when">{proof}, {when(checked)}</td></tr>
 <tr><th scope="row">Who sells it?</th><td data-t="What we found">{E(seller)}</td><td data-t="Where and when">{proven}, {when(read)}</td></tr>
-<tr><th scope="row">What does it cost?</th><td data-t="What we found">{"From " if item.get("from") else ""}{saw}, before delivery and tax.</td><td data-t="Where and when">{E(item["shop"])}, {when(item["priced"])}</td></tr>
-<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{sent}.</td><td data-t="Where and when">{fees}, {when(self.data["door"]["seen"])}</td></tr>
+<tr><th scope="row">What does it cost?</th><td data-t="What we found">{"From " if item.get("from") else ""}{saw}, before delivery and tax.{each}</td><td data-t="Where and when">{E(item["shop"])}, {when(item["priced"])}</td></tr>
+<tr><th scope="row">What does delivery cost?</th><td data-t="What we found">{self.delivery_costs(item, doors)}</td><td data-t="Where and when">{fees}, {when(self.data["door"]["seen"])}</td></tr>
 </tbody>
 </table>
 <div class="sides">
@@ -392,9 +430,8 @@ class Site:
 <ul class="grid four">{"".join(self.card(i) for i in others)}</ul>
 <p class="measure small">Is something on this page wrong? Write to {self.mail()} and we will look into it.</p>
 </div>"""
-        d = doors
         self.write(f"/items/{item['id']}/", name,
-                   f"{name}, made in {made}. {usd(item['price'])} at {item['shop']}, or {d[0].total} {d[0].country.to} and {d[1].total} {d[1].country.to} with delivery and tax.",
+                   f"{name}, made in {made}. {saw} at {item['shop']}, or {listing(f'{d.total} {d.country.to}' for d in known)} with delivery and tax.",
                    body, sky=SKIES[item["section"]], kind="thing")
 
     # ───────────── 판매처

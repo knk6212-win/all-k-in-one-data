@@ -1,11 +1,13 @@
 {
- "rev": 8,
+ "rev": 9,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
   "haruharu wonder": "US$5 by Korea Post, free from US$50. Express is US$20, US$10 from US$50 and free from US$100 (UK, Canada, Australia)",
   "OLIVE YOUNG Global": "US$25, free from US$60 (UK, Canada, Australia)",
-  "Jolse": "Free as a holiday offer until 30 December 2026, US Pacific time (UK, Canada, Australia)"
+  "Jolse": "Free as a holiday offer until 30 December 2026, US Pacific time (UK, Canada, Australia)",
+  "Hurom Canada": "Free from CA$70, only within Canada",
+  "W Concept": "By UPS from Korea in 4 to 12 business days. CA$15, free from CA$130, or A$15, free from A$99 (Canada, Australia)"
  },
  "door": {
   "seen": "2026-12-25",
@@ -19,7 +21,9 @@
    "COKODIVE": {"by": "FedEx"},
    "haruharu wonder": {"by": "Korea Post, 1 to 3 weeks", "steps": [[0, 5], [50, 0]]},
    "OLIVE YOUNG Global": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]},
-   "Jolse": {"by": "Courier", "steps": [[0, 0]]}
+   "Jolse": {"by": "Courier", "steps": [[0, 0]]},
+   "Hurom Canada": {"by": "Courier", "local": {"canada": [[70, 0]]}, "only": ["canada"], "adds": ["canada"]},
+   "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."}
   }
  },
  "bundle": {
@@ -1368,6 +1372,141 @@
    "checked": "2026-12-25",
    "added": "2026-12-25",
    "send": {"uk": 25.96, "canada": 23.38, "australia": 25.54}
+  },
+  {
+   "id": "nutoffe-essential-v-neck-knit",
+   "section": "clothes",
+   "maker": "NUTOFFE",
+   "name": "Essential Knit Sweater",
+   "note": "V-neck, brown, one size",
+   "local": {"canada": 110, "australia": 100},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/essential-knit-sweaters-brown-/720762896.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "nothing-written-carrel-collar-knit",
+   "section": "clothes",
+   "maker": "NOTHING WRITTEN",
+   "name": "Carrel Collar Knit Sweater",
+   "note": "Black, one size",
+   "local": {"canada": 170, "australia": 170},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/carrel-collar-knit-sweater-black-/720453285.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "unalloyed-argyle-wool-knit",
+   "section": "clothes",
+   "maker": "UNALLOYED",
+   "name": "Argyle Wool Knit Sweater",
+   "note": "Light brown, M or L",
+   "local": {"canada": 130, "australia": 130},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/argyle-wool-knit-sweater-light-brown-/720691384.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "royal-we-oversized-knit",
+   "section": "clothes",
+   "maker": "ROYAL ‘WE",
+   "name": "Oversized Knit Sweater",
+   "note": "Black, M or L",
+   "local": {"canada": 70, "australia": 70},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/oversized-knit-sweater-black-/720576653.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "cet-blin-wool-long-skirt",
+   "section": "clothes",
+   "maker": "CET",
+   "name": "BLIN Wool Blend Long Skirt",
+   "note": "Black, S or M",
+   "local": {"canada": 120, "australia": 120},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/blin-wool-blend-long-skirt-black-/721083413.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "dankedir-wool-bandana-scarf",
+   "section": "clothes",
+   "maker": "dankedir",
+   "name": "Wool Bandana Knit Scarf",
+   "note": "3 colours, no returns",
+   "local": {"canada": 30, "australia": 30},
+   "shop": "W Concept",
+   "checkedAt": "W Concept",
+   "madeIn": "Korea",
+   "url": "https://www.wconcept.com/product/wool-hair-bandana-knit-scarf-hair-accessories-3color-/720620515.html",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "hurom-h-aa-juicer",
+   "section": "kitchen",
+   "maker": "Hurom",
+   "name": "H-AA Slow Juicer",
+   "note": "3 colours, holds 500 ml",
+   "local": {"canada": 299},
+   "shop": "Hurom Canada",
+   "checkedAt": "Williams Sonoma",
+   "madeIn": "Korea",
+   "url": "https://hurom.ca/products/h-aa-slow-juicer",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "hurom-h310-juicer",
+   "section": "kitchen",
+   "maker": "Hurom",
+   "name": "H310 Easy Clean Slow Juicer",
+   "note": "5 colours, holds 220 ml",
+   "local": {"canada": 579},
+   "shop": "Hurom Canada",
+   "checkedAt": "Hurom Korea",
+   "madeIn": "Korea",
+   "url": "https://hurom.ca/products/h310-easy-clean-slow-juicer",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "hurom-h400-juicer",
+   "section": "kitchen",
+   "maker": "Hurom",
+   "name": "H400 Easy Clean Slow Juicer",
+   "note": "Matte black, holds 550 ml",
+   "local": {"canada": 899},
+   "shop": "Hurom Canada",
+   "checkedAt": "Hurom Korea",
+   "madeIn": "Korea",
+   "url": "https://hurom.ca/products/h400-easy-clean-slow-juicer",
+   "priced": "2026-12-25",
+   "checked": "2026-12-25",
+   "added": "2026-12-25"
   }
  ]
 }

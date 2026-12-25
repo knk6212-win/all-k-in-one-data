@@ -19,15 +19,18 @@ LIST = ROOT / "v1" / "products.json"
 GOODS = ROOT / "v1" / "goods"
 
 # 목록에 올릴 수 있는 공식 판매처. 앱(products.dart의 shops)은 자기가 아는 판매처와 분류의 상품만 보여 주고 나머지는 건너뛴다.
-# Jolse와 분류 goods, gifts는 앱 0.5.0부터 보인다. 홈페이지에는 모두 나온다.
+# Jolse와 분류 goods, gifts는 앱 0.5.0부터, W Concept, Hurom Canada와 분류 clothes, kitchen은 0.6.0부터 보인다. 홈페이지에는 모두 나온다.
 SHOPS = {
     "COKODIVE": "cokodive.com",
     "haruharu wonder": "haruharuwonder.com",
     "OLIVE YOUNG Global": "global.oliveyoung.com",
     "Jolse": "jolse.com",
+    "Hurom Canada": "hurom.ca",
+    "W Concept": "www.wconcept.com",
 }
-SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts"}
-KOREAN_ONLY = {"beauty": "화장품", "gifts": "한국 선물"}  # 한국산만 넣는 분류. K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적는다.
+SECTIONS = {"albums", "sticks", "goods", "beauty", "gifts", "clothes", "kitchen"}
+# 한국산만 넣는 분류. K팝 공식 상품은 다른 나라에서 만들었으면 그 나라를 적는다.
+KOREAN_ONLY = {"beauty": "화장품", "gifts": "한국 선물", "clothes": "옷", "kitchen": "주방 가전"}
 
 # 첫 앱에 그림까지 들어 있는 상품. 그 뒤에 더한 상품은 added와 그림이 있어야 한다.
 FIRST = set("""
@@ -39,8 +42,8 @@ dr-althea-345-relief-cream aestura-atobarrier-365 unove-hair-mask-double bioheal
 laneige-lip-sleeping-mask
 """.split())
 
-MUST = {"id", "section", "maker", "name", "note", "price", "shop", "checkedAt", "madeIn", "url"}
-MAY = {"from", "unscented", "low", "added", "priced", "checked", "send", "soldOut", "natural"}
+MUST = {"id", "section", "maker", "name", "note", "shop", "checkedAt", "madeIn", "url"}
+MAY = {"price", "local", "from", "unscented", "low", "added", "priced", "checked", "send", "soldOut", "natural"}  # 값은 price(미국 달러)나 local(나라마다 그 나라 돈) 하나로 적는다
 
 # 총액을 보여 주는 나라. 상품값이 나오는 곳에 배송비와 세금을 더한 값도 함께 보여야 해서, 세 나라가 모두 있어야 한다.
 COUNTRIES = {"uk", "canada", "australia"}
@@ -90,15 +93,26 @@ def door(d):
     if set(d["shops"]) != set(SHOPS):
         bad.append(f"배송을 적은 판매처가 다릅니다: {sorted(d['shops'])}")
         return
+    def rising(steps):
+        return (isinstance(steps, list) and steps and [x[0] for x in steps] == sorted({x[0] for x in steps})
+                and number(steps[0][0], 0, 1000) and all(number(x[1], 0, 100) for x in steps))
+
     for shop, s in d["shops"].items():
-        steps = s.get("steps", [[0, 0]])
+        if set(s) - {"by", "steps", "local", "only", "adds", "note"}:
+            bad.append(f"{shop}: 모르는 칸 {sorted(set(s) - {'by', 'steps', 'local', 'only', 'adds', 'note'})}")
         if not s.get("by"):
             bad.append(f"{shop}: 무엇으로 보내는지(by)를 적습니다")
-        if (not steps or steps[0][0] != 0 or [x[0] for x in steps] != sorted({x[0] for x in steps})
-                or not all(number(x[1], 0, 100) for x in steps)):
-            bad.append(f"{shop}: steps는 [상품값, 배송비]를 0부터 차례로 적습니다: {steps}")
-        if set(s.get("adds", [])) - COUNTRIES:
-            bad.append(f"{shop}: adds에 모르는 나라가 있습니다: {s['adds']}")
+        if "steps" in s and ("local" in s or not rising(s["steps"]) or s["steps"][0][0] != 0):
+            bad.append(f"{shop}: steps는 미국 달러로 [상품값, 배송비]를 0부터 차례로 적습니다: {s['steps']}")
+        if "local" in s and (not isinstance(s["local"], dict) or not s["local"] or set(s["local"]) - COUNTRIES or not all(rising(x) for x in s["local"].values())):
+            bad.append(f"{shop}: local은 나라마다 그 나라 돈으로 [상품값, 배송비]를 차례로 적습니다. 첫 줄이 0보다 크면 그 아래의 배송비는 모른다는 뜻입니다: {s['local']}")
+        for name in ("adds", "only"):
+            if name in s and (not s[name] or set(s[name]) - COUNTRIES):
+                bad.append(f"{shop}: {name}에 모르는 나라가 있습니다: {s[name]}")
+        if "only" in s and "local" in s and set(s["local"]) - set(s["only"]):
+            bad.append(f"{shop}: 보내지 않는 나라의 배송비가 적혀 있습니다")
+        if "note" in s and not re.fullmatch(r"[A-Z][^\n]{20,200}\.", s["note"]):
+            bad.append(f"{shop}: note에는 짧은 영어 문장을 적습니다: {s['note']!r}")
 
 
 def delivery(d, shop, total):
@@ -167,8 +181,19 @@ def main():
             bad.append(f"{where}: 모르는 분류 {p['section']}")
         if p["section"] in KOREAN_ONLY and p["madeIn"] != "Korea":
             bad.append(f"{where}: {KOREAN_ONLY[p['section']]}은 한국산만 넣습니다({p['madeIn']})")
-        if not (isinstance(p["price"], (int, float)) and p["price"] > 0 and round(p["price"], 2) == p["price"]):
-            bad.append(f"{where}: 값이 이상합니다: {p['price']}")
+        own = d["door"]["shops"].get(p["shop"], {}).get("local")  # 나라마다 그 나라 돈으로 값을 매기는 가게
+        prices = p.get("local") if own else {"price": p.get("price")}
+        if ("price" in p) == ("local" in p) or ("local" in p) != bool(own):
+            bad.append(f"{where}: 값은 price나 local 하나로 적습니다. 나라마다 값이 다른 가게의 상품만 local입니다")
+            continue
+        if not isinstance(prices, dict) or not prices or not all(number(x, 0.01, 5000) and round(x, 2) == x for x in prices.values()):
+            bad.append(f"{where}: 값이 이상합니다: {prices}")
+            continue
+        for c, x in prices.items() if own else ():
+            if c not in own:
+                bad.append(f"{where}: {p['shop']}의 {c} 배송비를 적지 않았습니다")
+            elif x < own[c][0][0]:
+                bad.append(f"{where}: {c}에서 {x}어치의 배송비를 모릅니다")
         for name in ("maker", "name", "note", "shop", "checkedAt", "madeIn"):
             if not isinstance(p[name], str) or not p[name].strip():
                 bad.append(f"{where}: {name}이(가) 비어 있습니다")
@@ -182,10 +207,12 @@ def main():
             bad.append(f"{where}: 주소에 꼬리표가 붙어 있습니다. 이 앱 버전은 수수료 링크를 받지 않습니다")
         if p["shop"] not in d["delivery"]:
             bad.append(f"{where}: {p['shop']}의 배송비 안내가 없습니다")
-        elif "steps" not in d["door"]["shops"][p["shop"]]:
+        elif not own and "steps" not in d["door"]["shops"][p["shop"]]:
             send = p.get("send") or {}
             if set(send) != COUNTRIES or not all(number(x, 5, 150) for x in send.values()):
                 bad.append(f"{where}: {p['shop']}의 상품에는 세 나라까지의 배송비(send)를 적습니다: {send}")
+        elif "send" in p:
+            bad.append(f"{where}: 배송비를 상품값으로 정하는 가게의 상품에는 send를 적지 않습니다")
         if "soldOut" in p and p["soldOut"] is not True:
             bad.append(f"{where}: 품절이 아니면 soldOut을 지웁니다")
         if "natural" in p and not (isinstance(p["natural"], str) and re.fullmatch(r"[A-Z][^\n]{5,80}\.", p["natural"])):
@@ -201,7 +228,7 @@ def main():
     pair = [p for p in d["items"] if p["id"] in b["items"]]
     if len(b["items"]) != 2 or len(pair) != 2 or len({p["shop"] for p in pair}) != 1:
         bad.append("묶음은 목록에 있는, 판매처가 같은 상품 두 개여야 합니다")
-    elif delivery(d, pair[0]["shop"], sum(p["price"] for p in pair)) != 0:
+    elif any("price" not in p for p in pair) or delivery(d, pair[0]["shop"], sum(p["price"] for p in pair)) != 0:
         bad.append("이 두 개를 함께 사도 배송비가 없어지지 않습니다")
     finish(d)
 

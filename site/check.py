@@ -38,10 +38,15 @@ def same_as_app():
     data = {"door": {
         "rates": {"uk": 0.7845, "canada": 1.4377, "australia": 1.5396},
         "taxes": {"uk": uk, "canada": canada, "australia": australia},
-        "shops": {"A": {"by": "FedEx"}, "B": {"by": "Korea Post", "steps": [[0, 5], [50, 0]]}, "C": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]}, "D": {"by": "Courier", "steps": [[0, 0]]}}}}
+        "shops": {"A": {"by": "FedEx"}, "B": {"by": "Korea Post", "steps": [[0, 5], [50, 0]]}, "C": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]}, "D": {"by": "Courier", "steps": [[0, 0]]},
+                  "E": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "In your money."},
+                  "F": {"by": "Courier", "local": {"canada": [[70, 0]]}, "only": ["canada"], "adds": ["canada"]}}}}
 
     def item(shop, price, **more):
         return {"shop": shop, "price": price, "madeIn": "Korea", **more}
+
+    def own(shop, **local):
+        return {"shop": shop, "local": local, "madeIn": "Korea"}
 
     send = {"uk": 35.59, "canada": 35.21, "australia": 31.42}
     album = item("A", 22.2, send=send)
@@ -57,6 +62,12 @@ def same_as_app():
         (item("A", 13.9, send=ten), sums.CANADA, "US$23.90", "CA$34", "US$0.00"),
         (item("D", 13.5), sums.AUSTRALIA, "US$13.50\u201315", "A$20\u201323", "up to US$1.35"),
         (item("D", 20.8), sums.CANADA, "US$21\u201324", "CA$31\u201335", "US$1.04 to US$3.12"),
+        (own("E", canada=110, australia=100), sums.CANADA, "CA$130\u2013142", "", "CA$5.50 to CA$16.50"),
+        (own("E", canada=110, australia=100), sums.AUSTRALIA, "A$100\u2013110", "", "up to A$10.00"),
+        (own("E", canada=70, australia=70), sums.CANADA, "CA$88\u201396", "", "CA$3.50 to CA$10.50"),
+        (own("E", canada=70, australia=70), sums.AUSTRALIA, "A$85\u201394", "", "up to A$8.50"),
+        (own("E", canada=10, australia=10), sums.CANADA, "CA$25\u201327", "", "CA$0.50 to CA$1.50"),
+        (own("F", canada=899), sums.CANADA, "CA$943\u20131,034", "", "CA$44.95 to CA$134.85"),
     ):
         d = sums.door(data, [thing], country)
         got = (d.total, d.local, d.tax_text)
@@ -64,6 +75,12 @@ def same_as_app():
     two = sums.door(data, [item("B", 28), item("B", 25)], sums.UK)
     need((two.delivery, two.total) == (0, "US$53\u201364"), f"묶음의 총액이 앱과 다릅니다: {two.total}")
     need(sums.door(data, [album, album], sums.CANADA) is None, "무게로 보내는 상품 둘의 배송비를 지어냈습니다")
+    # 나라마다 값을 따로 매기는 가게: 보내지 않거나 배송비를 모르면 총액이 없다
+    two = sums.door(data, [own("E", canada=110), own("E", canada=30)], sums.CANADA)
+    need((two.delivery, two.total) == (0, "CA$147\u2013161"), f"함께 산 옷의 총액이 앱과 다릅니다: {two.total}")
+    for thing, country, why in ((own("F", canada=899), sums.AUSTRALIA, "Not sent to Australia"), (own("E", canada=110), sums.UK, "Not checked for the UK yet"), (own("F", canada=40), sums.CANADA, "Not checked for Canada yet")):
+        need(sums.door(data, [thing], country) is None, f"모르는 총액을 지어냈습니다: {country.title}")
+        need(sums.no_door(data, thing, country) == why, f"총액이 없는 까닭이 앱과 다릅니다: {sums.no_door(data, thing, country)}")
 
 
 # ───────────────────────── 페이지
@@ -171,14 +188,14 @@ def look(folder, preview, data, sellers):
         need(p in pages, f"상품 페이지가 없습니다: {i['id']}")
         if p in pages:
             text = pages[p].text
-            for must in (sums.usd(i["price"]), i["madeIn"], i["shop"], i["checkedAt"], i["maker"]):
+            for must in (sums.price_text(i), i["madeIn"], i["shop"], i["checkedAt"], i["maker"]):
                 need(html.unescape(must) in text, f"{i['id']}: '{must}'이 페이지에 없습니다")
             need(any(a.get("href") == i["url"] for _, a in pages[p].tags), f"{i['id']}: 판매처 주소가 목록과 다릅니다")
     # 모양 파일이 부르는 글꼴과 그림
     for url in re.findall(r'url\("([^"]+)"\)', (folder / "assets/site.css").read_text(encoding="utf-8")):
         need((folder / "assets" / url.partition("?")[0]).is_file(), f"모양 파일이 없는 것을 부릅니다: {url}")
     left = {f for f in (folder / "assets").rglob("*") if f.is_file()} - used
-    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css")  # 모양 파일이나 주소에서 부르는 것
+    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/quilt.svg", "art/stamp.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css")  # 모양 파일이나 주소에서 부르는 것
     unused = [str(f.relative_to(folder / "assets")) for f in sorted(left)]
     unused = [f for f in unused if not f.startswith(known)]
     need(not unused, f"아무 데서도 쓰지 않는 파일: {unused}")
@@ -203,7 +220,8 @@ def main():
         need(json.loads((a.app / "assets/data/sellers.json").read_text(encoding="utf-8")) == sellers, "판매처 명단이 앱의 것과 다릅니다")
 
     # 제조국의 근거가 적어 둔 곳의 주소인지, 상품이 정해 둔 판매처로 이어지는지
-    hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr", "Jolse": "jolse.com", "COKODIVE": "cokodive.com"}
+    hosts = {"Weverse Shop": "shop.weverse.io", "SMTOWN &STORE": "en.smtownandstore.com", "Musinsa": "www.musinsa.com", "OLIVE YOUNG Global": "global.oliveyoung.com", "OLIVE YOUNG Korea": "www.oliveyoung.co.kr", "Jolse": "jolse.com", "COKODIVE": "cokodive.com",
+             "W Concept": "www.wconcept.com", "Hurom Korea": "www.hurom.co.kr", "Williams Sonoma": "www.williams-sonoma.com"}
     brands = {b["name"]: b for b in sellers["brands"]}
     for i in data["items"]:
         f = facts["items"].get(i["id"])
@@ -216,9 +234,9 @@ def main():
         site = facts["shops"][i["shop"]]["site"]
         host = urllib.parse.urlparse(i["url"]).hostname or ""
         need(host == site or host.endswith("." + site), f"{i['id']}: 상품 주소({host})가 {site}의 것이 아닙니다")
-        need(i["section"] not in ("beauty", "gifts") or i["madeIn"] == "Korea", f"{i['id']}: 한국산이 아닌 화장품이나 선물")
+        need(i["section"] not in build.KOREAN_ONLY or i["madeIn"] == "Korea", f"{i['id']}: 한국산이 아닌 {i['section']}")
         # K팝 상품의 제조국은 파는 곳이 아니라 소속사의 가게에서 확인한다
-        need(i["section"] in ("beauty", "gifts") or i["checkedAt"] != i["shop"], f"{i['id']}: 제조국을 소속사의 가게에서 확인하지 않았습니다")
+        need(i["section"] in build.KOREAN_ONLY or i["checkedAt"] != i["shop"], f"{i['id']}: 제조국을 소속사의 가게에서 확인하지 않았습니다")
         # 브랜드가 적어 둔 가게는 그 브랜드의 상품만 이어 준다
         if "named" in facts["shops"][i["shop"]]:
             b = brands.get(i["maker"], {"shops": []})

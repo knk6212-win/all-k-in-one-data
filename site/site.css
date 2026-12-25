@@ -14,7 +14,7 @@
   --indigo: #2F4E96; --field: #6C86BE; --made: #1F6B58;
   --hanji: #FFFAEF; --plaster: #FFF3DC;
   --jade: #DDF1EB; --lilac: #EBE4F6;
-  --ramie: #FFF3D6; --door: #4C6AA6; --celadon: #CFEAE2; --cloud: #DDD3EF; --peach: #FCDFC2;
+  --ramie: #FFF3D6; --door: #4C6AA6; --celadon: #CFEAE2; --cloud: #DDD3EF; --peach: #FCDFC2; --blush: #F9D3D8; --sprout: #DCEBC4;
   --goods: #2F4E96; --delivery: #9DBDE8; --tax: #F3C95A;
   --round: 22px;
 }
@@ -121,6 +121,8 @@ h3 .count { font-size: .8em; }
 .plate.sticks { background: var(--door) url("art/door.svg") center / cover; }
 .plate.goods { background: var(--cloud) url("art/cloud.svg") center / cover; }
 .plate.gifts { background: var(--peach) url("art/chilbo.svg") center / cover; }
+.plate.clothes { background: var(--blush) url("art/quilt.svg") center / cover; }
+.plate.kitchen { background: var(--sprout) url("art/stamp.svg") center / cover; }
 .plate.beauty { background: var(--celadon); }
 .plate .goods { position: relative; width: 62%; }
 .plate.sticks .goods { width: 60%; }
@@ -188,7 +190,7 @@ main .shelf { margin: 0; }
 .plate.wide.albums .goods { width: 36%; margin-inline: -3%; }
 .plate.wide.beauty { background: linear-gradient(transparent 80%, #B98A6C 80% 84%, #A5735A 84% 87%, transparent 87%), var(--celadon); padding-bottom: 10.4%; }
 .broad .plate.wide.beauty { padding-bottom: 6.1%; }
-.plate.wide.gifts { align-items: center; padding-bottom: 0; }
+.plate.wide.gifts, .plate.wide.clothes, .plate.wide.kitchen { align-items: center; padding-bottom: 0; }
 .shelf h3 { margin-top: 16px; font-size: 1.35rem; }
 .shelf ul { margin-top: 8px; list-style: none; padding: 0; }
 .shelf p { margin-top: 10px; }
@@ -266,6 +268,7 @@ main .to-door { margin: 0; }
 .to-door.canada { background: var(--jade); }
 .to-door.australia { background: var(--lilac); }
 .to-door .total { margin-top: 4px; color: var(--ink); font-weight: 900; font-size: 2.1rem; line-height: 1.15; letter-spacing: -.015em; }
+.to-door .total.none { font-size: 1.5rem; }
 .to-door .local { margin-top: 2px; font-weight: 700; }
 .to-door dl { margin-top: 14px; }
 .to-door dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid #23274526; }
