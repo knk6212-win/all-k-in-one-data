@@ -7,7 +7,7 @@ The product list read by the All K in One app. Group and brand names only say wh
 ## 목록을 고칠 때
 
 1. `v1/products.json`을 고치고 맨 위의 `rev`를 1 올립니다. 앱은 `rev`가 더 큰 목록만 받습니다.
-2. 새 상품이면 올린 날을 `added`에 적고, 직접 그린 그림을 `v1/goods/<id>.png`로 넣습니다. 그 그룹을 고르고 알림을 켠 사람에게 알림이 갑니다.
+2. 새 상품이면 올린 날을 `added`에 적고, 직접 만든 3D 그림을 `v1/goods/<id>.png`(480 x 480, 60KB까지)로 넣습니다. 그 그룹을 고르고 알림을 켠 사람에게 알림이 갑니다.
 3. `python3 tool/check.py`와 `python3 site/check.py`로 확인한 뒤 올립니다. 인터넷에는 5분쯤 뒤에 바뀐 목록이 보입니다.
 
 값과 배송비, 환율은 일주일에 한 번 다시 봅니다. 판매처에서 다시 본 상품은 `priced`를, 배송비를 다시 보았으면 `door`의 `seen`을 그날로 고칩니다.

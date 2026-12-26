@@ -134,9 +134,11 @@ class Site:
         h = f' hreflang="{lang}"' if lang else ""
         return f'<a href="{E(url)}"{c}{h} target="_blank" rel="noopener">{text}{OUT}</a>'
 
-    def img(self, name, w, h, cls="", alt="", lazy=True):
+    def img(self, name, w, h, cls="", alt="", lazy=True, big=False):
+        """3D로 만든 그림은 webp, 처마와 무늬는 svg. 상품 그림은 상품 페이지에 쓸 큰 것(-l)이 따로 있다."""
         c = f' class="{cls}"' if cls else ""
-        return (f'<img src="{self.to("/assets/art/" + name + ".svg")}" alt="{E(alt)}" width="{w}" height="{h}"{c}'
+        file = name + ("-l.webp" if big else ".webp") if (HERE / "art" / f"{name}.webp").is_file() else name + ".svg"
+        return (f'<img src="{self.to("/assets/art/" + file)}" alt="{E(alt)}" width="{w}" height="{h}"{c}'
                 f'{" loading=lazy" if lazy else ""}>')
 
     def mail(self):
@@ -171,7 +173,7 @@ class Site:
 <meta property="og:image" content="{BASE}/assets/share.png">
 <meta property="og:image:alt" content="All K in One. Korean goods, checked before you buy.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{self.to("/assets/art/icon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{self.to("/assets/icon-96.png")}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="{self.to("/assets/icon-180.png")}">
 <link rel="preload" href="{self.to("/assets/fonts/gothic-a1-900.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{self.to("/assets/site.css")}">
@@ -179,7 +181,7 @@ class Site:
 <body class="is-{kind}">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top wrap">
-<a class="logo" href="{self.to("/")}">{self.img("brand", 44, 44, lazy=False)}<span>All K in One</span></a>
+<a class="logo" href="{self.to("/")}">{self.img("brand", 52, 52, lazy=False)}<span>All K in One</span></a>
 <nav class="nav" aria-label="Main"><ul>{nav}</ul></nav>
 <details class="menu"><summary>Menu</summary><nav aria-label="Main"><ul>{nav}</ul></nav></details>
 </header>
@@ -216,7 +218,7 @@ class Site:
 <div class="tiles"></div>
 <div class="wrap">
 <div class="cols">
-<div class="who"><p class="logo">{self.img("brand", 44, 44)}<span>All K in One</span></p>
+<div class="who"><p class="logo">{self.img("brand", 52, 52)}<span>All K in One</span></p>
 <p>Made by {MAKER} in South Korea.<br>{self.mail()}</p></div>
 {cols}
 </div>
@@ -246,7 +248,7 @@ class Site:
         s = item["section"]
         low = " low" if item.get("low") else ""
         table = self.img("soban", 170, 150, "table") if s == "beauty" else ""
-        return f'<span class="plate {s}{low}{" " + cls if cls else ""}">{table}{self.img("goods/" + item["id"], 120, 120, "goods")}</span>'
+        return f'<span class="plate {s}{low}{" " + cls if cls else ""}">{table}{self.img("goods/" + item["id"], 120, 120, "goods", big="big" in cls)}</span>'
 
     def card(self, item):
         to = "".join(f'<span class="to">{x}</span>' for x in self.reach(item))

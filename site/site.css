@@ -115,22 +115,23 @@ p + p, p + ul, p + ol, ul + p, ol + p, table + p, p + table, dl + p { margin-top
 .count { font-size: .62em; font-weight: 700; color: var(--grey); letter-spacing: 0; white-space: nowrap; }
 h3 .count { font-size: .8em; }
 
-/* 그림과 그 뒤의 바탕 */
+/* 그림과 그 뒤의 바탕. 조각보와 누빈 천은 무늬가 짙어, 같은 색을 엷게 덮어 상품이 또렷하게 한다. */
 .plate { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: var(--round); aspect-ratio: 1.12; }
-.plate.albums { background: var(--ramie) url("art/cloth.svg") center / cover; }
+.plate.albums { background: linear-gradient(rgb(255 243 214 / .5) 0 0), var(--ramie) url("art/cloth.svg") center / cover; }
 .plate.sticks { background: var(--door) url("art/door.svg") center / cover; }
 .plate.goods { background: var(--cloud) url("art/cloud.svg") center / cover; }
 .plate.gifts { background: var(--peach) url("art/chilbo.svg") center / cover; }
-.plate.clothes { background: var(--blush) url("art/quilt.svg") center / cover; }
+.plate.clothes { background: linear-gradient(rgb(249 211 216 / .45) 0 0), var(--blush) url("art/quilt.svg") center / cover; }
 .plate.beauty { background: var(--celadon); }
-.plate .goods { position: relative; width: 62%; }
-.plate.sticks .goods { width: 60%; }
-.plate.beauty .goods { position: absolute; left: 22%; bottom: 19.1%; width: 56%; }
-.plate.beauty.low .goods { bottom: 15%; }
-.plate .table { position: absolute; width: 66%; bottom: 3%; left: 17%; }
+.plate .goods { position: relative; width: 78%; }
+.plate.sticks .goods { width: 76%; }
+.plate.beauty .goods { position: absolute; left: 17.5%; bottom: 20.5%; width: 65%; }
+.plate.beauty.low .goods { bottom: 15.3%; }
+.plate .table { position: absolute; width: 76%; bottom: 1.5%; left: 12%; }
 .plate.big { border-radius: 28px; aspect-ratio: 1; }
-.plate.big.beauty .goods { bottom: 17.4%; }
-.plate.big.beauty.low .goods { bottom: 13.7%; }
+.plate.big .table { bottom: 4%; }
+.plate.big.beauty .goods { bottom: 21%; }
+.plate.big.beauty.low .goods { bottom: 16.4%; }
 
 .grid { display: grid; gap: 34px 20px; list-style: none; padding: 0; margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .item { position: relative; display: flex; flex-direction: column; margin: 0; line-height: 1.38; }
@@ -183,8 +184,8 @@ h3 .count { font-size: .8em; }
 .shelf { margin: 0; }
 main .shelf { margin: 0; }
 .plate.wide { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1.55; padding: 0 5% 6%; }
-.plate.wide .goods, .plate.wide.sticks .goods, .plate.wide.beauty .goods { position: relative; left: 0; bottom: 0; width: 32%; margin: 0; }
-.plate.wide.albums .goods { width: 36%; margin-inline: -3%; }
+.plate.wide .goods, .plate.wide.sticks .goods, .plate.wide.beauty .goods { position: relative; left: 0; bottom: 0; width: 37%; margin: 0 -2%; }
+.plate.wide.albums .goods { width: 39%; margin-inline: -3.2%; }
 .plate.wide.beauty { background: linear-gradient(transparent 80%, #B98A6C 80% 84%, #A5735A 84% 87%, transparent 87%), var(--celadon); padding-bottom: 10.4%; }
 .plate.wide.gifts, .plate.wide.clothes { align-items: center; padding-bottom: 0; }
 .shelf h3 { margin-top: 16px; font-size: 1.35rem; }
@@ -201,7 +202,7 @@ main .brandbox { margin: 0; }
 .brandbox { padding: 16px 16px 22px; border-radius: 28px; background: #fff; }
 .brandbox > div { padding: 0 8px; }
 .brandbox .plate { aspect-ratio: 2.1; }
-.brandbox .plate.wide .goods { width: 25%; margin-inline: 1.5%; }
+.brandbox .plate.wide .goods { width: 30%; margin-inline: .5%; }
 .brandbox h3 { margin-top: 16px; font-size: 1.35rem; }
 .brandbox h3 + p { margin-top: 2px; color: var(--grey); }
 .brandbox ul { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; list-style: none; padding: 0; }
@@ -398,15 +399,15 @@ span[lang="ko"] { white-space: nowrap; }
   .two, .product { grid-template-columns: minmax(0, 1fr); }
   .buy .price span { display: block; line-height: 1.45; }
   .plate.big { aspect-ratio: 1.35; }
-  .plate.big .goods { width: 44%; }
-  .plate.big.beauty .goods { left: 30%; bottom: 16.5%; width: 40%; }
-  .plate.big.beauty.low .goods { bottom: 12.9%; }
-  .plate.big .table { width: 46%; left: 27%; }
+  .plate.big .goods { width: 56%; }
+  .plate.big.beauty .goods { left: 23.5%; bottom: 20.8%; width: 53%; }
+  .plate.big.beauty.low .goods { bottom: 15.7%; }
+  .plate.big .table { width: 62%; left: 19%; bottom: 2%; }
   .head { gap: 12px; }
   .head .art { position: absolute; right: 20px; margin: 0; }
   .head .art + *, .head > div { max-width: none; }
   .art.sit, .art.jar { bottom: 0; }
-  .art.sit { width: 104px; }
+  .art.sit { display: none; } /* 좁은 화면에서는 분류 단추가 그 자리까지 온다 */
   .art.jar { width: 180px; right: -14px !important; }
   .art.hang { top: -72px; width: 104px; }
   .head:has(.hang) h1 { padding-right: 84px; }
@@ -431,6 +432,10 @@ span[lang="ko"] { white-space: nowrap; }
   .checked td:nth-child(2)::before { content: none; }
 }
 @media (max-width: 520px) {
+  /* 칸이 작은 목록에서는 소반을 빼고 화장품을 크게 */
+  .item .plate.beauty .table, .sum .plate.beauty .table { display: none; }
+  .item .plate.beauty .goods, .item .plate.beauty.low .goods, .sum .plate.beauty .goods, .sum .plate.beauty.low .goods { left: 9%; bottom: 3%; width: 82%; }
+  .item .plate .goods { width: 84%; }
   .sum { grid-template-columns: 78px minmax(0, 1fr); gap: 14px; padding: 16px; }
   .sum .plate { border-radius: 16px; }
   .row { flex-direction: column; }
@@ -448,10 +453,7 @@ span[lang="ko"] { white-space: nowrap; }
   .item > * { grid-column: 2; }
   .item .plate { grid-column: 1; grid-row: 1 / span 12; align-self: start; margin: 2px 0 0; aspect-ratio: 1; }
 }
-/* 보자기 그림이 분류 단추 뒤로 숨지 않게 */
-@media (min-width: 521px) and (max-width: 700px) { .head:has(.sit) .jump { padding-right: 112px; } }
-@media (max-width: 374px) { .art.sit { width: 84px; } .head:has(.coin) h1 { padding-right: 84px; } }
-@media (max-width: 339px) { .art.sit { display: none; } }
+@media (max-width: 374px) { .head:has(.coin) h1 { padding-right: 84px; } }
 @media print { .top nav, .menu, .foot, .saek, .check { display: none; } }
 
 /* 좁은 화면에서는 한글 낱말 표의 첫 칸도 줄을 바꾼다 */
