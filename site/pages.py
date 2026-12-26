@@ -444,7 +444,7 @@ def guides(s):
     s.write("/guides/", "Guides to buying from Korea",
             "Short guides: what a parcel from Korea costs, which album version to pick, how to read a skincare label, and what to do when something goes wrong.",
             body, head=s.head("Guides to buying from Korea", "Short answers to the questions that come up before you order. Each guide names its sources and the day we read them."),
-            sky="ask", art=s.img("lanterns", 191, 264, "art hang", "Two paper lanterns", lazy=False))
+            sky="ask", art=s.img("lanterns", 180, 264, "art hang", "Two paper lanterns", lazy=False))
 
 
 def article(s, path, lead, body, sources, sky="ask", last=READ):
