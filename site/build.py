@@ -395,7 +395,8 @@ class Site:
         body = f"""<div class="wrap">
 <p class="crumbs">{self.a("/items/", "Items")} <span aria-hidden="true">/</span> {self.a("/items/#" + item["section"], SECTIONS[item["section"]][0])}</p>
 <div class="product">
-{self.plate(item, "big")}
+<div class="shown">{self.plate(item, "big")}
+<p class="small">This is our own drawing, not a photo. {self.ext(item["url"], "See photos of the real item at " + E(item["shop"]))}</p></div>
 <div class="buy">
 <p class="maker">{E(item["maker"])}</p>
 <h1>{E(item["name"])}</h1>

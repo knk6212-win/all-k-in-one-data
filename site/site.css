@@ -267,6 +267,7 @@ main .wrap > .small:first-child { margin-top: 28px; }
 /* 상품 하나 */
 .crumbs { padding-top: 22px; font-weight: 700; font-size: .96rem; }
 .product { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 18px; }
+.shown .small { margin-top: 12px; }
 .buy h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); margin-top: 2px; }
 .buy .note { margin-top: 6px; font-size: 1.0625rem; }
 .buy .maker { font-size: 1.1rem; }

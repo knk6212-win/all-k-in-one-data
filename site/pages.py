@@ -360,7 +360,7 @@ def items(s):
                   "The first price is the shop's own, most often in US dollars. Below it is what the item costs at your door when you order it on its own, with delivery and tax.",
                   f'<ul class="jump">{jump}</ul>')
     body = f"""<div class="wrap">
-<p class="small">Prices seen on {when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it. We list only shops that have a partner programme, because we hope to earn from it later. {s.a("/how-we-check/#earn", "How we earn")}</p>
+<p class="small">The pictures are our own drawings. Each item page leads to the shop's photos. Prices seen on {when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it. We list only shops that have a partner programme, because we hope to earn from it later. {s.a("/how-we-check/#earn", "How we earn")}</p>
 {lists}
 {tip}
 <section class="plain"><h2>Is something missing?</h2>
