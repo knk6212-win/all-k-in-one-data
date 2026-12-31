@@ -819,7 +819,7 @@ def smtown(s):
     balms = [i for i in s.data["items"] if i["id"].startswith("fansignal-")]
     lights = "".join(f'<tr><th scope="row">{E(g)}</th><td>US${p:.2f}</td></tr>' for g, p in FANLIGHTS)
     body = f"""<h2 id="notice">What the shop says</h2>
-<p>SMTOWN GLOBAL SHOP was an official shop of SM Entertainment for buyers outside Korea. It sold albums, light sticks and goods of groups such as aespa, NCT, RIIZE and EXO. A notice on {s.ext(SM_GLOBAL, "its website")} now says:</p>
+<p>SMTOWN GLOBAL SHOP was an online shop of SM Entertainment with prices in US dollars. It sold albums, light sticks and goods of groups such as aespa, NCT, RIIZE and EXO. A notice on {s.ext(SM_GLOBAL, "its website")} now says:</p>
 <ul class="ticks">
 <li>It took its last orders on Friday 11 December 2026, at 5 p.m. Pacific Time.</li>
 <li>It sent its last parcels on Tuesday 15 December 2026. Some of them may still be on their way.</li>
@@ -930,7 +930,7 @@ def tour(s):
 <h2 id="ready">Get it ready at home</h2>
 <ul class="ticks">
 <li>Buy three new alkaline AAA batteries. They are not in the box. Take a second set to the concert.</li>
-<li>Switch it on, and try the colours. If some of them look wrong, the batteries are weak.</li>
+<li>Switch it on, and try the colours. If some of them look wrong, the batteries may be weak.</li>
 <li>Get the app \u201cBTS Official Light Stick Ver.4\u201d on your phone. The notices for other cities asked people to update the light stick with it before the show.</li>
 <li>Read what {s.ext("https://www.marvelstadium.com.au/", "Marvel Stadium")} or {s.ext("https://www.accorstadium.com.au/", "Accor Stadium")} says about what you can bring.</li>
 <li>Take the batteries out after the concert, because old ones can leak.</li>
