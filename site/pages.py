@@ -39,9 +39,27 @@ WEVERSE = "https://shop.weverse.io/en/shop/USD/artists/"
 SMTOWN = "https://en.smtownandstore.com/product/detail.html?product_no="
 HYALURONIC = "https://www.musinsa.com/products/1581212"  # 하루하루원더 10 히알루론 크림(라벤더 오일이 든 것)
 
+SM_GLOBAL = "https://global.shop.smtown.com/"
+SM_HELP = "https://en.smtownandstore.com/shopinfo/guide.html"
+SM_FANLIGHTS = "https://en.smtownandstore.com/category/official-fanlight/442/"
+COKO_SHIPPING = "https://cokodive.com/policies/shipping-policy"
+COKO_PREPARE = "https://cokodive.com/blogs/fan-guides/prepare-bts-official-light-stick-ver-4-before-concert"
+JOLSE_SKIN = "https://jolse.com/product/skin1004-madagascar-centella-light-cleansing-oil-200ml/28746/"
+BTS_NOTICE = "https://weverse.io/bts/notice/33579"
+BTS_DATES = "https://themusic.com/news/bts-add-extra-show-to-2027-australian-tour/65FR__7h4OM/02-06-26"
+ACCOR = "https://www.accorstadium.com.au/articles/bts_announce_arirang_world_tour_dates_for_accor_stadium"
+TOUR_SALE = "https://x.com/weverseshop/status/2043872878714654775"
+
 READ = "2026-12-25"  # 아래의 정부 안내와 누리집을 읽은 날
 OWN_READ = "2026-12-26"  # 본사가 직접 하는 두 가게의 규칙과 배송비를 읽은 날
 PLAVE_SET, PLAVE_ONE, PLAVE_DAY = 31.83, 6.36, "2026-12-26"  # 위버스샵의 HYPERDRIVE Racer Ver. 다섯 장 묶음과 한 장
+TOLD = "2026-12-31"  # SM 가게, 판매처 견주기, BTS 호주 공연 글의 자료를 읽은 날
+FANLIGHTS = [("TVXQ!", 31.11), ("SUPER JUNIOR, special edition", 34.81), ("SHINee", 31.11), ("EXO, Ver.3.0", 31.85), ("Red Velvet, Ver.2", 34.81),
+             ("NCT DREAM", 33.33), ("WayV, Ver.2.0", 33.33), ("RIIZE", 34.81), ("NCT WISH", 33.33), ("Hearts2Hearts", 34.81)]  # TOLD에 본 SMTOWN &STORE의 값
+# 주문할 날은 첫 공연 전날부터 평일 20일(준비 10일, 배송 10일)을 거꾸로 센 것. 호주의 날(1월 26일)과 한국의 설 연휴(2월 6~9일)는 뺐다
+TOUR = [("Melbourne", "Marvel Stadium", "Wednesday 10, Friday 12 and Saturday 13 February 2027", "7\u00a0January\u00a02027"),
+        ("Sydney", "Accor Stadium", "Saturday 20 and Sunday 21 February 2027", "19\u00a0January\u00a02027")]
+OPENED_WITH = 8  # 홈페이지를 열 때의 안내 글 수
 COUNT = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 GUIDES = [
@@ -51,14 +69,20 @@ GUIDES = [
      "Photobook, compact, app or vinyl, and what \u201crandom\u201d means.", "album"),
     ("light-stick-checklist", "Before you buy an official light stick",
      "The version, the country, the batteries and the delivery cost.", "stick"),
+    ("bts-melbourne-sydney", "BTS in Melbourne and Sydney: the light stick to bring",
+     "Which version connects, what it costs and when to order it from Korea.", "calendar"),
     ("official-kpop-shops", "How to tell whether a K-pop shop is official",
      "Start from the agency's own website, then check the item.", "disc"),
+    ("smtown-global-shop", "SMTOWN GLOBAL SHOP has closed: where to buy now",
+     "Open orders, refunds, and the shops that still sell goods of SM artists.", "lanterns"),
     ("made-in-korea", "How to find out where an item was made",
      "The Korean words to look for on a shop page and on the pack.", "house"),
     ("korean-skincare-label", "How to read the label of Korean skincare",
      "The dates, the ingredients and the two company names.", "bottle"),
     ("korean-skincare-sellers", "How to check a seller of Korean skincare",
      "Use the list that the brand itself publishes.", "bride"),
+    ("yesstyle-jolse-stylevana", "Are YesStyle, Jolse and Stylevana official sellers of K-beauty?",
+     "What five Korean brands say about these shops and others.", "mapae"),
     ("problem-with-an-order", "When a parcel is late, damaged or wrong",
      "What the shops on our list ask for, and how long you have.", "hurt"),
 ]
@@ -77,10 +101,13 @@ def write_all(s):
     cost(s)
     versions(s)
     sticks(s)
+    tour(s)
     kpop(s)
+    smtown(s)
     made(s)
     label(s)
     skincare(s)
+    named(s)
     trouble(s)
     how(s)
     about(s)
@@ -295,6 +322,10 @@ def news(s):
     s.at = "/new/"
     guide = lambda path, text: s.a(f"/guides/{path}/", text)  # noqa: E731
     more = {
+        "2026-12-31": [
+            f"Three new guides: {guide('bts-melbourne-sydney', 'the light stick for the BTS concerts in Melbourne and Sydney')}, {guide('smtown-global-shop', 'where to buy now that SMTOWN GLOBAL SHOP has closed')}, and {guide('yesstyle-jolse-stylevana', 'whether YesStyle, Jolse and Stylevana are official sellers')}.",
+            "The pictures on this website are our own drawings. Each item page now has a link to the shop's photos of the real item.",
+        ],
         "2026-12-26": [
             f"A new page, {s.a('/direct/', 'Straight from the brand')}, shows items that a Korean company sells abroad in its own online shop. It starts with Beauty of Joseon, a skincare brand, and SUSUMU, a clothing brand.",
             f"The {s.a('/shops/', 'shop check')} now knows the sellers that Beauty of Joseon names on its website.",
@@ -302,23 +333,24 @@ def news(s):
             f"The {guide('kpop-album-versions', 'guide to album versions')} now shows what one, two and three albums cost in one parcel.",
         ],
         "2026-12-25": [
-            f"This website opened, with {s.a('/guides/', COUNT[len(GUIDES)] + ' guides')}.",
+            f"This website opened, with {s.a('/guides/', COUNT[OPENED_WITH] + ' guides')}.",
             f"The {s.a('/shops/', 'shop check')} now knows the sellers that Purito Seoul and AXIS-Y name on their websites.",
         ],
         START: ["We started the list for the Android app that we are testing."],
     }
-    days = sorted({first_day(i) for i in s.data["items"]}, reverse=True)
-    assert set(days) == set(more), "news()의 more에 새 날을 적으세요"
+    added = {first_day(i) for i in s.data["items"]}
+    assert added <= set(more), "news()의 more에 새 날을 적으세요"
+    days = sorted(more, reverse=True)
     word = {"albums": "albums", "sticks": "light sticks and parts", "goods": "K-pop goods", "beauty": "skincare and hair care items",
             "gifts": "Korean gifts", "clothes": "pieces of clothing"}
     body = ""
     for d in days:
         mine = [i for i in s.data["items"] if first_day(i) == d]
-        kinds = listing(s.a(f"/items/#{k}", f"{n}\u00a0{word[k]}") for k in SECTIONS if (n := sum(i["section"] == k for i in mine)))
+        kinds = listing(s.a(f"/items/#{k}", f"{n}\u00a0{word[k]}") for k in SECTIONS if (n := sum(i["section"] == k for i in mine))) if mine else ""
         # 가장 새로운 날의 상품만 하나씩 보여 준다
-        count = f"{len(mine)} new items: {kinds}." if d == days[0] else f"{len(mine)} items from that day are on the list now: {kinds}."
-        cards = f'<ul class="grid four">{"".join(s.card(i) for i in mine)}</ul>' if d == days[0] else ""
-        body += f'<section><h2 id="d{d}">{when(d)}</h2>' + "".join(f'<p class="measure">{x}</p>' for x in [*more[d], count]) + cards + "</section>"
+        count = [] if not mine else [f"{len(mine)} new items: {kinds}." if d == max(added) else f"{len(mine)} items from that day are on the list now: {kinds}."]
+        cards = f'<ul class="grid four">{"".join(s.card(i) for i in mine)}</ul>' if d == max(added) else ""
+        body += f'<section><h2 id="d{d}">{when(d)}</h2>' + "".join(f'<p class="measure">{x}</p>' for x in [*more[d], *count]) + cards + "</section>"
     s.write("/new/", "What is new on All K in One", "The items we added, the ones we took off the list and the guides we changed, day by day.",
             f'<div class="wrap">{body}</div>',
             head=s.head("What is new", "In Korea, a magpie is said to bring good news. Here is ours, day by day: what we added, what we took off the list and which guides we changed.",
@@ -448,14 +480,14 @@ def guides(s):
             sky="ask", art=s.img("lanterns", 180, 264, "art hang", "Two paper lanterns", lazy=False))
 
 
-def article(s, path, lead, body, sources, sky="ask", last=READ):
+def article(s, path, lead, body, sources, sky="ask", last=READ, read=READ):
     title, about = next((t, a) for p, t, a, _ in GUIDES if p == path)
     others = "".join(f'<li>{s.a(f"/guides/{p}/", t)}</li>' for p, t, _, _ in GUIDES if p != path)
     listed = "".join(f"<li>{x}</li>" for x in sources)
     face = next(f for p, _, _, f in GUIDES if p == path)
     whole = f"""{body}
 <section class="sources"><h2>Sources</h2>
-<p class="small">We read these pages on {when(READ)}, unless another day is given.</p>
+<p class="small">We read these pages on {when(read)}, unless another day is given.</p>
 <ul>{listed}</ul></section>
 <section><h2>More guides</h2><ul>{others}</ul></section>"""
     about = about if about.endswith(".") and len(about) > 60 else f"{title}. {about}"
@@ -548,7 +580,7 @@ def kpop(s):
     body = f"""<h2 id="agency">Start from the agency's website</h2>
 <p>Type the agency's own address into your browser. Do not use a link from an ad or a message. If the agency's website leads to a shop, that shop is the agency's. We did this for {len(live)} agencies on {when(live[0]["checked"])}:</p>
 <table class="stack"><thead><tr><th scope="col">Agency</th><th scope="col">Shop</th><th scope="col">Address</th><th scope="col">Where the agency says so</th></tr></thead><tbody>{rows}</tbody></table>
-<p>Two shops have changed. {E(closed["name"])} stopped taking new orders on {when(closed["closed"])}, so use {E(closed["instead"])} for SM artists. The shop once called JYP SHOP is now FANS SHOP.</p>
+<p>Two shops have changed. {E(closed["name"])} stopped taking new orders on {when(closed["closed"])}, so use {E(closed["instead"])} for SM artists. {s.a("/guides/smtown-global-shop/", "What it says about open orders")} The shop once called JYP SHOP is now FANS SHOP.</p>
 <h2 id="retailers">Shops that sell official goods for others</h2>
 <p>Many shops buy official albums and goods and sell them abroad. The goods are official even though the agency does not run the shop.</p>
 <p>For albums there is a public list to check. Hanteo Chart, a Korean music chart, names the stores whose sales it counts. Each store has a code and a mark that is renewed every year. {s.ext(HANTEO, "Search the list")}. Some shops show the mark on the page of an album. OLIVE YOUNG Global does, for example.</p>
@@ -769,6 +801,150 @@ def sticks(s):
             + [s.ext(u, f"Weverse Shop: Official Fanlight, {g}") for g, u, _ in lands]
             + [s.ext(f["illit-light-stick-keyring"]["proof"], "Weverse Shop: ILLIT Official Light Stick Keyring"),
                "The carts and product pages of " + s.ext(s.facts["shops"]["COKODIVE"]["home"], "COKODIVE")])
+
+
+# ───────────────────────── 12월 31일에 더한 글 셋
+
+def smtown(s):
+    """문을 닫은 SM의 해외 가게와, 지금 살 수 있는 곳"""
+    s.at = "/guides/smtown-global-shop/"
+    closed = next(o for o in s.sellers["official"] if o.get("closed"))
+    store = next(o for o in s.sellers["official"] if o["name"] == closed["instead"])
+    weverse = next(o for o in s.sellers["official"] if o["name"] == "Weverse Shop")
+    clean = lambda names: {n.split("|")[0] for n in names}  # noqa: E731
+    both = [n.split("|")[0] for n in weverse["artists"] if n.split("|")[0] in clean(store["artists"])]
+    link = lambda id: s.a(f"/items/{id}/", E(s.full(s.items[id])))  # noqa: E731
+    albums = [i["id"] for i in s.data["items"] if i["section"] == "albums" and i["maker"] in clean(store["artists"])]
+    balms = [i for i in s.data["items"] if i["id"].startswith("fansignal-")]
+    lights = "".join(f'<tr><th scope="row">{E(g)}</th><td>US${p:.2f}</td></tr>' for g, p in FANLIGHTS)
+    body = f"""<h2 id="notice">What the shop says</h2>
+<p>SMTOWN GLOBAL SHOP was an official shop of SM Entertainment for buyers outside Korea. It sold albums, light sticks and goods of groups such as aespa, NCT, RIIZE and EXO. A notice on {s.ext(SM_GLOBAL, "its website")} now says:</p>
+<ul class="ticks">
+<li>It took its last orders on Friday 11 December 2026, at 5 p.m. Pacific Time.</li>
+<li>It sent its last parcels on Tuesday 15 December 2026. Some of them may still be on their way.</li>
+<li>If it cannot send something that you paid for, it tells you by email and pays you back the item, the tax and the delivery cost. That goes for pre-orders too.</li>
+<li>It is still planning what comes next, and will say so on the same website.</li>
+</ul>
+<p>The notice does not name a new shop. So be careful with a website that says it is the new one.</p>
+<h2 id="waiting">If you are still waiting for an order</h2>
+<p>Look for an email from the shop first, in the spam folder too. If there is none, use the contact form on its website and give your order number. The shop says that the website stays open for this, also for returns and for tracking that does not move. {s.a("/guides/problem-with-an-order/#silence", "What to do if a shop does not answer")}</p>
+<h2 id="now">Where to buy now</h2>
+<table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">What it has</th><th scope="col">Delivery to Canada and Australia</th></tr></thead><tbody>
+<tr><th scope="row">{s.ext(store["url"], E(store["name"]))}</th><td data-t="What it has">Albums, light sticks and goods. A company of SM Entertainment runs it</td><td data-t="Delivery">Yes, by express and at your cost. It expects 5 to 10 business days from the day you pay, or from the day the goods come in for albums and pre-orders. You see the delivery cost only after you log in, so we cannot give it here</td></tr>
+<tr><th scope="row">{s.ext(weverse["url"], E(weverse["name"]))}</th><td data-t="What it has">{E(listing(both))}</td><td data-t="Delivery">It shows after you log in whether an item can go to your address</td></tr>
+<tr><th scope="row">{s.ext("https://global.oliveyoung.com/", "OLIVE YOUNG Global")}</th><td data-t="What it has">Some albums. On our list are {listing(link(i) for i in albums)}. It also has lip balms of {len(balms)} SM groups, such as {link("fansignal-nct-dream")}</td><td data-t="Delivery">Yes. US$25, or nothing from US$60</td></tr>
+</tbody></table>
+<p>SMTOWN &amp;STORE does not send to Korea, Japan or mainland China. Its prices do not include customs duty. If you order something that is ready together with a pre-order, it sends both at once, when the last one has come in.</p>
+<h2 id="fanlights">Official light sticks</h2>
+<p>SM calls its light sticks fanlights. SMTOWN &amp;STORE had these on {when(TOLD)}. The prices are before delivery:</p>
+<table class="rates"><thead><tr><th scope="col">Official fanlight</th><th scope="col">Price</th></tr></thead><tbody>{lights}</tbody></table>
+<p>The closed shop still shows US$54.90 for the one of Red Velvet. But you cannot compare the two prices as they are, because delivery comes on top.</p>
+<p>Some fanlights were made in Korea and others in China. {s.a("/guides/light-stick-checklist/#country", "Which ones")} You will not find these on our list. We list only goods made in Korea, from shops with a partner programme. That says nothing against the shop.</p>
+<h2 id="check">Check that it is the right shop</h2>
+<p>Type smtownandstore.com yourself, or start from SM's own website, smtown.com, which links to it. If someone sends you another address, paste it into our {s.a("/shops/", "shop check")}. It knows the shops of SM and of other agencies.</p>"""
+    article(s, "smtown-global-shop",
+            "The shop took its last orders on 11 December 2026. Here is what it says about open orders, and where you can still buy goods of SM artists.", body,
+            [s.ext(SM_GLOBAL, "SMTOWN GLOBAL SHOP: notice on its website"),
+             s.ext(SM_HELP, "SMTOWN &amp;STORE: help with delivery"), s.ext(SM_FANLIGHTS, "SMTOWN &amp;STORE: official fanlights"),
+             s.ext(store["page"], "SM BRAND MARKETING: the page about its online store") + f", read on {day(store['checked'])}",
+             s.ext(weverse["page"], "Weverse Company: the page about Weverse Shop") + f", read on {day(weverse['checked'])}"], sky="check", last=TOLD, read=TOLD)
+
+
+def named(s):
+    """예스스타일, 졸스, 스타일바나를 브랜드가 판매처로 적었는지"""
+    s.at = "/guides/yesstyle-jolse-stylevana/"
+    brands = [b["name"] for b in s.sellers["brands"]]
+    words = COUNT[len(brands)]
+
+    def rows(c, least):
+        out = ""
+        for name, by in s.brand_shops(c):
+            has = [b["name"] for b, _ in by]
+            rest = [b for b in brands if b not in has]
+            if len(has) >= least and name not in ("Amazon", "Walmart", "TikTok"):
+                out += (f'<tr><th scope="row">{E(name)}</th><td data-t="Named by">{E(listing(b for b in brands if b in has)) if rest else f"All {words}"}</td>'
+                        f'<td data-t="Not named by">{E(listing(rest)) if rest else "none"}</td></tr>')
+        return out
+
+    def on(name):
+        return {b["name"] for n, by in s.brand_shops(None) if n == name for b, _ in by}
+
+    assert on("YesStyle") == on("Stylevana") == set(brands) and set(brands) - on("Jolse") == {"Beauty of Joseon"}, "짧은 답을 고치세요"
+    table = lambda c, least: ('<table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">Named by</th><th scope="col">Not named by</th></tr></thead>'  # noqa: E731
+                              f'<tbody>{rows(c, least)}</tbody></table>')
+    mine = [i for i in s.data["items"] if i["maker"] in brands]
+    body = f"""<h2 id="answer">The short answer</h2>
+<p>{words.capitalize()} Korean skincare brands publish the shops that sell their products: {listing(brands)}. <b>YesStyle and Stylevana are on all {words} lists. Jolse is on {COUNT[len(on("Jolse"))]}.</b> So for these brands you do not have to rely on reviews. The brand itself names the shop.</p>
+<p>A brand speaks only for its own products. For any other brand in the same shop, look for that brand's own list.</p>
+<h2 id="table">Which brand names which shop</h2>
+<p>We read the lists on {read_on(s.sellers["brands"])}. These shops send to many countries:</p>
+{table(None, 4)}
+<h3>In Canada</h3>
+{table("canada", 3)}
+<h3>In Australia</h3>
+{table("australia", 3)}
+<p>These are the shops that most of the brands name. {s.a("/shops/#skincare", "All shops on the lists, with their addresses")}</p>
+<h2 id="means">What a list does not tell you</h2>
+<ul class="ticks">
+<li><b>A shop is missing.</b> That does not prove that anything is wrong with it. A list can be short or out of date. Ask the brand if you want to be sure.</li>
+<li><b>Your country.</b> A shop does not send everything everywhere. On {when(READ)}, the pages of four SKIN1004 items at Jolse said that you cannot buy them in Australia. Look at {s.ext(JOLSE_SKIN, "the page of the item")} before you fill a cart.</li>
+<li><b>The pack in your hand.</b> We have not tested any product. {s.a("/guides/korean-skincare-sellers/#arrives", "What to look at when the parcel arrives")}</li>
+</ul>
+<h2 id="address">Check the address</h2>
+<p>A copy of a known shop can have nearly the same address. Paste the one you have into our {s.a("/shops/", "shop check")}. It compares it with the addresses on these lists, and tells you when it only looks similar.</p>
+<h2 id="cost">Then compare the cost at your door</h2>
+<p>Two shops on the same list can ask very different amounts, because each has its own prices and its own delivery cost. {s.a("/guides/cost-to-your-door/", "What a parcel from Korea costs")}</p>
+<p>Our list has {len(mine)} items of these {words} brands. For each one you see where it was made and what it costs at your door in Canada and Australia. {s.a("/items/#beauty", "See the skincare")}</p>"""
+    article(s, "yesstyle-jolse-stylevana",
+            "Do not ask the shop, ask the brand. Some Korean brands name their sellers, and we put their lists side by side.", body,
+            [s.ext(b["page"], f"{b['name']}: stores") + f", read on {day(b['checked'])}" for b in s.sellers["brands"]]
+            + [s.ext(JOLSE_SKIN, "Jolse: page of a SKIN1004 cleansing oil") + f", read on {day(READ)}"], sky="picks", last=OWN_READ, read=OWN_READ)
+
+
+def tour(s):
+    """멜버른과 시드니의 BTS 공연: 이어지는 응원봉, 값, 주문할 날"""
+    s.at = "/guides/bts-melbourne-sydney/"
+    item = s.items["bts-light-stick-4"]
+    link = s.a("/items/bts-light-stick-4/", E(s.full(item)))
+    au = next(d for d in s.doors(item) if d.country.key == "australia")
+    dates = "".join(f'<tr><th scope="row">{city}, {place}</th><td data-t="Concerts">{shows}</td><td data-t="Order by">{by}</td></tr>' for city, place, shows, by in TOUR)
+    body = f"""<h2 id="version">Ver.4 is the one that connects</h2>
+<p>At a BTS concert the light sticks are controlled by radio, so that they all change colour together. BIGHIT MUSIC, the agency of BTS, has said which ones can join in on this tour:</p>
+<ul class="ticks">
+<li>Up to the concerts in Las Vegas in May 2026: Ver.3, the Map of the Soul special edition and Ver.4.</li>
+<li>Since the concert in Busan on 12 June 2026: only Ver.4.</li>
+</ul>
+<p>The notices for later cities, among them Bangkok, Singapore and Jakarta, say Ver.4 too. For Melbourne and Sydney we had not found a notice by {when(TOLD)}. Read it on Weverse when it comes out. It can say more, for example whether you have to link the light stick to your seat.</p>
+<h2 id="when">The concerts, and when to order</h2>
+<table class="stack"><thead><tr><th scope="col">Stadium</th><th scope="col">Concerts</th><th scope="col">Order by</th></tr></thead><tbody>{dates}</tbody></table>
+<p>The last column is our own count for an order from Korea, and for the first concert in each city. {s.ext(COKO_SHIPPING, "COKODIVE")}, the shop on our list, says that it gets an order ready in 3 to 10 business days. Express delivery then takes 2 to 5 business days most of the time, and it can take 10 or more. We counted 20 business days, and left out Australia Day and the Lunar New Year holiday in Korea, from 6 to 9 February.</p>
+<p>A parcel can still be late. If you order after these days, ask the shop first when it will send yours.</p>
+<h2 id="cost">What it costs</h2>
+<table class="stack"><thead><tr><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">At your door in Australia</th></tr></thead><tbody>
+<tr><th scope="row">{s.ext(item["url"], "COKODIVE")}</th><td data-t="Price">{usd(item["price"])}</td><td data-t="At your door in Australia"><b>{au.total}</b>, with delivery and tax</td></tr>
+<tr><th scope="row">{s.ext(s.facts["items"]["bts-light-stick-4"]["proof"], "Weverse Shop")}</th><td data-t="Price">US$35.05</td><td data-t="At your door in Australia">You see only after you log in whether it can go to your address, and for how much</td></tr>
+</tbody></table>
+<p>Weverse Shop is the agency's own shop, so look there first. It sells at most two to one account. The page of {link} shows how we got to our total. On {when(TOLD)} COKODIVE had it ready to send, and called it the final batch.</p>
+<p>Could you buy one at the stadium? {s.ext(TOUR_SALE, "At other stops of the tour")}, official goods and the light stick were on sale at the concert. We have not found anything about that for Melbourne or Sydney yet, so do not count on it.</p>
+<h2 id="ready">Get it ready at home</h2>
+<ul class="ticks">
+<li>Buy three new alkaline AAA batteries. They are not in the box. Take a second set to the concert.</li>
+<li>Switch it on, and try the colours. If some of them look wrong, the batteries are weak.</li>
+<li>Get the app \u201cBTS Official Light Stick Ver.4\u201d on your phone. The notices for other cities asked people to update the light stick with it before the show.</li>
+<li>Read what {s.ext("https://www.marvelstadium.com.au/", "Marvel Stadium")} or {s.ext("https://www.accorstadium.com.au/", "Accor Stadium")} says about what you can bring.</li>
+<li>Take the batteries out after the concert, because old ones can leak.</li>
+</ul>
+<p>COKODIVE writes that owning the light stick does not by itself mean that it will work with every show. That is why the notice for your own concert counts.</p>
+<h2 id="other">Another group, another light stick</h2>
+<p>Every group has its own light stick, and its own rules for a concert. {s.a("/guides/light-stick-checklist/", "Five things to look at before you buy one")}</p>"""
+    article(s, "bts-melbourne-sydney",
+            "On this tour only Ver.4 has connected to the show since June 2026. If you order it from Korea, order early in January. There is a long holiday in February.", body,
+            [s.ext(BTS_NOTICE, "Weverse: notice of BIGHIT MUSIC on the light sticks for this tour") + ", from February 2026. The page did not open for us, so we read its text in a web search",
+             s.ext(BTS_DATES, "The Music: the five concerts in Australia"), s.ext(ACCOR, "Accor Stadium: the concerts in Sydney"),
+             s.ext(COKO_SHIPPING, "COKODIVE: shipping policy"), s.ext(COKO_PREPARE, "COKODIVE: getting the Ver.4 ready for a concert"),
+             s.ext(item["url"], "COKODIVE: BTS Official Light Stick Ver.4"),
+             s.ext(s.facts["items"]["bts-light-stick-4"]["proof"], "Weverse Shop: BTS Official Light Stick Ver.4"),
+             s.ext(TOUR_SALE, "Weverse Shop: goods at the stops of the tour") + ", read in a web search"], sky="ask", last=TOLD, read=TOLD)
 
 
 def label(s):

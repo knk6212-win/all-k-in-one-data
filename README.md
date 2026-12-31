@@ -7,6 +7,9 @@ K-pop goods, Korean skincare, gifts and clothes made in Korea, for people who bu
 - [Check a shop](https://all-k-in-one.pages.dev/shops/): does the agency or the brand name it as a seller?
 - [What a parcel from Korea costs in Canada and Australia](https://all-k-in-one.pages.dev/guides/cost-to-your-door/): delivery, tax and fees, with real prices
 - [How to tell whether a K-pop shop is official](https://all-k-in-one.pages.dev/guides/official-kpop-shops/)
+- [SMTOWN GLOBAL SHOP has closed: where to buy now](https://all-k-in-one.pages.dev/guides/smtown-global-shop/)
+- [Are YesStyle, Jolse and Stylevana official sellers of K-beauty?](https://all-k-in-one.pages.dev/guides/yesstyle-jolse-stylevana/)
+- [BTS in Melbourne and Sydney: the light stick to bring](https://all-k-in-one.pages.dev/guides/bts-melbourne-sydney/)
 - [How to find out where an item was made](https://all-k-in-one.pages.dev/guides/made-in-korea/)
 
 This repository holds the product list that our app and our website read. Group and brand names only say which item is meant. We are not the seller, and we are not connected with the groups, their agencies or the brands. The rest of this page is in Korean.

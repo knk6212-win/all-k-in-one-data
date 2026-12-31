@@ -310,6 +310,7 @@ th, td { padding: 11px 14px 11px 0; border-top: 1px solid var(--line); text-alig
 thead th { border-top: 0; padding-top: 0; color: var(--grey); font-size: .94rem; font-weight: 700; }
 tbody th { font-weight: 700; }
 table + table { margin-top: 30px; }
+table + h3 { margin-top: 38px; }
 .rates { max-width: 40rem; }
 .sums-table td, .sums-table thead th { white-space: nowrap; }
 .checked { table-layout: fixed; }
