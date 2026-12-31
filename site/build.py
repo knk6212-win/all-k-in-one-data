@@ -11,6 +11,7 @@
 """
 import argparse
 import datetime
+import email.utils
 import hashlib
 import html
 import json
@@ -32,6 +33,7 @@ ABF = "https://www.abf.gov.au/buying-online/buying-online"
 APP_PRIVACY = "https://github.com/knk6212-win/all-k-in-one-data/blob/main/PRIVACY.md"
 UPDATED = "2026-12-26"  # 개인정보 안내와 이용 안내를 고친 날
 ALL_DAY = "2026-12-31"  # 모든 페이지의 틀이나 표시를 함께 고친 날. sitemap은 이보다 이른 날을 적지 않는다
+VERIFY = {}  # 우리 홈페이지라고 알려 주는 표시. 예: {"google-site-verification": "…", "msvalidate.01": "…", "p:domain_verify": "…"}. 누구나 봐도 되는 글자다
 INDEXNOW = "1b81311fba0080300df22fe986e63cd6"  # 빙 같은 검색 회사에 바뀐 쪽을 알릴 때 쓰는 이름표. 누구나 봐도 되는 글자다(tell.py)
 
 SECTIONS = {
@@ -161,13 +163,15 @@ class Site:
             for p, t in (("/items/", "Items"), ("/direct/", "Brand direct"), ("/shops/", "Official shops"), ("/guides/", "Guides"), ("/how-we-check/", "How we check"), ("/about/", "About")))
         meta = "" if index else '\n<meta name="robots" content="noindex">'
         canon = f'\n<link rel="canonical" href="{BASE}{path}">' if index and not self.preview else ""
+        ours = "".join(f'\n<meta name="{k}" content="{E(v)}">' for k, v in VERIFY.items()) if path == "/" else ""
+        feed = "" if self.preview else f'\n<link rel="alternate" type="application/rss+xml" title="All K in One: guides" href="/guides.xml">'
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title>
-<meta name="description" content="{E(about)}">{meta}{canon}{marks.tag(marked) if marked and not self.preview else ""}
+<meta name="description" content="{E(about)}">{ours}{meta}{canon}{feed}{marks.tag(marked) if marked and not self.preview else ""}
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="{SKY[sky]}">
 <meta property="og:type" content="website">
@@ -504,6 +508,30 @@ SHOP_NOTES = {
 }
 
 
+def write_feed(out, guides, first_day):
+    """안내 글의 소식 목록(RSS). 핀터레스트가 이것을 읽어 글마다의 세로 그림(pins)을 스스로 올린다. 새 글이 맨 위에 온다."""
+    (out / "assets/pins").mkdir()
+    at = lambda iso: email.utils.format_datetime(datetime.datetime.fromisoformat(iso + "T09:00:00+09:00"))  # noqa: E731
+    items = ""
+    for path, title, about, _ in sorted(guides, key=lambda g: first_day(g[0]), reverse=True):
+        picture = shutil.copy(HERE / f"pins/{path}.jpg", out / f"assets/pins/{path}.jpg")
+        link, image = f"{BASE}/guides/{path}/", f"{BASE}/assets/pins/{path}.jpg"
+        items += (f'<item>\n<title>{E(title)}</title>\n<link>{link}</link>\n<guid isPermaLink="true">{link}</guid>\n<pubDate>{at(first_day(path))}</pubDate>\n'
+                  f'<description>{E(about)}</description>\n<enclosure url="{image}" length="{picture.stat().st_size}" type="image/jpeg"/>\n'
+                  f'<media:content url="{image}" medium="image" type="image/jpeg" width="1000" height="1500"/>\n</item>\n')
+    (out / "guides.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>All K in One: guides to buying from Korea</title>
+<link>{BASE}/guides/</link>
+<atom:link href="{BASE}/guides.xml" rel="self" type="application/rss+xml"/>
+<description>What a parcel from Korea costs, who sells official goods, and what the words on the pack mean.</description>
+<language>en</language>
+{items}</channel>
+</rss>
+""", encoding="utf-8")
+
+
 def build(out, preview, list_file):
     data = json.loads(pathlib.Path(list_file).read_text(encoding="utf-8"))
     facts = json.loads((HERE / "data/facts.json").read_text(encoding="utf-8"))
@@ -547,6 +575,7 @@ def build(out, preview, list_file):
         (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
         urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{max(day, ALL_DAY)}</lastmod></url>\n" for p, day in site.pages)
         (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+        write_feed(out, pages.GUIDES, lambda path: pages.GUIDE_DAYS.get(path, pages.READ))
         shutil.copy(HERE / "_headers", out / "_headers")
         (out / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")
         (out / "version.txt").write_text(os.environ.get("CF_PAGES_COMMIT_SHA", "") + "\n", encoding="utf-8")  # 올라간 것이 어느 판인지 tell.py가 본다

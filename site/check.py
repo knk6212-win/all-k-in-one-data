@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import xml.etree.ElementTree as tree
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -187,6 +188,27 @@ def look_marks(folder, pages, data):
     need(seen == len(items) + 1 + sum(p.parent.parent.name == "guides" for p in pages), f"표시가 있는 쪽이 {seen}쪽")
 
 
+def look_feed(folder):
+    """소식 목록(RSS)과 세로 그림. 안내 글마다 하나씩 있고, 적은 주소와 크기가 맞는지"""
+    import pages as texts  # noqa: PLC0415
+    items = tree.parse(folder / "guides.xml").getroot().findall("channel/item")
+    need([i.findtext("link") for i in items] and {i.findtext("link") for i in items} == {f"{build.BASE}/guides/{g[0]}/" for g in texts.GUIDES}, "guides.xml의 글이 안내 글과 다릅니다")
+    for i in items:
+        name = i.findtext("link").split("/")[-2]
+        need(not BANNED.search(i.findtext("title") + i.findtext("description")), f"guides.xml {name}: 쓰지 않기로 한 말")
+        need((folder / "guides" / name / "index.html").is_file(), f"guides.xml {name}: 없는 쪽")
+        box = i.find("enclosure")
+        file = folder / box.get("url").removeprefix(build.BASE + "/")
+        if not file.is_file() or int(box.get("length")) != file.stat().st_size:
+            wrong.append(f"guides.xml {name}: 그림이 없거나 크기가 다릅니다")
+            continue
+        raw, at = file.read_bytes(), 2  # JPEG의 가로세로를 읽는다
+        while raw[at + 1] not in (0xC0, 0xC1, 0xC2):
+            at += 2 + int.from_bytes(raw[at + 2:at + 4], "big")
+        size = int.from_bytes(raw[at + 7:at + 9], "big"), int.from_bytes(raw[at + 5:at + 7], "big")
+        need(size == (1000, 1500), f"pins/{name}.jpg: {size}. 1000 x 1500이어야 합니다")
+
+
 def look(folder, preview, data, sellers):
     pages = {p: Page(p.read_text(encoding="utf-8")) for p in sorted(folder.rglob("*.html"))}
     ids = {p: [a["id"] for _, a in page.tags if "id" in a] for p, page in pages.items()}
@@ -258,7 +280,7 @@ def look(folder, preview, data, sellers):
     for url in re.findall(r'url\("([^"]+)"\)', (folder / "assets/site.css").read_text(encoding="utf-8")):
         need((folder / "assets" / url.partition("?")[0]).is_file(), f"모양 파일이 없는 것을 부릅니다: {url}")
     left = {f for f in (folder / "assets").rglob("*") if f.is_file()} - used
-    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/quilt.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css")  # 모양 파일이나 주소에서 부르는 것
+    known = ("fonts/", "art/cloth.svg", "art/door.svg", "art/cloud.svg", "art/chilbo.svg", "art/quilt.svg", "art/check.svg", "art/wall.svg", "share.png", "check.js", "site.css", "pins/")  # 모양 파일이나 주소에서 부르는 것. pins는 guides.xml이 부른다(look_feed)
     unused = [str(f.relative_to(folder / "assets")) for f in sorted(left)]
     unused = [f for f in unused if not f.startswith(known)]
     need(not unused, f"아무 데서도 쓰지 않는 파일: {unused}")
@@ -311,6 +333,7 @@ def main():
         site = build.build(t / "up", False, list_file)
         pages = look(t / "up", False, data, sellers)
         look_marks(t / "up", pages, data)
+        look_feed(t / "up")
         build.build(t / "see", True, list_file)
         look(t / "see", True, data, sellers)
         sitemap = (t / "up/sitemap.xml").read_text(encoding="utf-8")

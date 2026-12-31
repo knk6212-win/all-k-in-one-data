@@ -37,6 +37,9 @@ python3 site/build.py --preview 폴더   올리지 않고 열어 볼 때
 - 값과 배송비, 환율은 `v1/products.json`에서 옵니다. 그 파일을 고치면 홈페이지도 새로 만들어집니다.
 - 모든 페이지의 틀이나 표시를 한꺼번에 고쳤으면 `build.py`의 `ALL_DAY`를 그날로 고칩니다. 사이트 지도(`sitemap.xml`)에 적는 날은 상품마다 값을 본 날, 안내 글마다 마지막으로 확인한 날이며 `ALL_DAY`보다 이르지 않습니다.
 - 앱의 판매처 명단, 가게 확인, 총액을 고치면 여기 것도 고치고 `check.py --app 앱의 폴더`를 돌립니다.
+- 안내 글을 더할 때는 `pages.py`의 `GUIDES`와 `GUIDE_DAYS`, `news()`의 `more`에 적고, `pins/make.py`의 `PINS`에 세로 그림의 글을 적어 `python3 site/pins/make.py <글 이름>`으로 그림을 만듭니다(크롬과 Playwright가 있는 컴퓨터에서).
+- `guides.xml`은 안내 글의 소식 목록(RSS)입니다. 핀터레스트가 이것을 읽어 `pins`의 그림을 스스로 올립니다. 그림에는 값을 적지 않습니다.
+- 구글, 빙, 핀터레스트에 우리 홈페이지라고 알려 주는 표시는 `build.py`의 `VERIFY`에 넣습니다.
 - 나라를 더할 때는 `door.py`의 `COUNTRIES`에 넣습니다.
 - 갈래를 더할 때는 `build.py`의 `SECTIONS`와 `KOREAN_ONLY`, `site.css`의 `.plate`, `tool/check.py`를 함께 고칩니다. 판매처를 더할 때는 `check.js`의 `SHOPS`와 문제가 생겼을 때의 안내(`pages.py`의 표)도 고칩니다.
 - 브랜드의 본사가 직접 하는 가게를 더할 때는 `v1/products.json`의 `direct`와 `pages.py`의 `BRANDS`에 적습니다. 아직 제휴를 맺지 않은 브랜드를 파트너라고 적지 않습니다.

@@ -60,6 +60,7 @@ FANLIGHTS = [("TVXQ!", 31.11), ("SUPER JUNIOR, special edition", 34.81), ("SHINe
 TOUR = [("Melbourne", "Marvel Stadium", "Wednesday 10, Friday 12 and Saturday 13 February 2027", "7\u00a0January\u00a02027"),
         ("Sydney", "Accor Stadium", "Saturday 20 and Sunday 21 February 2027", "19\u00a0January\u00a02027")]
 OPENED_WITH = 8  # 홈페이지를 열 때의 안내 글 수
+GUIDE_DAYS = {"bts-melbourne-sydney": TOLD, "smtown-global-shop": TOLD, "yesstyle-jolse-stylevana": TOLD}  # 나중에 더한 글을 올린 날. 없으면 홈페이지를 연 날(READ)
 COUNT = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 GUIDES = [
