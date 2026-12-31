@@ -509,7 +509,8 @@ SHOP_NOTES = {
 
 
 def write_feed(out, guides, first_day):
-    """안내 글의 소식 목록(RSS). 핀터레스트가 이것을 읽어 글마다의 세로 그림(pins)을 스스로 올린다. 새 글이 맨 위에 온다."""
+    """안내 글의 소식 목록(RSS). 핀터레스트가 이것을 읽어 글마다의 세로 그림(pins)을 스스로 올린다. 새 글이 맨 위에 온다.
+    핀터레스트는 enclosure와 media:content를 모두 그림으로 읽으므로, 같은 그림이 두 번 올라가지 않게 enclosure만 적는다."""
     (out / "assets/pins").mkdir()
     at = lambda iso: email.utils.format_datetime(datetime.datetime.fromisoformat(iso + "T09:00:00+09:00"))  # noqa: E731
     items = ""
@@ -517,10 +518,9 @@ def write_feed(out, guides, first_day):
         picture = shutil.copy(HERE / f"pins/{path}.jpg", out / f"assets/pins/{path}.jpg")
         link, image = f"{BASE}/guides/{path}/", f"{BASE}/assets/pins/{path}.jpg"
         items += (f'<item>\n<title>{E(title)}</title>\n<link>{link}</link>\n<guid isPermaLink="true">{link}</guid>\n<pubDate>{at(first_day(path))}</pubDate>\n'
-                  f'<description>{E(about)}</description>\n<enclosure url="{image}" length="{picture.stat().st_size}" type="image/jpeg"/>\n'
-                  f'<media:content url="{image}" medium="image" type="image/jpeg" width="1000" height="1500"/>\n</item>\n')
+                  f'<description>{E(about)}</description>\n<enclosure url="{image}" length="{picture.stat().st_size}" type="image/jpeg"/>\n</item>\n')
     (out / "guides.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>All K in One: guides to buying from Korea</title>
 <link>{BASE}/guides/</link>
