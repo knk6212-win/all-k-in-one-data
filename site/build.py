@@ -114,6 +114,7 @@ class Site:
         for i in data["items"]:
             i.setdefault("priced", data["checked"])
         self.seen = max(i["priced"] for i in data["items"])
+        self.oldest = min(i["priced"] for i in data["items"])  # 가게마다 다른 날에 보므로, 가장 오래된 값을 본 날도 적는다
         self.direct = data.get("direct", {})  # 브랜드의 본사가 직접 하는 가게: 회사, 도시, 근거
         self.pages, self.at = [], "/"
         self.stamp = {}
@@ -335,18 +336,21 @@ class Site:
     def delivery_costs(self, item, doors):
         """'US$35.21 to Canada and US$31.42 to Australia.'처럼 나라마다의 배송비. 보내지 않는 나라도 적는다."""
         known, shop = [d for d in doors if d], item["shop"]
-        ends = self.facts["shops"][shop].get("offer", {}).get("ends")
+        o = self.facts["shops"][shop].get("offer", {})
         if any(d.delivery for d in known):
             sent = listing((d.money(d.delivery) if d.delivery else "nothing") + " " + d.country.to for d in known)
         else:
-            sent = "nothing " + listing((d.country.to for d in known), "or") + (f", as a holiday offer until {when(ends)}" if ends else "")
+            sent = "nothing " + listing((d.country.to for d in known), "or") + (f", as a holiday offer until {when(o['ends'])}" if o and "still" not in o else "")
         only = self.data["door"]["shops"][shop].get("only")
         away = [c.to for c in COUNTRIES if only and c.key not in only]
         return sent[0].upper() + sent[1:] + "." + (f" The shop does not send {listing(away, 'or')}." if away else "")
 
     def offer(self, shop):
-        """가게의 행사 덕분에 배송비가 없을 때, 그 행사가 끝나는 날"""
+        """가게의 행사 덕분에 배송비가 없을 때, 그 행사가 끝나는 날. 끝난 뒤에도 배송비가 없었으면(still) 그렇게 적는다."""
         o = self.facts["shops"][shop].get("offer")
+        if o and "still" in o:
+            return (f'{self.ext(o["page"], E(shop) + " said that its free delivery would end")} on {when(o["ends"])}, US Pacific time. '
+                    f'On {when(o["still"])} it still asked nothing. That can change, and then the total is higher.')
         return o and (f'{self.ext(o["page"], E(shop) + " calls its free delivery a holiday offer")}. '
                       f'It ends on {when(o["ends"])}, US Pacific time. After that the total can be higher.')
 

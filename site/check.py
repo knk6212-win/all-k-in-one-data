@@ -358,17 +358,18 @@ def main():
     else:
         print("node가 없어서 가게 확인 시험(check_test.mjs)은 건너뜁니다.")
 
-    old = (datetime.date.today() - datetime.date.fromisoformat(site.seen)).days
+    old = (datetime.date.today() - datetime.date.fromisoformat(site.oldest)).days
     if old > 10:
-        print(f"값을 본 지 {old}일이 지났습니다. 값과 배송비, 환율을 다시 보세요.")
+        print(f"가장 오래된 값을 본 지 {old}일이 지났습니다. 값과 배송비, 환율을 다시 보세요.")
     for name, shop in facts["shops"].items():
-        ends = shop.get("offer", {}).get("ends")
-        if ends and datetime.date.today() > datetime.date.fromisoformat(ends):
+        ends, still = (shop.get("offer", {}).get(k) for k in ("ends", "still"))
+        today = datetime.date.today()
+        if ends and today > datetime.date.fromisoformat(ends) and (not still or today - datetime.date.fromisoformat(still) > datetime.timedelta(days=2)):
             print(f"{name}의 배송비 행사가 {ends}에 끝났습니다. 배송비(products.json의 door와 delivery, facts.json의 delivery와 offer)를 다시 보세요.")
     if wrong:
         print("\n".join(f"- {w}" for w in dict.fromkeys(wrong)))
         sys.exit(1)
-    print(f"맞습니다. {len(site.pages)}쪽, 상품 {len(data['items'])}개, 값을 본 날 {site.seen}")
+    print(f"맞습니다. {len(site.pages)}쪽, 상품 {len(data['items'])}개, 값을 본 날 {site.oldest}부터 {site.seen}까지")
 
 
 if __name__ == "__main__":

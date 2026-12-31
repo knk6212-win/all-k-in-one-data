@@ -1,10 +1,10 @@
 {
- "rev": 13,
+ "rev": 14,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
   "OLIVE YOUNG Global": "US$25, free from US$60 (UK, Canada, Australia)",
-  "Jolse": "Free as a holiday offer until 30 December 2026, US Pacific time (UK, Canada, Australia)",
+  "Jolse": "Free when we looked on 31 December 2026 (UK, Canada, Australia). Jolse had said that this would end on 30 December, so it can change",
   "W Concept": "By UPS from Korea in 4 to 12 business days. CA$15, free from CA$130, or A$15, free from A$99 (Canada, Australia)",
   "Beauty of Joseon": "CA$20, free from CA$95, or A$27, free from A$100 (Canada, Australia)",
   "SUSUMU": "From Seoul in 10 to 14 days. CA$22 or A$24, free from US$150 (Canada, Australia)"
@@ -20,7 +20,7 @@
   "shops": {
    "COKODIVE": {"by": "FedEx"},
    "OLIVE YOUNG Global": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]},
-   "Jolse": {"by": "Courier", "steps": [[0, 0]]},
+   "Jolse": {"by": "Courier", "steps": [[0, 0]], "seen": "2026-12-31"},
    "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."},
    "Beauty of Joseon": {"by": "Courier", "local": {"canada": [[0, 20], [95, 0]], "australia": [[0, 27], [100, 0]]}, "unsure": ["canada"], "seen": "2026-12-26", "notes": {"canada": "The parcel comes from the brand's warehouse in the US or in Korea.", "australia": "The parcel comes from Korea by DHL Express."}},
    "SUSUMU": {"by": "Courier", "local": {"canada": [[0, 22]], "australia": [[0, 24]]}, "adds": ["canada"], "includes": ["australia"], "seen": "2026-12-26", "notes": {"canada": "Customs duty is already in the price. A company called Global-e takes the payment. The shop says that delivery is free from US$150.", "australia": "A company called Global-e takes the payment. The shop says that delivery is free from US$150."}}
@@ -983,7 +983,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-advanced-snail-96-mucin-power-essence-100ml/3368/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -998,7 +998,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-advanced-snail-92-all-in-one-cream-tube-type-100g/70090/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1013,7 +1013,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-low-ph-good-morning-gel-cleanser-150ml/59065/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1028,7 +1028,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-hyaluronic-acid-intensive-cream-100ml/3393/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1043,7 +1043,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-full-fit-propolis-synergy-toner-150ml/30828/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1058,7 +1058,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-the-6-peptide-skin-booster-serum-150ml/70087/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1073,7 +1073,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/cosrx-ultimate-nourishing-rice-overnight-spa-mask-60ml/6133/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1088,7 +1088,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/purito-seoul-mighty-bamboo-panthenol-cream-100ml/78071/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1103,7 +1103,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/purito-seoul-wonder-releaf-centella-serum-unscented-60ml/45192/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25",
    "unscented": true
@@ -1119,7 +1119,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/purito-oat-in-calming-gel-cream-100ml/44414/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1134,7 +1134,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/axis-y-dark-spot-correcting-glow-serum-50ml/41109/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1149,7 +1149,7 @@
    "checkedAt": "Jolse",
    "madeIn": "Korea",
    "url": "https://jolse.com/product/axis-y-mugwort-pore-clarifying-wash-off-pack-100ml/41111/",
-   "priced": "2026-12-25",
+   "priced": "2026-12-31",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },

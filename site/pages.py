@@ -155,7 +155,7 @@ def home(s):
     body = f"""<div class="wrap">
 <section>
 <h2>What it costs at your door</h2>
-<p class="measure">Delivery from Korea can cost more than the item itself. Here are two examples, with prices seen on {when(s.seen)}.</p>
+<p class="measure">Delivery from Korea can cost more than the item itself. Here are two examples. The page of each item shows the day we saw its price.</p>
 <ul class="key" aria-hidden="true"><li class="goods">Item</li><li class="delivery">Delivery</li><li class="tax">Tax, at most</li></ul>
 <ul class="sums">{"".join(s.sum_card(i, most) for i in show)}</ul>
 <p>{s.a("/guides/cost-to-your-door/", "What a parcel from Korea costs, and how to pay less for delivery", "more")}</p>
@@ -326,6 +326,7 @@ def news(s):
         "2026-12-31": [
             f"Three new guides: {guide('bts-melbourne-sydney', 'the light stick for the BTS concerts in Melbourne and Sydney')}, {guide('smtown-global-shop', 'where to buy now that SMTOWN GLOBAL SHOP has closed')}, and {guide('yesstyle-jolse-stylevana', 'whether YesStyle, Jolse and Stylevana are official sellers')}.",
             "The pictures on this website are our own drawings. Each item page now has a link to the shop's photos of the real item.",
+            "We looked at the prices and the delivery cost at Jolse again. The prices were the same. Delivery was still free, although the shop had said that this would end on 30 December.",
         ],
         "2026-12-26": [
             f"A new page, {s.a('/direct/', 'Straight from the brand')}, shows items that a Korean company sells abroad in its own online shop. It starts with Beauty of Joseon, a skincare brand, and SUSUMU, a clothing brand.",
@@ -393,7 +394,7 @@ def items(s):
                   "The first price is the shop's own, most often in US dollars. Below it is what the item costs at your door when you order it on its own, with delivery and tax.",
                   f'<ul class="jump">{jump}</ul>')
     body = f"""<div class="wrap">
-<p class="small">The pictures are our own drawings. Each item page leads to the shop's photos. Prices seen on {when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it. We list only shops that have a partner programme, because we hope to earn from it later. {s.a("/how-we-check/#earn", "How we earn")}</p>
+<p class="small">The pictures are our own drawings. Each item page leads to the shop's photos. Prices seen {'on ' + when(s.seen) if s.oldest == s.seen else 'from ' + when(s.oldest) + ' to ' + when(s.seen)}. The items keep the order of our list. The price does not decide the order, and nobody can pay to change it. We list only shops that have a partner programme, because we hope to earn from it later. {s.a("/how-we-check/#earn", "How we earn")}</p>
 {lists}
 {tip}
 <section class="plain"><h2>Is something missing?</h2>
@@ -522,13 +523,14 @@ def cost(s):
     rates = [("Alberta, Northwest Territories, Nunavut, Yukon", "5%"), ("Saskatchewan", "11%"), ("British Columbia, Manitoba", "12%"), ("Ontario", "13%"),
              ("Nova Scotia", "14%"), ("Quebec", "14.975%"), ("New Brunswick, Newfoundland and Labrador, Prince Edward Island", "15%")]
     fx = s.data["door"]["rates"]
+    free = s.facts["shops"]["Jolse"]["offer"]  # 행사가 완전히 끝나 offer를 지우면 아래의 Jolse 문장도 고친다
     body = f"""<p>We looked up the delivery cost at each shop on {when(s.data["door"]["seen"])}, and at the two brands with a shop of their own on {when(OWN_READ)}. Every shop has its own rule. So two items with nearly the same price can come to very different amounts at your door.</p>
 {table(CANADA)}
 {table(AUSTRALIA)}
 <p class="small">Amounts are in US dollars, as the shops charge them. Where we cannot tell how much tax you will pay, we show the lowest and the highest total.</p>
 <h2 id="delivery">Delivery goes by weight, or it has one price</h2>
 <p>COKODIVE, which sells light sticks and Korean gifts, goes by weight. {E(s.full(light))} counts as {pf[light["id"]]["parcel"]} and cost {usd(send(light["id"], "canada"))} to send to Canada. {E(s.full(heavy))} counts as {pf[heavy["id"]]["parcel"]} and cost {usd(send(heavy["id"], "canada"))}.</p>
-<p>OLIVE YOUNG Global sells K-pop albums and skincare. It has one price for a parcel: US$25, and nothing from US$60. Jolse sells skincare. It asked nothing for standard delivery when we looked, as a holiday offer that ends on {when(s.facts["shops"]["Jolse"]["offer"]["ends"])} (US Pacific time).</p>
+<p>OLIVE YOUNG Global sells K-pop albums and skincare. It has one price for a parcel: US$25, and nothing from US$60. Jolse sells skincare. It said that its free standard delivery would end on {when(free["ends"])} (US Pacific time). On {when(free["still"])} it still asked nothing.</p>
 <p>W Concept, which sells clothes, asks CA$15 to Canada and A$15 to Australia. On its item pages delivery is free from CA$130 or A$99.</p>
 <p>Two brands send their goods {s.a("/direct/", "straight from their own shop")}. Beauty of Joseon asks {sent(s, "Beauty of Joseon", CANADA)}. To Australia it asks {sent(s, "Beauty of Joseon", AUSTRALIA)}. SUSUMU asks {sent(s, "SUSUMU", CANADA)} to Canada, {sent(s, "SUSUMU", AUSTRALIA)} to Australia, and nothing from US$150.</p>
 <h2 id="one-parcel">One parcel costs less than two</h2>
@@ -566,7 +568,7 @@ def cost(s):
              s.ext(ABF, "Australian Border Force: buying online"),
              s.ext(ATO, "Australian Taxation Office: GST on low value imported goods"),
              s.ext(ATO_WHO, "Australian Taxation Office: who has to register for GST"),
-             "The carts and delivery pages of " + listing(s.ext(x["home"], n) for n, x in s.facts["shops"].items())], last=OWN_READ)
+             "The carts and delivery pages of " + listing(s.ext(x["home"], n) for n, x in s.facts["shops"].items())], last=free["still"])
 
 
 def kpop(s):
@@ -1113,7 +1115,7 @@ def how(s):
 </section>
 <section id="again">
 <h2>How often we look again</h2>
-<p>Every page shows the day we last looked. We aim to look at prices, delivery costs and exchange rates again every week. We last did so on {when(s.seen)}.</p>
+<p>Every page shows the day we last looked. We aim to look at prices, delivery costs and exchange rates again every week. The oldest price on our list is from {when(s.oldest)}.</p>
 </section>
 <section id="earn">
 <h2>How we earn</h2>

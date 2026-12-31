@@ -26,8 +26,8 @@
    "text": "Jolse is an online shop in Suwon, Korea, that sends Korean skincare and make-up abroad. It sells many brands.",
    "named": ["COSRX", "Purito Seoul", "AXIS-Y"],
    "fees": "https://jolse.com/shipping_notice.html",
-   "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html"},
-   "delivery": "Standard delivery was free when we looked. That is a holiday offer, and it ends on 30 December 2026 (US Pacific time). We do not know the usual cost yet, so look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
+   "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html", "still": "2026-12-31"},
+   "delivery": "Standard delivery was free when we looked on 31 December 2026. Jolse had said that this holiday offer would end on 30 December (US Pacific time), and we have not seen what delivery costs without it. So look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
   },
   "W Concept": {
    "site": "wconcept.com",
