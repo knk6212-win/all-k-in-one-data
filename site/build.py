@@ -139,7 +139,10 @@ class Site:
         c = f' class="{cls}"' if cls else ""
         h = f' hreflang="{lang}"' if lang else ""
         first, space, last = text.rpartition(" ") if "<" not in text else ("", "", text)  # 화살표만 다음 줄로 내려가지 않게 한다
-        return f'<a href="{E(url)}"{c}{h} target="_blank" rel="noopener">{first}{space}<span class="nb">{last}{OUT}</span></a>'
+        words = f'{first}{space}<span class="nb">{last}{OUT}</span>'
+        if "button" in cls:  # 단추는 flex라서 글과 span 사이의 빈칸이 사라진다. 한 덩어리로 묶는다
+            words = f"<span>{words}</span>"
+        return f'<a href="{E(url)}"{c}{h} target="_blank" rel="noopener">{words}</a>'
 
     def img(self, name, w, h, cls="", alt="", lazy=True, big=False):
         """3D로 만든 그림은 webp, 처마와 무늬는 svg. 상품 그림은 상품 페이지에 쓸 큰 것(-l)이 따로 있다."""
