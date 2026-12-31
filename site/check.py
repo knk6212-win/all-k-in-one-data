@@ -97,7 +97,7 @@ class Page(html.parser.HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.tags, self.words, self.skip, self.h1, self.title = [], [], 0, 0, ""
-        self.inside = None
+        self.inside, self.marks, self.marking = None, [], False
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -106,6 +106,7 @@ class Page(html.parser.HTMLParser):
         self.h1 += tag == "h1"
         if tag in ("script", "style"):
             self.skip += 1
+            self.marking = a.get("type") == "application/ld+json"
         self.inside = tag
 
     def handle_endtag(self, tag):
@@ -118,6 +119,8 @@ class Page(html.parser.HTMLParser):
             self.title += data
         elif not self.skip:
             self.words.append(data)
+        elif self.marking:  # 실행되지 않는, 검색 로봇이 읽는 표시(marks.py)
+            self.marks.append(data)
         elif data.strip():
             wrong.append(f"페이지 안에 스크립트나 모양을 바로 적었습니다: {data.strip()[:60]}")
 
@@ -130,6 +133,58 @@ class Page(html.parser.HTMLParser):
 BANNED = re.compile(r"guarante|100%|authenticity|lowest price|best price|cheapest price|risk[- ]free|act now|hurry|miracle|cures?\b|best[- ]?sell", re.I)
 # 제휴 회사의 주소. 하나라도 들어오면 '지금은 아무도 돈을 주지 않는다'는 글과 Ad 표시를 함께 고쳐야 한다
 PAID = re.compile(r"awin1\.com|linksynergy|rakuten|shareasale|partnerize|prf\.hn|commissionfactory|cfjump|goaffpro|uppromote|[?&](ref|aff|affiliate|utm_\w+|rfsn)=", re.I)
+
+
+def look_marks(folder, pages, data):
+    """검색 로봇이 읽는 표시가 사람이 보는 화면과 같은지. 화면에 없는 말이나 다른 값을 적으면 안 된다."""
+    items = {i["id"]: i for i in data["items"]}
+    seen = 0
+    for p, page in pages.items():
+        path = "/" + str(p.relative_to(folder).parent).replace(".", "").strip("/")
+        path = path.rstrip("/") + "/"
+        say = lambda what: wrong.append(f"{path}의 표시: {what}")  # noqa: E731, B023
+        should = path == "/" and p.name == "index.html" or re.fullmatch(r"/(items|guides)/[^/]+/", path)
+        if bool(page.marks) != bool(should):
+            say("표시가 없습니다" if should else "표시가 있을 자리가 아닙니다")
+        if not page.marks:
+            continue
+        seen += 1
+        whole = "".join(page.marks)
+        marked = json.loads(whole)
+        need(marked["@context"] == "https://schema.org", f"{path}: @context")
+        if BANNED.search(whole) or PAID.search(whole):
+            say(f"쓰지 않기로 한 말이나 주소: {(BANNED.search(whole) or PAID.search(whole)).group(0)}")
+        for word in ("aggregateRating", "review", "image"):
+            if f'"{word}"' in whole:
+                say(f"우리가 모르는 것을 적었습니다: {word}")
+        for url in re.findall(rf'"{re.escape(build.BASE)}([^"#]*)(?:#[^"]*)?"', whole):
+            to = folder / url.lstrip("/")
+            if not (to / "index.html" if url.endswith("/") else to).is_file():
+                say(f"없는 주소: {url}")
+        text = re.sub("[\u2018\u2019]", "'", page.text)
+        plain = lambda v: re.sub("[\u2018\u2019]", "'", v)  # noqa: E731
+        for m in marked["@graph"]:
+            if m["@type"] == "Article":
+                for v in (m["headline"], m["author"]["name"], build.day(m["dateModified"])):
+                    if plain(v) not in text:
+                        say(f"화면에 없는 말: {v}")
+            if m["@type"] == "Product":
+                i = items[path.split("/")[2]]
+                offers = m["offers"] if isinstance(m["offers"], list) else [m["offers"]]
+                want = {("USD", i["price"])} if "price" in i else {({"canada": "CAD", "australia": "AUD"}[c], v) for c, v in i["local"].items() if c in ("canada", "australia")}
+                got = {(o["priceCurrency"], float(o.get("price") or o["lowPrice"])) for o in offers}
+                if got != want:
+                    say(f"값이 목록과 다릅니다: {got}, 목록은 {want}")
+                if any(o["url"] != i["url"] or o["seller"]["name"] != i["shop"] for o in offers):
+                    say("파는 가게나 주소가 목록과 다릅니다")
+                if m["countryOfOrigin"]["name"].removeprefix("South ") != i["madeIn"]:
+                    say("제조국이 목록과 다릅니다")
+                if any(("lowPrice" in o) != bool(i.get("from")) or ("availability" in o) != bool(i.get("soldOut")) for o in offers):
+                    say("'부터'인 값이나 품절이 목록과 다릅니다")
+                for v in (i["name"], i["maker"], m["description"], m["category"]):
+                    if plain(html.unescape(v)) not in text:
+                        say(f"화면에 없는 말: {v}")
+    need(seen == len(items) + 1 + sum(p.parent.parent.name == "guides" for p in pages), f"표시가 있는 쪽이 {seen}쪽")
 
 
 def look(folder, preview, data, sellers):
@@ -255,11 +310,13 @@ def main():
         t = pathlib.Path(t).resolve()
         site = build.build(t / "up", False, list_file)
         pages = look(t / "up", False, data, sellers)
+        look_marks(t / "up", pages, data)
         build.build(t / "see", True, list_file)
         look(t / "see", True, data, sellers)
         sitemap = (t / "up/sitemap.xml").read_text(encoding="utf-8")
         need(sitemap.count("<loc>") == len(site.pages) == len(pages) - 1, "sitemap의 쪽수가 다릅니다")
-        for f in ("robots.txt", "_headers", "404.html", "assets/fonts/OFL.txt", "assets/share.png"):
+        need(all(d <= str(datetime.date.today() + datetime.timedelta(1)) for d in re.findall("<lastmod>(.*?)</lastmod>", sitemap)), "sitemap에 오지 않은 날이 있습니다")
+        for f in ("robots.txt", "_headers", "404.html", "assets/fonts/OFL.txt", "assets/share.png", "version.txt", f"{build.INDEXNOW}.txt"):
             need((t / "up" / f).is_file(), f"{f}이 없습니다")
         need("__SELLERS__" not in (t / "up/assets/check.js").read_text(encoding="utf-8"), "check.js에 판매처 명단이 들어가지 않았습니다")
 

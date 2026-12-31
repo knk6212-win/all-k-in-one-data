@@ -22,6 +22,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import marks  # noqa: E402
 from door import AUSTRALIA, CANADA, COUNTRIES, door, no_door, price_text, usd  # noqa: E402
 
 BASE = "https://all-k-in-one.pages.dev"  # 올린 뒤의 주소. 정해지면 고친다.
@@ -30,6 +31,8 @@ MAKER = "nk_kim"
 ABF = "https://www.abf.gov.au/buying-online/buying-online"
 APP_PRIVACY = "https://github.com/knk6212-win/all-k-in-one-data/blob/main/PRIVACY.md"
 UPDATED = "2026-12-26"  # 개인정보 안내와 이용 안내를 고친 날
+ALL_DAY = "2026-12-31"  # 모든 페이지의 틀이나 표시를 함께 고친 날. sitemap은 이보다 이른 날을 적지 않는다
+INDEXNOW = "1b81311fba0080300df22fe986e63cd6"  # 빙 같은 검색 회사에 바뀐 쪽을 알릴 때 쓰는 이름표. 누구나 봐도 되는 글자다(tell.py)
 
 SECTIONS = {
     "albums": ("Albums", "disc", "K-pop albums"),
@@ -146,8 +149,8 @@ class Site:
 
     # ───────────── 페이지의 틀
 
-    def write(self, path, title, about, body, head=None, sky="home", art="", kind="page", index=True):
-        """path의 페이지를 쓴다. head가 있으면 하늘색 머리에 제목을 놓는다."""
+    def write(self, path, title, about, body, head=None, sky="home", art="", kind="page", index=True, marked=(), day=""):
+        """path의 페이지를 쓴다. head가 있으면 하늘색 머리에 제목을 놓는다. marked는 검색 로봇이 읽는 표시, day는 내용을 마지막으로 확인한 날."""
         if kind == "text":
             inside, toc = contents(body)
             body = f'<div class="wrap text"><div class="body">{inside}</div>{toc}</div>'
@@ -163,7 +166,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title>
-<meta name="description" content="{E(about)}">{meta}{canon}
+<meta name="description" content="{E(about)}">{meta}{canon}{marks.tag(marked) if marked and not self.preview else ""}
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="{SKY[sky]}">
 <meta property="og:type" content="website">
@@ -203,7 +206,7 @@ class Site:
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(re.sub(r"\n{2,}", "\n", page), encoding="utf-8")
         if index:
-            self.pages.append(path)
+            self.pages.append((path, day or max(self.seen, UPDATED)))
 
     def head(self, title, lead="", more="", above=""):
         lead = f'<p class="lead">{lead}</p>' if lead else ""
@@ -437,7 +440,8 @@ class Site:
 </div>"""
         self.write(f"/items/{item['id']}/", name,
                    f"{name}, made in {made}. {saw} at {item['shop']}, or {listing(f'{d.total} {d.country.to}' for d in known)} with delivery and tax.",
-                   body, sky=SKIES[item["section"]], kind="thing")
+                   body, sky=SKIES[item["section"]], kind="thing", day=max(item["priced"], checked),
+                   marked=marks.product(BASE, item, name, f["what"], SECTIONS[item["section"]][0]))
 
     # ───────────── 판매처
 
@@ -539,9 +543,11 @@ def build(out, preview, list_file):
 
     if not preview:
         (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{max(site.seen, UPDATED)}</lastmod></url>\n" for p in site.pages)
+        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{max(day, ALL_DAY)}</lastmod></url>\n" for p, day in site.pages)
         (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
         shutil.copy(HERE / "_headers", out / "_headers")
+        (out / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")
+        (out / "version.txt").write_text(os.environ.get("CF_PAGES_COMMIT_SHA", "") + "\n", encoding="utf-8")  # 올라간 것이 어느 판인지 tell.py가 본다
     return site
 
 

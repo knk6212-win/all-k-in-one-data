@@ -4,7 +4,8 @@
 """
 import re
 
-from build import ABF, APP_PRIVACY, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, slug, when
+import marks
+from build import ABF, APP_PRIVACY, BASE, E, MAIL, MAKER, SECTIONS, UPDATED, day, listing, near_free, slug, when
 from door import AUSTRALIA, CANADA, COUNTRIES, door, usd
 
 CBSA = "https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html"
@@ -172,9 +173,9 @@ def home(s):
 <p class="measure">No link on this website earns us money, and no shop, brand or agency pays us. Later we would like to earn a share when you buy through one of our links. That is why we list only shops that have a partner programme. A paid link will then say \u201cAd\u201d next to it. The share will not change the facts we write or the order of the list. {s.a("/how-we-check/#earn", "How we earn")}</p>
 </section>
 </div>"""
-    s.write("/", "All K in One: K-pop goods, skincare, gifts and clothes made in Korea",
-            "K-pop goods, skincare, gifts and clothes made in Korea. See who sells each item and what it costs at your door in Canada or Australia.",
-            body, head=head, sky="home", kind="home")
+    about = "K-pop goods, skincare, gifts and clothes made in Korea. See who sells each item and what it costs at your door in Canada or Australia."
+    s.write("/", "All K in One: K-pop goods, skincare, gifts and clothes made in Korea", about,
+            body, head=head, sky="home", kind="home", marked=marks.home(BASE, MAKER, about))
 
 
 def read_on(brands):
@@ -457,9 +458,11 @@ def article(s, path, lead, body, sources, sky="ask", last=READ):
 <p class="small">We read these pages on {when(READ)}, unless another day is given.</p>
 <ul>{listed}</ul></section>
 <section><h2>More guides</h2><ul>{others}</ul></section>"""
-    s.write(f"/guides/{path}/", title, about if about.endswith(".") and len(about) > 60 else f"{title}. {about}", whole,
+    about = about if about.endswith(".") and len(about) > 60 else f"{title}. {about}"
+    s.write(f"/guides/{path}/", title, about, whole,
             head=s.head(title, lead, f'<p class="small">Last checked on {when(last)}</p>', above=f'<p class="crumbs">{s.a("/guides/", "Guides")}</p>'),
-            sky=sky, kind="text", art=s.img(face, 68, 68, "art face", lazy=False))
+            sky=sky, kind="text", art=s.img(face, 68, 68, "art face", lazy=False), day=last,
+            marked=marks.article(BASE, MAKER, f"/guides/{path}/", title, about, last))
 
 
 def cost(s):

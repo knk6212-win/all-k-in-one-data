@@ -1,8 +1,17 @@
-# all-k-in-one-data
+# All K in One
 
-**All K in One** 앱이 읽는 상품 목록입니다. `v1/products.json`이 바뀌면 앱이 스스로 새로 받습니다.
+**Website: <https://all-k-in-one.pages.dev/>**
 
-The product list read by the All K in One app. Group and brand names only say which item is meant. We are not the seller, and we are not connected with the groups, their agencies or the brands.
+K-pop goods, Korean skincare, gifts and clothes made in Korea, for people who buy from Canada and Australia. For each item we look up where it was made and who sells it, and we add delivery and tax, so you see what it costs at your door.
+
+- [Check a shop](https://all-k-in-one.pages.dev/shops/): does the agency or the brand name it as a seller?
+- [What a parcel from Korea costs in Canada and Australia](https://all-k-in-one.pages.dev/guides/cost-to-your-door/): delivery, tax and fees, with real prices
+- [How to tell whether a K-pop shop is official](https://all-k-in-one.pages.dev/guides/official-kpop-shops/)
+- [How to find out where an item was made](https://all-k-in-one.pages.dev/guides/made-in-korea/)
+
+This repository holds the product list that our app and our website read. Group and brand names only say which item is meant. We are not the seller, and we are not connected with the groups, their agencies or the brands. The rest of this page is in Korean.
+
+**All K in One** 앱과 홈페이지가 읽는 상품 목록입니다. `v1/products.json`이 바뀌면 앱이 스스로 새로 받습니다.
 
 ## 목록을 고칠 때
 

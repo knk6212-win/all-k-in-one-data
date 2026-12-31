@@ -21,6 +21,8 @@ python3 site/build.py --preview 폴더   올리지 않고 열어 볼 때
 | `pages.py` | 모든 글. 우리가 확인한 것만, 확인한 곳과 날짜를 함께 적습니다. |
 | `build.py` | 페이지의 틀, 상품 카드, 상품 페이지, 가게 줄 |
 | `door.py` | 집까지의 총액. 앱과 같은 셈입니다. |
+| `marks.py` | 검색 로봇이 읽는 표시(JSON-LD). 화면에 이미 적힌 사실만 옮기고, 화면과 다르면 `check.py`가 멈춥니다. |
+| `tell.py` | 바뀐 쪽의 주소를 빙 같은 검색 회사에 알립니다(IndexNow). `main`에 올라간 뒤 GitHub Actions(`tell.yml`)가 부릅니다. |
 | `check.js` | 가게 확인. 앱과 같은 답을 합니다. |
 | `data/facts.json` | 상품마다의 사실과 근거 주소, 판매처의 소개. 상품의 `picture`는 제조국이 그림 속에 적혀 있다는 표시, `natural`은 대나무나 자개처럼 호주에서 검사를 받을 수 있는 재료를 알리는 말, 판매처의 `gifts`는 한국 선물의 상품 페이지에만 쓰는 소개입니다. 판매처의 `named`는 자기 누리집에 그곳을 판매처로 적어 둔 브랜드, `proof`와 `proofName`은 판매처를 소개할 때 근거로 삼은 쪽, `fees`와 `feesName`은 배송비를 적은 쪽, `seenOn`은 배송비를 장바구니가 아닌 곳에서 보았을 때 그 자리, `offer`는 배송비 행사가 끝나는 날(`ends`)과 그 안내 주소, `seen`은 그 가게의 쪽을 본 날이 맨 위의 `seen`과 다를 때 적는 날입니다. |
 | `data/sellers.json` | 소속사와 브랜드가 적어 둔 판매처. 앱의 것과 같은 파일이어야 합니다. |
@@ -33,6 +35,7 @@ python3 site/build.py --preview 폴더   올리지 않고 열어 볼 때
 - 상품을 더하면 `data/facts.json`에도 그 상품을 적고, 그림을 `art/goods/<id>.webp`(360 x 360, 목록용)와 `art/goods/<id>-l.webp`(720 x 720, 상품 페이지용)로 넣습니다. 사실이 빠지면 만들다가 멈추고, 그림이 빠지면 `check.py`가 알려 줍니다.
 - `/new/`는 상품의 `added`로 날마다 더한 것을 보여 줍니다. 새 날의 상품을 넣으면 `pages.py`의 `news()`에 그날 바뀐 일(뺀 상품, 고친 글)도 적습니다. 빠지면 만들다가 멈춥니다.
 - 값과 배송비, 환율은 `v1/products.json`에서 옵니다. 그 파일을 고치면 홈페이지도 새로 만들어집니다.
+- 모든 페이지의 틀이나 표시를 한꺼번에 고쳤으면 `build.py`의 `ALL_DAY`를 그날로 고칩니다. 사이트 지도(`sitemap.xml`)에 적는 날은 상품마다 값을 본 날, 안내 글마다 마지막으로 확인한 날이며 `ALL_DAY`보다 이르지 않습니다.
 - 앱의 판매처 명단, 가게 확인, 총액을 고치면 여기 것도 고치고 `check.py --app 앱의 폴더`를 돌립니다.
 - 나라를 더할 때는 `door.py`의 `COUNTRIES`에 넣습니다.
 - 갈래를 더할 때는 `build.py`의 `SECTIONS`와 `KOREAN_ONLY`, `site.css`의 `.plate`, `tool/check.py`를 함께 고칩니다. 판매처를 더할 때는 `check.js`의 `SHOPS`와 문제가 생겼을 때의 안내(`pages.py`의 표)도 고칩니다.

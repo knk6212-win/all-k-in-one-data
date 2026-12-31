@@ -1,0 +1,21 @@
+name: 검색에 알리기
+
+on:
+  push:
+    branches: [main]
+    paths: ["v1/**", "site/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # 앞의 판과 견준다
+      - run: python3 site/tell.py "$BEFORE" "$GITHUB_SHA"
+        env:
+          BEFORE: ${{ github.event.before }}
