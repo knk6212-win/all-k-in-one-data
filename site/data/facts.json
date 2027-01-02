@@ -26,8 +26,8 @@
    "text": "Jolse is an online shop in Suwon, Korea, that sends Korean skincare and make-up abroad. It sells many brands.",
    "named": ["COSRX", "Purito Seoul", "AXIS-Y"],
    "fees": "https://jolse.com/shipping_notice.html",
-   "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html", "still": "2026-12-31"},
-   "delivery": "Standard delivery was free when we looked on 31 December 2026. Jolse had said that this holiday offer would end on 30 December (US Pacific time), and we have not seen what delivery costs without it. So look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
+   "offer": {"ends": "2026-12-30", "page": "https://jolse.com/freeshipping.html", "still": "2027-01-02"},
+   "delivery": "Standard delivery was free when we looked on 2 January 2027. Jolse had said that this holiday offer would end on 30 December (US Pacific time), and we have not seen what delivery costs without it. So look at the delivery cost before you pay. Jolse expects 7 to 50 business days for standard delivery. Express takes 3 to 10 business days and costs US$19.99 to Canada and US$16.99 to Australia, or nothing from US$150. The shop does not collect your country's tax."
   },
   "W Concept": {
    "site": "wconcept.com",
@@ -511,7 +511,7 @@
    "what": "An unscented oil that washes off make-up.",
    "listed": "Haruharu wonder Black Rice Moisture Cleansing Oil 150ml",
    "facts": [["Size", "150 ml"], ["Scent", "Unscented"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["US$21.25 was a sale price. The shop gave US$25.00 as the regular one.", "It used to have “Deep” in its name. The brand says that the ingredients are the same."],
+   "notes": ["US$20.00 was a sale price. The shop gave US$25.00 as the regular one.", "It used to have “Deep” in its name. The brand says that the ingredients are the same."],
    "proof": "https://www.musinsa.com/products/1729613",
    "says": "한국 (Korea)"
   },
@@ -529,7 +529,7 @@
    "what": "An unscented eye cream with bakuchiol.",
    "listed": "Haruharu wonder Black Rice Bakuchiol Eye Cream 20ml",
    "facts": [["Size", "20 ml"], ["Scent", "Unscented"]],
-   "notes": ["US$18.70 was a sale price. The shop gave US$22.00 as the regular one."],
+   "notes": ["US$17.60 was a sale price. The shop gave US$22.00 as the regular one."],
    "proof": "https://www.musinsa.com/products/4640828",
    "says": "대한민국 (Republic of Korea)"
   },
@@ -538,7 +538,7 @@
    "what": "A toner that the brand sells as free of alcohol and fragrance.",
    "listed": "Haruharu wonder Black Rice Hyaluronic Toner Free of Alcohol Fragrance 150ml",
    "facts": [["Size", "150 ml"], ["Scent", "Fragrance free"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["US$15.30 was a sale price. The shop gave US$18.00 as the regular one.", "The brand has another version of this toner that is not sold as fragrance free. Look for “Free of Alcohol Fragrance” in the name."],
+   "notes": ["US$14.40 was a sale price. The shop gave US$18.00 as the regular one.", "The brand has another version of this toner that is not sold as fragrance free. Look for “Free of Alcohol Fragrance” in the name."],
    "proof": "https://www.musinsa.com/products/2015225",
    "says": "한국 (Korea)"
   },
@@ -547,7 +547,7 @@
    "what": "An unscented gel face wash.",
    "listed": "Haruharu wonder Black Rice Moisture 5.5 Soft Cleansing Gel 100ml",
    "facts": [["Size", "100 ml"], ["Scent", "Unscented"], ["Keeps for", "12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["US$14.45 was a sale price. The shop gave US$17.00 as the regular one."],
+   "notes": ["US$13.60 was a sale price. The shop gave US$17.00 as the regular one."],
    "proof": "https://www.musinsa.com/products/1729608",
    "says": "한국 (Korea)"
   },
@@ -556,7 +556,7 @@
    "what": "A set built around the Dive In hyaluronic acid serum.",
    "listed": "Torriden Dive In Low Molecular Hyaluronic Acid Serum 50ml (+Refill 50ml*2+Serum 20ml*2+Intensive Cream 20ml)",
    "facts": [["In the set", "One 50 ml serum, two 50 ml refills, two 20 ml serums, one 20 ml cream"], ["Brand", "Torriden"]],
-   "notes": ["The brand has changed the bottle and the formula. The shop says that it sends the new one."],
+   "notes": ["US$42.22 was a sale price. The shop gave US$58.00 as the regular one.", "The brand has changed the bottle and the formula. The shop says that it sends the new one."],
    "proof": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145063",
    "says": "Korea"
   },
@@ -565,7 +565,7 @@
    "what": "Two 50 ml packs of the 345 Relief Cream with a small serum.",
    "listed": "Dr. Althea 345 Relief Cream 50ml (+50ml+345 Serum 15ml)",
    "facts": [["In the set", "Two 50 ml creams, one 15 ml serum"], ["Brand", "Dr. Althea"]],
-   "notes": []
+   "notes": ["US$41.41 was a sale price. The shop gave US$54.00 as the regular one."]
   },
   "aestura-atobarrier-365": {
    "kind": "Skincare",
@@ -579,7 +579,7 @@
    "what": "Two large packs of a hair mask.",
    "listed": "UNOVE Deep Damage Repair Hair Mask 320mL Double Pack (6 Options)",
    "facts": [["In the set", "Two 320 ml packs"], ["Brand", "UNOVE"]],
-   "notes": ["The shop lists six options, and some cost more than the price here."]
+   "notes": ["US$34.76 was a sale price. The shop gave US$49.00 as the regular one.", "The shop lists six options, and some cost more than the price here."]
   },
   "bioheal-boh-3d-lifting": {
    "kind": "Skincare",
@@ -593,14 +593,14 @@
    "what": "A lip mask to leave on overnight.",
    "listed": "LANEIGE Lip Sleeping Mask EX 20g (Set/Single) (11 Shades)",
    "facts": [["Size", "20 g"], ["Brand", "LANEIGE"]],
-   "notes": ["The shop lists 11 shades, alone or as a set, and some choices cost more than the price here."]
+   "notes": ["US$19.20 was a sale price. The shop gave US$24.00 as the regular one.", "The shop lists 11 shades, alone or as a set, and some choices cost more than the price here."]
   },
   "haruharu-hand-nail-cream": {
    "kind": "Hand care",
    "what": "A scented hand cream with bamboo extract and coconut oil.",
    "listed": "Haruharu wonder Black Bamboo Nourishing Calming Hand & Nail Cream 50mL",
    "facts": [["Size", "50 ml"], ["Scent", "Contains fragrance"], ["Keeps for", "36 months unopened, 12 months after opening"], ["Manufacturer", "GDK Cosmetics"]],
-   "notes": ["US$12.75 was a sale price. The shop gave US$15.00 as the regular one.", "Its label lists fragrance, citronellol, geraniol, limonene, linalool and citral."],
+   "notes": ["US$12.00 was a sale price. The shop gave US$15.00 as the regular one.", "Its label lists fragrance, citronellol, geraniol, limonene, linalool and citral."],
    "proof": "https://www.musinsa.com/products/3087711",
    "says": "한국 (Korea)"
   },
@@ -753,7 +753,7 @@
    "what": "A face cream. The Australian shop that we looked at names rice bran water, ginseng root water and niacinamide.",
    "listed": "Dynasty Cream",
    "facts": [["Size", "50 ml. The page also has 30 ml and 100 ml"], ["Contains", "Honey, among other things"]],
-   "notes": ["The page has three sizes. Our price is for 50 ml, so pick that one before you compare.", "CA$30.40 is a sale price. The shop crossed out CA$38.00.", "It contains honey. Do not use it if you are allergic to anything that comes from bees."],
+   "notes": ["The page has three sizes. Our price is for 50 ml, so pick that one before you compare.", "These are sale prices. The shop gave CA$38.00 and A$42.00 as the regular ones.", "It contains honey. Do not use it if you are allergic to anything that comes from bees."],
    "proof": "https://boniik.com.au/products/beauty-of-joseon-dynasty-cream",
    "says": "MADE IN KOREA"
   },
@@ -924,7 +924,7 @@
    "what": "A brown V-neck sweater with ribbed edges, mostly wool.",
    "listed": "Essential Knit SWEATERS [Brown]",
    "facts": [["Size", "One size. Chest 57 cm laid flat, length 64.5 cm, sleeve 58 cm"], ["Material", "80% extra fine wool"], ["Department", "Women"], ["Brand", "NUTOFFE"]],
-   "notes": ["It comes in grey too, on a page of its own. The ivory one was sold out.", "This is a reduced price. The shop crossed out CA$130 and A$130. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "notes": ["It comes in grey too, on a page of its own. The ivory one was sold out.", "This is a reduced price, and it can go up again. The shop crossed out CA$130 and A$130.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
    "proof": "https://www.wconcept.com/product/essential-knit-sweaters-brown-/720762896.html",
    "says": "Country of Origin: Korea"
   },
@@ -942,7 +942,7 @@
    "what": "A light brown sweater with a round neck and a diamond pattern.",
    "listed": "ARGYLE WOOL KNIT SWEATER [light brown]",
    "facts": [["Size", "M or L. Chest 56 or 60 cm laid flat, length 64 or 67 cm, sleeve 60 or 62 cm"], ["Material", "A blend with lambswool"], ["Brand", "UNALLOYED"]],
-   "notes": ["The burgundy one was sold out.", "This is a reduced price. The shop crossed out CA$160 and A$160. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "notes": ["The burgundy one was sold out.", "This is a reduced price, and it can go up again. The shop crossed out CA$160 and A$160.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
    "proof": "https://www.wconcept.com/product/argyle-wool-knit-sweater-light-brown-/720691384.html",
    "says": "Country of Origin: Korea"
   },
@@ -960,7 +960,7 @@
    "what": "A long black skirt, slightly flared, with side pockets and a partly elastic waistband.",
    "listed": "BLIN Wool Blend Long Skirt (BLACK)",
    "facts": [["Size", "S or M. Waist 35 or 37 cm laid flat, hips 46 or 48 cm, length 88 or 89 cm"], ["Material", "54% polyester, 18% rayon, 17% wool, 8% Tencel, 2% spandex"], ["Department", "Women"], ["Brand", "CET"]],
-   "notes": ["It comes in charcoal too, on a page of its own.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "notes": ["It comes in charcoal too, on a page of its own.", "This is a reduced price, and it can go up again. The shop crossed out CA$120 and A$120.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
    "proof": "https://www.wconcept.com/product/blin-wool-blend-long-skirt-black-/721083413.html",
    "says": "Country of Origin: Korea"
   },
@@ -996,7 +996,7 @@
    "what": "A cream cotton T-shirt with thin blue stripes, a wide neck and long sleeves with a button at the cuffs.",
    "listed": "Cotton Striped Boat Neck Long Sleeve Tee Blue",
    "facts": [["Size", "1 or 2. Chest 50 or 54 cm laid flat, length 62 or 70 cm, sleeve 56 or 58 cm"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "CHIQUITA"]],
-   "notes": ["It comes in red and in black too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price. The shop crossed out CA$80 and A$70. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
+   "notes": ["It comes in red and in black too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price, and it can go up again. The shop crossed out CA$80 and A$70.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
    "proof": "https://www.wconcept.com/product/cotton-striped-boat-neck-long-sleeve-tee-blue/720933289.html",
    "says": "Country of Origin: South Korea"
   },
@@ -1005,7 +1005,7 @@
    "what": "A long brown corduroy dress with a collar, buttons at the front and long sleeves. You put it on over your head.",
    "listed": "Pullover Corduroy Dress [Brown] (244201SBR)",
    "facts": [["Size", "1 or 2. Chest 53 or 58 cm laid flat, length 110 or 114 cm, sleeve 51 or 53 cm"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "CHIQUITA"]],
-   "notes": ["It comes in navy, khaki and white too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price. The shop crossed out CA$200 and A$190. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
+   "notes": ["It comes in navy, khaki and white too, on pages of their own.", "CHIQUITA is a clothing brand here. This is not K-pop goods.", "This is a reduced price, and it can go up again. The shop crossed out CA$200 and A$190.", "You can send it back if you have not worn it. Ask within 7 days of delivery. The return costs CA$30 or A$30 if delivery was free for you, and CA$15 or A$15 if not."],
    "proof": "https://www.wconcept.com/product/pullover-corduroy-dress-brown-244201sbr-/720485700.html",
    "says": "Country of Origin: Korea"
   },
@@ -1014,7 +1014,7 @@
    "what": "A loose cotton T-shirt with long sleeves, a round neck and thin stripes.",
    "listed": "ALVINCLO Daily Stripe Loose Fit Long Sleeve Tee AVT958 (4 Colors)",
    "facts": [["Size", "M, L or XL. Chest 55, 57 or 59 cm laid flat, length 69, 71 or 73 cm, sleeve 58, 60 or 62 cm"], ["Colours", "Ivory, brown, navy, black"], ["Material", "All cotton"], ["Department", "Women"], ["Brand", "ALVINCLO"]],
-   "notes": ["This is a reduced price. The shop crossed out CA$60 and A$50. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "The page says “Non-returnable”. You cannot send it back if you change your mind."],
+   "notes": ["This is a reduced price, and it can go up again. The shop crossed out CA$60 and A$50.", "The page says “Non-returnable”. You cannot send it back if you change your mind."],
    "proof": "https://www.wconcept.com/product/alvinclo-daily-stripe-loose-fit-long-sleeve-tee-avt958-4-colors-/721082799.html",
    "says": "Country of Origin: South Korea"
   },
@@ -1023,7 +1023,7 @@
    "what": "A plain hoodie with a wide cut, a short zip at the neck and a pocket at the front.",
    "listed": "Vislon Half-Zip Plain Overfit Hoodie (AVH623)",
    "facts": [["Size", "M, L or XL. Chest 64, 66 or 68 cm laid flat, length 67, 70 or 73 cm, sleeve 58, 60 or 62 cm"], ["Colours", "Grey, brown, navy, black"], ["Material", "65% cotton, 35% polyester"], ["Department", "Women"], ["Brand", "ALVINCLO"]],
-   "notes": ["This is a reduced price. The shop crossed out CA$70 and A$60. Its year-end sale ends on 31 December 2026, so the price may go up after that.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
+   "notes": ["This is a reduced price, and it can go up again. The shop crossed out CA$70 and A$60.", "W Concept does not take back items under US$50. The prices here come to less than that, but the page does not say “Non-returnable”. Ask before you order whether you could return it."],
    "proof": "https://www.wconcept.com/product/alvinchlo-vislon-half-zip-plain-overfit-hoodie-avh623-/720438688.html",
    "says": "Country of Origin: Republic of Korea"
   },
@@ -1032,7 +1032,7 @@
    "what": "A wide cotton T-shirt with long sleeves, dropped shoulders and a round neck. A small logo is stitched on one sleeve.",
    "listed": "GHIBON TEE",
    "facts": [["Size", "One size. The page calls the fit oversized"], ["Colours", "Red, pink, blue, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
-   "notes": ["This is a sale price: the shop crossed out CA$107 and A$126. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "notes": ["You can send it back if you have not worn or washed it and the tags are still on. Write to the shop first and wait for its return number. The cost of the way back comes off your refund."],
    "proof": "https://thesusumu.com/products/ghibon-tee-red",
    "says": "Made in Korea"
   },
@@ -1041,7 +1041,7 @@
    "what": "A plain cotton sweatshirt with a round neck and ribbed cuffs and hem.",
    "listed": "JASU SWEAT SHIRT",
    "facts": [["Size", "One size. The page calls the fit relaxed"], ["Colours", "Navy, burgundy, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
-   "notes": ["This is a sale price: the shop crossed out CA$135 and A$159. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "notes": ["You can send it back if you have not worn or washed it and the tags are still on. Write to the shop first and wait for its return number. The cost of the way back comes off your refund."],
    "proof": "https://thesusumu.com/products/jasu-sweat-shirt-navy",
    "says": "Made in Korea"
   },
@@ -1050,7 +1050,7 @@
    "what": "A wide cotton shirt with a collar, buttons at the front and a pocket on the chest.",
    "listed": "HUSBAND SHIRT",
    "facts": [["Size", "One size. The page calls the fit oversized"], ["Colours", "Charcoal, ecru, brown, each on a page of its own"], ["Material", "All cotton"], ["Brand", "SUSUMU"]],
-   "notes": ["This is a sale price: the shop crossed out CA$117 and A$138. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "notes": ["You can send it back if you have not worn or washed it and the tags are still on. Write to the shop first and wait for its return number. The cost of the way back comes off your refund."],
    "proof": "https://thesusumu.com/products/husband-shirt-charcoal",
    "says": "Made in Korea"
   },
@@ -1059,7 +1059,7 @@
    "what": "A wide T-shirt with thin stripes, long sleeves and dropped shoulders.",
    "listed": "JUHL TEE",
    "facts": [["Size", "S-M or M-L. The page calls the fit oversized"], ["Colours", "Grey, black, each on a page of its own"], ["Material", "92% cotton, 8% spandex"], ["Brand", "SUSUMU"]],
-   "notes": ["This is a sale price: the shop crossed out CA$193 and A$227. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
+   "notes": ["This is a sale price: the shop crossed out CA$192 and A$226. The item page says that sale items cannot be returned, so look at the size and the fit before you order."],
    "proof": "https://thesusumu.com/products/juhl-tee-grey",
    "says": "Made in Korea"
   }

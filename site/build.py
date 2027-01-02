@@ -32,7 +32,7 @@ MAKER = "nk_kim"
 ABF = "https://www.abf.gov.au/buying-online/buying-online"
 APP_PRIVACY = "https://github.com/knk6212-win/all-k-in-one-data/blob/main/PRIVACY.md"
 UPDATED = "2026-12-26"  # 개인정보 안내와 이용 안내를 고친 날
-ALL_DAY = "2026-12-31"  # 모든 페이지의 틀이나 표시를 함께 고친 날. sitemap은 이보다 이른 날을 적지 않는다
+ALL_DAY = "2027-01-02"  # 모든 페이지의 틀이나 표시를 함께 고친 날. sitemap은 이보다 이른 날을 적지 않는다
 VERIFY = {}  # 우리 홈페이지라고 알려 주는 표시. 예: {"google-site-verification": "…", "msvalidate.01": "…", "p:domain_verify": "…"}. 누구나 봐도 되는 글자다
 INDEXNOW = "1b81311fba0080300df22fe986e63cd6"  # 빙 같은 검색 회사에 바뀐 쪽을 알릴 때 쓰는 이름표. 누구나 봐도 되는 글자다(tell.py)
 

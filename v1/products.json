@@ -1,17 +1,17 @@
 {
- "rev": 14,
+ "rev": 15,
  "checked": "2026-12-23",
  "delivery": {
   "COKODIVE": "US$23 to US$46 for one item by FedEx, depending on its weight (UK, Canada, Australia)",
   "OLIVE YOUNG Global": "US$25, free from US$60 (UK, Canada, Australia)",
-  "Jolse": "Free when we looked on 31 December 2026 (UK, Canada, Australia). Jolse had said that this would end on 30 December, so it can change",
+  "Jolse": "Free when we looked on 2 January 2027 (UK, Canada, Australia). Jolse had said that this would end on 30 December, so it can change",
   "W Concept": "By UPS from Korea in 4 to 12 business days. CA$15, free from CA$130, or A$15, free from A$99 (Canada, Australia)",
   "Beauty of Joseon": "CA$20, free from CA$95, or A$27, free from A$100 (Canada, Australia)",
   "SUSUMU": "From Seoul in 10 to 14 days. CA$22 or A$24, free from US$150 (Canada, Australia)"
  },
  "door": {
   "seen": "2026-12-25",
-  "rates": {"day": "2026-12-24", "from": "Bank of Canada", "uk": 0.7816, "canada": 1.4339, "australia": 1.5329},
+  "rates": {"day": "2026-12-31", "from": "Bank of Canada", "uk": 0.7876, "canada": 1.4434, "australia": 1.5418},
   "taxes": {
    "uk": {"name": "VAT", "percent": [20, 20], "withDelivery": true, "duty": 135},
    "canada": {"name": "sales tax", "percent": [5, 15], "withDelivery": false, "free": 20},
@@ -20,8 +20,8 @@
   "shops": {
    "COKODIVE": {"by": "FedEx"},
    "OLIVE YOUNG Global": {"by": "Courier", "steps": [[0, 25], [60, 0]], "adds": ["uk", "australia"]},
-   "Jolse": {"by": "Courier", "steps": [[0, 0]], "seen": "2026-12-31"},
-   "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."},
+   "Jolse": {"by": "Courier", "steps": [[0, 0]], "seen": "2027-01-02"},
+   "W Concept": {"by": "UPS", "local": {"canada": [[0, 15], [130, 0]], "australia": [[0, 15], [99, 0]]}, "adds": ["canada"], "seen": "2027-01-02", "note": "W Concept shows this price in your money but charges your card in US dollars. Your bank's rate and fees can change the amount a little."},
    "Beauty of Joseon": {"by": "Courier", "local": {"canada": [[0, 20], [95, 0]], "australia": [[0, 27], [100, 0]]}, "unsure": ["canada"], "seen": "2026-12-26", "notes": {"canada": "The parcel comes from the brand's warehouse in the US or in Korea.", "australia": "The parcel comes from Korea by DHL Express."}},
    "SUSUMU": {"by": "Courier", "local": {"canada": [[0, 22]], "australia": [[0, 24]]}, "adds": ["canada"], "includes": ["australia"], "seen": "2026-12-26", "notes": {"canada": "Customs duty is already in the price. A company called Global-e takes the payment. The shop says that delivery is free from US$150.", "australia": "A company called Global-e takes the payment. The shop says that delivery is free from US$150."}}
   }
@@ -660,7 +660,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044836",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -675,7 +675,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044845",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -690,7 +690,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044838",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -705,7 +705,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044839",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -720,7 +720,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044842",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -735,7 +735,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044841",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -750,7 +750,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044843",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -765,7 +765,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261044846",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -781,7 +781,7 @@
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA240925978",
    "unscented": true,
-   "priced": "2026-12-26"
+   "priced": "2027-01-02"
   },
   {
    "id": "haruharu-cleansing-oil",
@@ -789,13 +789,13 @@
    "maker": "haruharu wonder",
    "name": "Cleansing Oil",
    "note": "150ml",
-   "price": 21.25,
+   "price": 20.0,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA221116714",
    "unscented": true,
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -809,7 +809,7 @@
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA221116709",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -818,13 +818,13 @@
    "maker": "haruharu wonder",
    "name": "Bakuchiol Eye Cream",
    "note": "20ml",
-   "price": 18.7,
+   "price": 17.6,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA221116704",
    "unscented": true,
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -833,13 +833,13 @@
    "maker": "haruharu wonder",
    "name": "Hyaluronic Toner",
    "note": "150ml, fragrance free",
-   "price": 15.3,
+   "price": 14.4,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA221116707",
    "unscented": true,
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -848,13 +848,13 @@
    "maker": "haruharu wonder",
    "name": "Soft Cleansing Gel",
    "note": "100ml",
-   "price": 14.45,
+   "price": 13.6,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA221116713",
    "unscented": true,
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -868,7 +868,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145063",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25"
   },
   {
@@ -877,12 +877,12 @@
    "maker": "Dr. Althea",
    "name": "345 Relief Cream",
    "note": "50ml x 2, with serum",
-   "price": 36.85,
+   "price": 41.41,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145075",
-   "priced": "2026-12-25"
+   "priced": "2027-01-02"
   },
   {
    "id": "aestura-atobarrier-365",
@@ -890,13 +890,13 @@
    "maker": "AESTURA",
    "name": "Atobarrier 365 Cream",
    "note": "80ml",
-   "price": 39.6,
+   "price": 44.0,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA240121573",
    "low": true,
-   "priced": "2026-12-25"
+   "priced": "2027-01-02"
   },
   {
    "id": "unove-hair-mask-double",
@@ -910,7 +910,7 @@
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA220916169",
    "from": true,
-   "priced": "2026-12-25"
+   "priced": "2027-01-02"
   },
   {
    "id": "bioheal-boh-3d-lifting",
@@ -918,14 +918,14 @@
    "maker": "BIOHEAL BOH",
    "name": "Probioderm 3D Lifting Cream",
    "note": "50ml",
-   "price": 23.95,
+   "price": 32.0,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "OLIVE YOUNG Korea",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA260338983",
    "from": true,
    "low": true,
-   "priced": "2026-12-25"
+   "priced": "2027-01-02"
   },
   {
    "id": "laneige-lip-sleeping-mask",
@@ -940,7 +940,7 @@
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145083",
    "from": true,
    "low": true,
-   "priced": "2026-12-25"
+   "priced": "2027-01-02"
   },
   {
    "id": "haruharu-hand-nail-cream",
@@ -948,12 +948,12 @@
    "maker": "haruharu wonder",
    "name": "Hand & Nail Cream",
    "note": "50ml",
-   "price": 12.75,
+   "price": 12.0,
    "shop": "OLIVE YOUNG Global",
    "checkedAt": "Musinsa",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA230619155",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -968,7 +968,7 @@
    "checkedAt": "OLIVE YOUNG Global",
    "madeIn": "Korea",
    "url": "https://global.oliveyoung.com/product/detail?prdtNo=GA250127893",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1164,7 +1164,7 @@
    "checkedAt": "Boniik",
    "madeIn": "Korea",
    "url": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26",
    "unscented": true
@@ -1180,7 +1180,7 @@
    "checkedAt": "Boniik",
    "madeIn": "Korea",
    "url": "https://beautyofjoseon.com/products/glow-serum-propolis-niacinamide",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -1195,7 +1195,7 @@
    "checkedAt": "Boniik",
    "madeIn": "Korea",
    "url": "https://beautyofjoseon.com/products/revive-serum-ginseng-snail-mucin",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -1210,7 +1210,7 @@
    "checkedAt": "Boniik",
    "madeIn": "Korea",
    "url": "https://beautyofjoseon.com/products/dynasty-cream",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26",
    "low": true
@@ -1226,7 +1226,7 @@
    "checkedAt": "Boniik",
    "madeIn": "Korea",
    "url": "https://beautyofjoseon.com/products/radiance-cleansing-balm",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26",
    "low": true
@@ -1470,7 +1470,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/essential-knit-sweaters-brown-/720762896.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1485,7 +1485,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/carrel-collar-knit-sweater-black-/720453285.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1500,7 +1500,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/argyle-wool-knit-sweater-light-brown-/720691384.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1515,7 +1515,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/oversized-knit-sweater-black-/720576653.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1525,12 +1525,12 @@
    "maker": "CET",
    "name": "BLIN Wool Blend Long Skirt",
    "note": "Black, S or M",
-   "local": {"canada": 120, "australia": 120},
+   "local": {"canada": 100, "australia": 100},
    "shop": "W Concept",
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/blin-wool-blend-long-skirt-black-/721083413.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1545,7 +1545,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/wool-hair-bandana-knit-scarf-hair-accessories-3color-/720620515.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1560,7 +1560,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/heavy-blend-cotton-mtm/720921437.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1575,7 +1575,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/essential-16s-t-shirt/720921443.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1590,7 +1590,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/cotton-striped-boat-neck-long-sleeve-tee-blue/720933289.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1605,7 +1605,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/pullover-corduroy-dress-brown-244201sbr-/720485700.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1620,7 +1620,7 @@
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/alvinclo-daily-stripe-loose-fit-long-sleeve-tee-avt958-4-colors-/721082799.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1630,12 +1630,12 @@
    "maker": "ALVINCLO",
    "name": "Half-Zip Hoodie",
    "note": "4 colours, M, L or XL",
-   "local": {"canada": 40, "australia": 40},
+   "local": {"canada": 50, "australia": 40},
    "shop": "W Concept",
    "checkedAt": "W Concept",
    "madeIn": "Korea",
    "url": "https://www.wconcept.com/product/alvinchlo-vislon-half-zip-plain-overfit-hoodie-avh623-/720438688.html",
-   "priced": "2026-12-25",
+   "priced": "2027-01-02",
    "checked": "2026-12-25",
    "added": "2026-12-25"
   },
@@ -1645,12 +1645,12 @@
    "maker": "SUSUMU",
    "name": "Ghibon T-Shirt",
    "note": "Long sleeves, 3 colours, one size",
-   "local": {"canada": 86, "australia": 102},
+   "local": {"canada": 106, "australia": 125},
    "shop": "SUSUMU",
    "checkedAt": "SUSUMU",
    "madeIn": "Korea",
    "url": "https://thesusumu.com/products/ghibon-tee-red",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -1660,12 +1660,12 @@
    "maker": "SUSUMU",
    "name": "Jasu Sweatshirt",
    "note": "Navy or burgundy, one size",
-   "local": {"canada": 108, "australia": 128},
+   "local": {"canada": 134, "australia": 158},
    "shop": "SUSUMU",
    "checkedAt": "SUSUMU",
    "madeIn": "Korea",
    "url": "https://thesusumu.com/products/jasu-sweat-shirt-navy",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -1675,12 +1675,12 @@
    "maker": "SUSUMU",
    "name": "Husband Shirt",
    "note": "3 colours, one size",
-   "local": {"canada": 94, "australia": 110},
+   "local": {"canada": 117, "australia": 137},
    "shop": "SUSUMU",
    "checkedAt": "SUSUMU",
    "madeIn": "Korea",
    "url": "https://thesusumu.com/products/husband-shirt-charcoal",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   },
@@ -1690,12 +1690,12 @@
    "maker": "SUSUMU",
    "name": "Juhl Striped T-Shirt",
    "note": "Long sleeves, grey or black, 2 sizes",
-   "local": {"canada": 154, "australia": 182},
+   "local": {"canada": 153, "australia": 181},
    "shop": "SUSUMU",
    "checkedAt": "SUSUMU",
    "madeIn": "Korea",
    "url": "https://thesusumu.com/products/juhl-tee-grey",
-   "priced": "2026-12-26",
+   "priced": "2027-01-02",
    "checked": "2026-12-26",
    "added": "2026-12-26"
   }

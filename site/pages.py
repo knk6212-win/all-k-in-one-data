@@ -233,7 +233,7 @@ BRANDS = {  # 무엇을 파는지, 회사의 주소, 배송비 말고 알아 둘
         "time": {"canada": "10 to 14 days, from its studio in Seoul", "australia": "10 to 14 days, from its studio in Seoul"},
         "free": "The shop says that orders from US$150 go free",
         "more": [("Tax", "Customs duty is in the price. For Australia GST is in it too. For Canada the shop adds sales tax when you pay"),
-                 ("Returns", "Not for items on sale, and that is what all of ours are today"),
+                 ("Returns", "Not for items on sale. Anything else has to be unworn and unwashed, with the tags on, and you pay for the way back"),
                  ("Payment", "A company called Global-e takes it. The shop's page says that you buy from Global-e"),
                  ("Its Korean shop", ("https://susumuservice.com/index.html", "The website that leads to this shop"))]},
 }
@@ -323,6 +323,12 @@ def news(s):
     s.at = "/new/"
     guide = lambda path, text: s.a(f"/guides/{path}/", text)  # noqa: E731
     more = {
+        "2027-01-02": [
+            "We looked at the prices of clothes, skincare and lip balms again, and at the delivery cost at Jolse and W Concept.",
+            f"At W Concept {s.a('/items/cet-blin-wool-long-skirt/', 'a long skirt')} is on sale now, and {s.a('/items/alvinclo-half-zip-hoodie/', 'a hoodie')} costs more in Canada. At SUSUMU the sale has ended for three of our four items.",
+            "At OLIVE YOUNG Global three creams cost more than before. Five items of haruharu wonder cost less.",
+            "Delivery at Jolse was still free. We also changed the exchange rates in our totals.",
+        ],
         "2026-12-31": [
             f"Three new guides: {guide('bts-melbourne-sydney', 'the light stick for the BTS concerts in Melbourne and Sydney')}, {guide('smtown-global-shop', 'where to buy now that SMTOWN GLOBAL SHOP has closed')}, and {guide('yesstyle-jolse-stylevana', 'whether YesStyle, Jolse and Stylevana are official sellers')}.",
             "The pictures on this website are our own drawings. Each item page now has a link to the shop's photos of the real item.",
@@ -367,7 +373,7 @@ INTRO = {
     "goods": "A season\u2019s greetings set is a box that a group sells once a year. It holds a calendar for the new year, and photos and small goods. The lip balms are a joint product of SM Entertainment, the agency of these groups, and Amorepacific, a Korean cosmetics company.",
     "gifts": "These are not K-pop goods, so no agency stands behind them. We list a gift only if its page at the shop says that it was made in Korea.",
     "beauty": "Beauty of Joseon has its own price for each country, so its prices and totals are in Canadian and Australian dollars. The other prices are in US dollars.",
-    "clothes": "W Concept and SUSUMU have their own prices for each country, so these prices and totals are in Canadian and Australian dollars. W Concept charges your card in US dollars. Many of these are sale prices, and those at W Concept can change after 31 December 2026.",
+    "clothes": "W Concept and SUSUMU have their own prices for each country, so these prices and totals are in Canadian and Australian dollars. W Concept charges your card in US dollars. Many of these are sale prices, so they can go up again.",
 }
 
 
@@ -524,7 +530,7 @@ def cost(s):
              ("Nova Scotia", "14%"), ("Quebec", "14.975%"), ("New Brunswick, Newfoundland and Labrador, Prince Edward Island", "15%")]
     fx = s.data["door"]["rates"]
     free = s.facts["shops"]["Jolse"]["offer"]  # 행사가 완전히 끝나 offer를 지우면 아래의 Jolse 문장도 고친다
-    body = f"""<p>We looked up the delivery cost at each shop on {when(s.data["door"]["seen"])}, and at the two brands with a shop of their own on {when(OWN_READ)}. Every shop has its own rule. So two items with nearly the same price can come to very different amounts at your door.</p>
+    body = f"""<p>We looked up the delivery cost at COKODIVE and OLIVE YOUNG Global on {when(s.data["door"]["seen"])}, at the two brands with a shop of their own on {when(OWN_READ)}, and at Jolse and W Concept on {when(free["still"])}. Every shop has its own rule. So two items with nearly the same price can come to very different amounts at your door.</p>
 {table(CANADA)}
 {table(AUSTRALIA)}
 <p class="small">Amounts are in US dollars, as the shops charge them. Where we cannot tell how much tax you will pay, we show the lowest and the highest total.</p>
